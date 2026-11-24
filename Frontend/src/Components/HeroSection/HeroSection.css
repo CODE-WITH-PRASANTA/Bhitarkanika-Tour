@@ -13,8 +13,8 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  min-height: clamp(660px, 92vh, 900px);
-  min-height: clamp(660px, 92dvh, 900px);
+  min-height: clamp(620px, 90vh, 880px);
+  min-height: clamp(620px, 90dvh, 880px);
   overflow: hidden;
   background: #0b1a16;
   color: #fff;
@@ -145,7 +145,7 @@
   flex: 1;
   align-items: center;
   width: 100%;
-  padding: 140px var(--hero-pad) 150px;
+  padding: 140px var(--hero-pad) 140px;
 }
 
 .HeroSection-content {
@@ -161,7 +161,6 @@
 .HeroSection-content > :nth-child(2) { animation-delay: 0.22s; }
 .HeroSection-content > :nth-child(3) { animation-delay: 0.36s; }
 .HeroSection-content > :nth-child(4) { animation-delay: 0.48s; }
-.HeroSection-content > :nth-child(5) { animation-delay: 0.6s; }
 
 .HeroSection-eyebrow {
   display: inline-flex;
@@ -185,9 +184,10 @@
 
 .HeroSection-title {
   margin: 0;
-  font-size: clamp(32px, min(4.3vw, 8.2vh), 68px);
+  font-size: clamp(32px, min(4.3vw, 8.2vh), 66px);
+  font-weight: 800;
   line-height: 1.08;
-  letter-spacing: -1.2px;
+  letter-spacing: -1px;
   text-wrap: balance;
   text-transform: uppercase;
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
@@ -196,16 +196,18 @@
 .HeroSection-title strong,
 .HeroSection-title span {
   display: block;
+  font-size: inherit;
+  font-weight: 800;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 .HeroSection-title strong {
   color: #fff;
-  font-weight: 800;
 }
 
 .HeroSection-title span {
   color: transparent;
-  font-weight: 300;
   background: linear-gradient(90deg, #ffffff 0%, #ffd9b8 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -224,7 +226,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px 22px;
-  margin: 20px 0 0;
+  margin: 22px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -233,7 +235,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 13px;
   font-weight: 600;
 }
@@ -250,71 +252,6 @@
   font-size: 11px;
   font-style: normal;
   font-weight: 800;
-}
-
-/* =========================================
-   BUTTONS
-========================================= */
-
-.HeroSection-actionRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.HeroSection-ctaButton,
-.HeroSection-ghostButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 52px;
-  padding: 0 28px;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.HeroSection-ctaButton {
-  border: 0;
-  background: var(--hero-green);
-  color: #fff;
-  box-shadow: 0 10px 28px rgba(12, 106, 86, 0.45);
-}
-
-.HeroSection-ctaButton span {
-  font-size: 18px;
-  transition: transform 0.25s ease;
-}
-
-.HeroSection-ctaButton:hover {
-  background: var(--hero-orange-deep);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(232, 90, 0, 0.45);
-}
-
-.HeroSection-ctaButton:hover span {
-  transform: translateX(5px);
-}
-
-.HeroSection-ghostButton {
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.HeroSection-ghostButton:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateY(-3px);
 }
 
 /* =========================================
@@ -437,8 +374,6 @@
   transform: scale(1.08);
 }
 
-
-
 /* =========================================
    ANIMATIONS
 ========================================= */
@@ -490,8 +425,8 @@
 @media (max-width: 768px) {
   .HeroSection {
     --hero-pad: 24px;
-    min-height: clamp(660px, 94vh, 820px);
-    min-height: clamp(660px, 94dvh, 820px);
+    min-height: clamp(580px, 86vh, 760px);
+    min-height: clamp(580px, 86dvh, 760px);
   }
 
   /* stronger bottom gradient so text over any photo stays readable */
@@ -503,7 +438,7 @@
 
   .HeroSection-inner {
     align-items: flex-end;
-    padding: 118px var(--hero-pad) 104px;
+    padding: 118px var(--hero-pad) 92px;
   }
 
   .HeroSection-content {
@@ -511,7 +446,7 @@
   }
 
   .HeroSection-eyebrow {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-size: 11px;
     letter-spacing: 2.2px;
   }
@@ -520,14 +455,26 @@
     width: 26px;
   }
 
+  /* Unified single size & bold weight across both lines on mobile */
   .HeroSection-title {
-    font-size: clamp(28px, 8vw, 42px);
-    letter-spacing: -0.8px;
+    font-size: clamp(23px, 6.2vw, 34px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.4px;
+  }
+
+  .HeroSection-title strong,
+  .HeroSection-title span {
+    display: inline;
+    font-size: inherit;
+    font-weight: 800;
+    line-height: inherit;
+    letter-spacing: inherit;
   }
 
   .HeroSection-description {
-    margin-top: 16px;
-    font-size: 15px;
+    margin-top: 14px;
+    font-size: 14.5px;
     line-height: 1.6;
   }
 
@@ -538,18 +485,6 @@
 
   .HeroSection-points li {
     font-size: 12px;
-  }
-
-  .HeroSection-actionRow {
-    margin-top: 22px;
-    gap: 10px;
-  }
-
-  .HeroSection-ctaButton,
-  .HeroSection-ghostButton {
-    min-height: 50px;
-    padding: 0 22px;
-    font-size: 13px;
   }
 
   .HeroSection-bottom {
@@ -565,13 +500,6 @@
     width: 40px;
     height: 40px;
     font-size: 17px;
-  }
-
-  .HeroSection-enquiryButton {
-    top: 22%;
-    width: 34px;
-    height: 118px;
-    font-size: 10px;
   }
 
   .HeroSection-brand {
@@ -599,17 +527,12 @@
     --hero-pad: 18px;
   }
 
+  .HeroSection-title {
+    font-size: clamp(21px, 6vw, 27px);
+  }
+
   .HeroSection-points li:nth-child(3) {
     display: none;
-  }
-
-  .HeroSection-actionRow {
-    flex-direction: column;
-  }
-
-  .HeroSection-ctaButton,
-  .HeroSection-ghostButton {
-    width: 100%;
   }
 
   .HeroSection-controls {
@@ -621,7 +544,7 @@
   }
 
   .HeroSection-brand {
-    max-width: calc(100% - 70px);
+    max-width: calc(100% - 36px);
   }
 
   .HeroSection-brand span {
@@ -631,11 +554,11 @@
 
 @media (max-width: 360px) {
   .HeroSection-title {
-    font-size: 28px;
+    font-size: 20px;
   }
 
   .HeroSection-description {
-    font-size: 14px;
+    font-size: 13.5px;
   }
 
   .HeroSection-points {
@@ -646,12 +569,12 @@
 /* Short laptop screens */
 @media (max-height: 640px) and (min-width: 769px) {
   .HeroSection {
-    min-height: 640px;
+    min-height: 620px;
   }
 
   .HeroSection-inner {
     padding-top: 120px;
-    padding-bottom: 130px;
+    padding-bottom: 120px;
   }
 
   .HeroSection-title {

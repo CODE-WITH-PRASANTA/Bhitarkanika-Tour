@@ -11,8 +11,8 @@ const Topbar = () => {
     {
       id: 1,
       icon: AlarmClock,
-      title: "Boat Booking Hours",
-      description: "Everyday Open: 07:00 AM - 02:00 PM",
+      title: "Boating Hours",
+      description: "Everyday Open: Start 07:00 AM - Last Entry 02:00 PM",
     },
     
   ];

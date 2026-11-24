@@ -2,7 +2,7 @@
 
 /* =========================================================
    ENQUIRE NOW - COMPACT LUXURY SAFARI FORM
-   Bhitarkanika Boat Service
+   Bhitarkanika Boat Service (Fully Responsive)
    ========================================================= */
 
 .enquire-now-trigger,
@@ -43,7 +43,7 @@
 }
 
 /* =========================================================
-   COMPACT FLOATING MESSAGE BUTTON
+   COMPACT FLOATING MESSAGE BUTTON (MIDDLE RIGHT)
    ========================================================= */
 
 .enquire-now-trigger {
@@ -51,8 +51,8 @@
   --eq-green-hover: #056b3d;
 
   position: fixed;
-  top: 48%;
-  right: 20px;
+  top: 50%;
+  right: max(16px, env(safe-area-inset-right));
   z-index: 99990;
 
   display: inline-flex;
@@ -111,6 +111,8 @@
   position: relative;
   z-index: 1;
   display: block;
+  width: 22px;
+  height: 22px;
   color: #ffffff;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.14));
 }
@@ -153,7 +155,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: clamp(10px, 2.5vw, 20px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: rgba(10, 24, 18, 0.65);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -174,9 +178,13 @@
   position: relative;
   width: 100%;
   max-width: 720px;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
   background: #ffffff;
-  border-radius: 22px;
-  overflow: hidden;
+  border-radius: clamp(16px, 2.5vw, 22px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   box-shadow: 0 24px 60px -10px rgba(7, 133, 75, 0.16), 0 4px 16px rgba(0, 0, 0, 0.04);
   border: 1px solid var(--eq-border);
   animation: enquirePop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -184,10 +192,12 @@
 
 .enquire-now-card::before {
   content: "";
-  position: absolute;
+  position: sticky;
+  display: block;
   top: 0;
   left: 0;
   right: 0;
+  z-index: 25;
   height: 4px;
   background: linear-gradient(90deg, #07854b 0%, #10b981 50%, #c89332 100%);
 }
@@ -206,13 +216,16 @@
 
 .enquire-now-inline-wrapper {
   width: 100%;
+  padding: 0 12px;
 }
 
 .enquire-now-card--inline {
   width: 100%;
   max-width: 740px;
+  max-height: none;
   margin: 0 auto;
-  border-radius: 22px;
+  overflow: hidden;
+  border-radius: clamp(16px, 2.5vw, 22px);
   background: #ffffff;
   border: 1px solid var(--eq-border);
   box-shadow: 0 20px 50px -15px rgba(7, 133, 75, 0.15), 0 2px 10px rgba(0, 0, 0, 0.03);
@@ -224,7 +237,7 @@
   position: absolute;
   top: 16px;
   right: 16px;
-  z-index: 20;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -236,6 +249,7 @@
   color: #1a4430;
   cursor: pointer;
   transition: var(--eq-ease);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .enquire-now-close:hover {
@@ -252,21 +266,26 @@
 .enquire-now-pane {
   display: flex;
   flex-direction: column;
-  padding: 28px 32px 26px;
+  padding: clamp(20px, 3.5vw, 28px) clamp(16px, 4vw, 32px) clamp(18px, 3vw, 26px);
   background: #ffffff;
 }
 
 /* Header */
 .enquire-now-header {
   margin-bottom: 16px;
+  padding-right: 34px;
   text-align: left;
+}
+
+.enquire-now-card--inline .enquire-now-header {
+  padding-right: 0;
 }
 
 .enquire-now-header-chips {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 8px;
   margin-bottom: 10px;
 }
 
@@ -284,10 +303,12 @@
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .enquire-now-form-badge svg {
   color: #059669;
+  flex-shrink: 0;
 }
 
 .enquire-now-verified-chip {
@@ -302,10 +323,12 @@
   color: #92400e;
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .enquire-now-verified-chip svg {
   color: #d97706;
+  flex-shrink: 0;
 }
 
 .enquire-now-accent {
@@ -321,7 +344,7 @@
   margin: 0 0 5px;
   color: var(--eq-text-title);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 26px;
+  font-size: clamp(20px, 3vw, 26px);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -329,7 +352,7 @@
 .enquire-now-subtitle {
   margin: 0;
   color: var(--eq-text-sub);
-  font-size: 13.5px;
+  font-size: clamp(12.5px, 1.8vw, 13.5px);
   line-height: 1.5;
 }
 
@@ -352,6 +375,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
   margin: 0 0 5px 1px;
   color: var(--eq-text-body);
   font-size: 13px;
@@ -381,7 +406,10 @@
 
 .enquire-now-field input[type="text"],
 .enquire-now-field input[type="email"],
-.enquire-now-field input[type="tel"] {
+.enquire-now-field input[type="tel"],
+.enquire-now-field input[type="date"],
+.enquire-now-field input[type="number"],
+.enquire-now-field select {
   width: 100%;
   height: 45px;
   padding: 0 14px 0 40px;
@@ -402,12 +430,14 @@
   font-size: 13.5px;
 }
 
-.enquire-now-field input:hover {
+.enquire-now-field input:hover,
+.enquire-now-field select:hover {
   border-color: #b9d3c3;
   background: #ffffff;
 }
 
-.enquire-now-field input:focus {
+.enquire-now-field input:focus,
+.enquire-now-field select:focus {
   border-color: var(--eq-green);
   background: #ffffff;
   box-shadow: 0 0 0 3.5px rgba(7, 133, 75, 0.12);
@@ -532,17 +562,17 @@
 
 .enquire-now-terms {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--eq-text-body);
 }
 
 .enquire-now-terms input[type="checkbox"] {
   width: 17px;
   height: 17px;
-  margin: 0;
+  margin: 2px 0 0;
   accent-color: var(--eq-green);
   cursor: pointer;
   flex-shrink: 0;
@@ -585,6 +615,7 @@
   cursor: pointer;
   box-shadow: 0 8px 22px rgba(7, 133, 75, 0.28);
   transition: var(--eq-ease);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .enquire-now-submit:hover:not(:disabled) {
@@ -605,7 +636,7 @@
 .enquire-now-success-banner {
   grid-column: 1 / -1;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   margin-top: 8px;
   padding: 13px 18px;
@@ -630,6 +661,7 @@
 
 .enquire-now-success-banner-icon {
   flex-shrink: 0;
+  margin-top: 1px;
   color: #059669;
 }
 
@@ -655,36 +687,167 @@
   line-height: 1.4;
 }
 
-/* Mobile Responsive */
-@media (max-width: 600px) {
+/* =========================================================
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+   ========================================================= */
+
+/* Tablets & Small Laptops (<= 900px) */
+@media (max-width: 900px) {
+  .enquire-now-card {
+    max-width: 640px;
+  }
+
   .enquire-now-trigger {
-    top: auto;
-    right: 14px;
-    bottom: 112px;
-    width: 49px;
-    height: 49px;
-    transform: none;
+    top: 50%;
+    right: max(12px, env(safe-area-inset-right));
+    width: 48px;
+    height: 48px;
+    transform: translateY(-50%);
+  }
+}
+
+/* Portrait Tablets & Large Phones (<= 680px) */
+@media (max-width: 680px) {
+  .enquire-now-trigger {
+    top: 50%;
+    bottom: auto;
+    right: max(10px, env(safe-area-inset-right));
+    width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+    box-shadow:
+      0 6px 16px rgba(7, 133, 75, 0.28),
+      0 0 0 3px rgba(7, 133, 75, 0.08);
   }
 
   .enquire-now-trigger:hover {
-    transform: translateY(-2px) scale(1.03);
+    transform: translateY(-50%) scale(1.04);
   }
 
   .enquire-now-trigger:active {
-    transform: scale(0.96);
+    transform: translateY(-50%) scale(0.95);
   }
 
-  .enquire-now-pane {
-    padding: 20px 16px 18px;
+  .enquire-now-trigger-icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .enquire-now-trigger-dot {
+    top: 5px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .enquire-now-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .enquire-now-card {
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+  }
+
+  .enquire-now-inline-wrapper {
+    padding: 0;
+  }
+
+  .enquire-now-close {
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .enquire-now-header {
+    margin-bottom: 14px;
   }
 
   .enquire-now-form {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 11px;
+  }
+
+  .enquire-now-field input[type="text"],
+  .enquire-now-field input[type="email"],
+  .enquire-now-field input[type="tel"],
+  .enquire-now-field input[type="date"],
+  .enquire-now-field input[type="number"],
+  .enquire-now-field select {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .enquire-now-submit {
+    height: 46px;
+    font-size: 14.5px;
+    margin-bottom: env(safe-area-inset-bottom);
   }
 
   .enquire-now-success-banner {
     padding: 11px 14px;
     gap: 10px;
+  }
+}
+
+/* Narrow Mobile Screens (<= 380px) */
+@media (max-width: 380px) {
+  .enquire-now-trigger {
+    right: 8px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .enquire-now-trigger-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .enquire-now-pane {
+    padding: 18px 14px 16px;
+  }
+
+  .enquire-now-form-badge,
+  .enquire-now-verified-chip {
+    font-size: 10px;
+    padding: 0 8px;
+    height: 23px;
+  }
+
+  .enquire-now-captcha-box {
+    flex: 0 0 72px;
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .enquire-now-captcha-refresh {
+    flex: 0 0 38px;
+    width: 38px;
+  }
+
+  .enquire-now-terms {
+    font-size: 12px;
+  }
+}
+
+/* Landscape Phones (Short Viewport Height) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .enquire-now-backdrop {
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .enquire-now-card {
+    max-height: calc(100dvh - 20px);
+    border-radius: 16px;
+  }
+
+  .enquire-now-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
   }
 }

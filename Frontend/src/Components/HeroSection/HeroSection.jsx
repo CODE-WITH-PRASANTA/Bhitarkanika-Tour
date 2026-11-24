@@ -26,7 +26,6 @@ const heroSlides = [
     highlight: "WILD WATERWAYS",
     description:
       "Experience safe, certified boat safaris through the tranquil tidal waters of Bhitarkanika National Park, surrounded by lush estuarine mangrove forests.",
-    ctaText: "Book River Safari",
   },
   {
     image: heroImage2,
@@ -35,7 +34,6 @@ const heroSlides = [
     highlight: "MIGHTY CROCODILES",
     description:
       "Witness giant saltwater crocodiles basking along the muddy riverbanks of Dangamal and Khola from our stable, eco-friendly safari boats.",
-    ctaText: "Explore Safari Routes",
   },
   {
     image: heroImage3,
@@ -44,7 +42,6 @@ const heroSlides = [
     highlight: "SHADED WATERWAYS",
     description:
       "Navigate narrow tidal creeks beneath interlocking mangrove branches with certified boat captains and forest-guided naturalists.",
-    ctaText: "View Boating Packages",
   },
   {
     image: heroImage4,
@@ -53,7 +50,6 @@ const heroSlides = [
     highlight: "APEX REPTILES",
     description:
       "Get an up-close glimpse of Bhitarkanika's famous saltwater crocodiles in their undisturbed habitat, alongside unique stilt and breathing roots.",
-    ctaText: "Check Safari Timings",
   },
   {
     image: heroImage5,
@@ -62,16 +58,14 @@ const heroSlides = [
     highlight: "VIBRANT WETLANDS",
     description:
       "Take in panoramic views across the Brahmani and Baitarani river systems, home to some of India's richest coastal biodiversity.",
-    ctaText: "Plan Your Visit",
   },
   {
     image: heroImage6,
     eyebrow: "Guided Group Safaris",
-    title: " Bhitarkanika National Park",
+    title: "Bhitarkanika National Park",
     highlight: "Mini Amazon of India",
     description:
       "Cruise through breathtaking mangrove forests, spot majestic saltwater crocodiles, and discover Odisha’s extraordinary wildlife with experienced local guides.",
-    ctaText: "Explore Boat Safaris",
   },
   {
     image: heroImage7,
@@ -80,7 +74,6 @@ const heroSlides = [
     highlight: "SUNBASKING SHORES",
     description:
       "Capture prime wildlife moments as kingfishers, deer and giant estuarine crocodiles rest along the sunlit mudflats.",
-    ctaText: "Reserve A Boat",
   },
   {
     image: heroImage8,
@@ -89,7 +82,6 @@ const heroSlides = [
     highlight: "UNTOUCHED NATURE",
     description:
       "Unwind as our boat glides through the serene river sanctuary, giving you a peaceful escape into the heart of Odisha's mangrove paradise.",
-    ctaText: "Enquire for Booking",
   },
 ];
 
@@ -128,27 +120,6 @@ const HeroSection = () => {
       diff < 0 ? goNext() : goPrev();
     }
     touchStartX.current = null;
-  };
-
-  const handleEnquiry = () => {
-    const enquirySection = document.getElementById("enquiry");
-
-    if (enquirySection) {
-      enquirySection.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      window.location.href = "/contact";
-    }
-  };
-
-  const handleExplore = () => {
-    const hero = document.querySelector(".HeroSection");
-    const nextSection = hero?.nextElementSibling;
-
-    if (nextSection) {
-      nextSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" });
-    }
   };
 
   const currentSlide = heroSlides[activeSlide];
@@ -205,7 +176,7 @@ const HeroSection = () => {
           <span className="HeroSection-eyebrow">{currentSlide.eyebrow}</span>
 
           <h1 className="HeroSection-title">
-            <strong>{currentSlide.title}</strong>
+            <strong>{currentSlide.title}</strong>{" "}
             <span>{currentSlide.highlight}</span>
           </h1>
 
@@ -219,25 +190,6 @@ const HeroSection = () => {
               </li>
             ))}
           </ul>
-
-          <div className="HeroSection-actionRow">
-            <button
-              type="button"
-              className="HeroSection-ctaButton"
-              onClick={handleEnquiry}
-            >
-              {currentSlide.ctaText}
-              <span aria-hidden="true">→</span>
-            </button>
-
-            <button
-              type="button"
-              className="HeroSection-ghostButton"
-              onClick={handleExplore}
-            >
-              Explore More
-            </button>
-          </div>
         </div>
       </div>
 
@@ -286,7 +238,6 @@ const HeroSection = () => {
           </button>
         </div>
       </div>
-
     </section>
   );
 };

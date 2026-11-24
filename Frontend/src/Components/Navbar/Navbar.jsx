@@ -122,7 +122,7 @@ const Navbar = () => {
                   aria-haspopup="true"
                   onClick={() => setServicesOpen((prev) => !prev)}
                 >
-                  Boat Booking
+                  Exolore Bhitarkanika
                   <ChevronDown size={15} className="navbar-chevron" />
                 </button>
 

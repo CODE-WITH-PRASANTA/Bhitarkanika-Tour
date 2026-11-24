@@ -1,8 +1,8 @@
-
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 
+import Loader from "./Components/Loader/Loader";
 import Topbar from "./Components/Topbar/Topbar";
 import Navbar from "./Components/Navbar/Navbar";
 import Footer from "./Components/Footer/Footer";
@@ -36,20 +36,23 @@ import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
 const App = () => {
   return (
     <AuthProvider>
+      {/* Shows only on first visit / page refresh, then removes itself after 3s */}
+      <Loader />
+
       <BrowserRouter>
         <Topbar />
         <Navbar />
 
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/contact" element={<ContactMain/>} />
-          <Route path="/blog" element={<BlogMain/>} />
-          <Route path="/blog/:slug" element={<BlogDetails/>} />
-          <Route path="/gallery" element={<GalleryMain/>} />
-          <Route path="/faq" element={<FaqMain/>} />
-          <Route path="/service" element={<ServiceMain/>} />
-          <Route path="/about" element={<About/>} />
-          <Route path="/blog-details" element={<BlogDetails/>} />
+          <Route path="/contact" element={<ContactMain />} />
+          <Route path="/blog" element={<BlogMain />} />
+          <Route path="/blog/:slug" element={<BlogDetails />} />
+          <Route path="/gallery" element={<GalleryMain />} />
+          <Route path="/faq" element={<FaqMain />} />
+          <Route path="/service" element={<ServiceMain />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/blog-details" element={<BlogDetails />} />
 
           {/* Authentication & User Profile Routes */}
           <Route path="/login" element={<Auth />} />
@@ -72,24 +75,24 @@ const App = () => {
             }
           />
 
-          <Route path="/services/boat-service" element={<BoatService/>} />
-          <Route path="/services/migratory-birds-point" element={<MigratoryBirds/>} />
-          <Route path="/services/saltwater-crocodiles" element={<SaltWaterCrocodile/>} />
-          <Route path="/services/mangrove-forests" element={<MangroveForest/>} />
-          <Route path="/services/sky-walk" element={<SkyWalk/>} />
-          <Route path="/services/deer" element={<Deer/>} />
-          <Route path="/services/white-crocodile" element={<WhiteCrocodile/>} />
-          <Route path="/services/jungle-trekking" element={<JungleTrakking/>} />
-          <Route path="/services/museum" element={<Museum/>} />
-          <Route path="/services/narrow-creek" element={<NarrowCreek/>} />
-          <Route path="/services/olive-ridley-turtles" element={<OliveRidleyTurtles/>} />
-          <Route path="/services/sea-food" element={<SeaFood/>} />
-          <Route path="/services/hunting-tower" element={<HuntingTower/>} />
+          <Route path="/services/boat-service" element={<BoatService />} />
+          <Route path="/services/migratory-birds-point" element={<MigratoryBirds />} />
+          <Route path="/services/saltwater-crocodiles" element={<SaltWaterCrocodile />} />
+          <Route path="/services/mangrove-forests" element={<MangroveForest />} />
+          <Route path="/services/sky-walk" element={<SkyWalk />} />
+          <Route path="/services/deer" element={<Deer />} />
+          <Route path="/services/white-crocodile" element={<WhiteCrocodile />} />
+          <Route path="/services/jungle-trekking" element={<JungleTrakking />} />
+          <Route path="/services/museum" element={<Museum />} />
+          <Route path="/services/narrow-creek" element={<NarrowCreek />} />
+          <Route path="/services/olive-ridley-turtles" element={<OliveRidleyTurtles />} />
+          <Route path="/services/sea-food" element={<SeaFood />} />
+          <Route path="/services/hunting-tower" element={<HuntingTower />} />
         </Routes>
 
         <Footer />
-        <FloatingIcons/>
-        <EnquireNow/>
+        <FloatingIcons />
+        <EnquireNow />
       </BrowserRouter>
     </AuthProvider>
   );
