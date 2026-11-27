@@ -23,12 +23,14 @@ const calculateServerPrice = (data = {}) => {
   const boats = Math.max(1, parseInt(data.boats || data.boatCount || Math.ceil(people / 18) || 1, 10));
   const pkgStr = (data.pkgKey || data.pkgName || data.packageName || '').toLowerCase();
   const catStr = (data.category || '').toLowerCase();
+  const isSunsetPoint = Boolean(data.sunsetPoint);
+  const sunsetPointCharge = isSunsetPoint ? 1000 : 0;
 
   // Full-day Photography packages
   if (pkgStr.includes('photo') || catStr.includes('photo')) {
-    if (pkgStr.includes('premium')) return { fare: 15000 * boats, permit: 0, boatTax: 0, total: 15000 * boats, boats };
-    if (pkgStr.includes('medium')) return { fare: 12500 * boats, permit: 0, boatTax: 0, total: 12500 * boats, boats };
-    return { fare: 8000 * boats, permit: 0, boatTax: 0, total: 8000 * boats, boats };
+    if (pkgStr.includes('premium')) return { fare: 15000 * boats, permit: 0, boatTax: 0, sunsetPoint: isSunsetPoint, sunsetPointCharge, total: 15000 * boats + sunsetPointCharge, boats };
+    if (pkgStr.includes('medium')) return { fare: 12500 * boats, permit: 0, boatTax: 0, sunsetPoint: isSunsetPoint, sunsetPointCharge, total: 12500 * boats + sunsetPointCharge, boats };
+    return { fare: 8000 * boats, permit: 0, boatTax: 0, sunsetPoint: isSunsetPoint, sunsetPointCharge, total: 8000 * boats + sunsetPointCharge, boats };
   }
 
   // Standard Boat Package (Khola / Jaynagar)
@@ -37,12 +39,14 @@ const calculateServerPrice = (data = {}) => {
   const boatTax = 50 * boats;
   const perPersonTax = people <= 9 ? 40 : 25;
   const personTax = perPersonTax * people;
-  const total = boatFare + boatTax + personTax;
+  const total = boatFare + boatTax + personTax + sunsetPointCharge;
 
   return {
     fare: boatFare,
     permit: personTax,
     boatTax,
+    sunsetPoint: isSunsetPoint,
+    sunsetPointCharge,
     total,
     boats,
   };
@@ -251,6 +255,8 @@ const verifyPayment = async (req, res, next) => {
           boatFare: serverPricing.fare || bookingData.boatFare || 3500,
           forestPermit: serverPricing.permit || bookingData.forestPermit || 40,
           govtTax: serverPricing.boatTax || bookingData.govtTax || 50,
+          sunsetPoint: Boolean(bookingData.sunsetPoint),
+          sunsetPointCharge: serverPricing.sunsetPointCharge || (bookingData.sunsetPoint ? 1000 : 0),
           paymentId: razorpay_payment_id,
           orderId: razorpay_order_id,
           signature: razorpay_signature,

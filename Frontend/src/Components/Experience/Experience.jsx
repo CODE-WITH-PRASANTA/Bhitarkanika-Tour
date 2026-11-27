@@ -14,6 +14,7 @@ const API_BASE = import.meta.env.VITE_API_BASE;
 import boatService1 from "../../assets/boat-service-1.png";
 import boatService2 from "../../assets/boat-service-2.png";
 import boatService3 from "../../assets/boat-service-3.png";
+import jaynagarBoatSafari from "../../assets/jaynagar-boat-safari.jpg";
 import kholaRouteMap from "../../assets/khola-route-map.jpg";
 import jaynagarRouteMap from "../../assets/jaynagar-route-map.jpg";
 import siteLogo from "../../assets/mlogo.png";
@@ -28,11 +29,13 @@ const MAX_PEOPLE = 18;
 const BOAT_TAX = 50; // govt tax per boat (Rs.)
 const TAX_UP_TO_9 = 40; // govt tax per person when 9 or fewer people (Rs.)
 const TAX_10_PLUS = 25; // govt tax per person when more than 9 people (Rs.)
+const SUNSET_POINT_PRICE = 1000; // extra charge for Sunset Point add-on on afternoon slots (Rs.)
 
 // Time slots are chosen inside the booking popup (not shown on the card front).
 const SLOT_OPTIONS = [
   {
     key: "07:00-10:30",
+    period: "morning",
     name: "7:00 AM",
     start: "7:00 AM",
     end: "10:30 AM",
@@ -40,6 +43,7 @@ const SLOT_OPTIONS = [
   },
   {
     key: "07:30-11:00",
+    period: "morning",
     name: "7:30 AM",
     start: "7:30 AM",
     end: "11:00 AM",
@@ -47,6 +51,7 @@ const SLOT_OPTIONS = [
   },
   {
     key: "08:00-11:30",
+    period: "morning",
     name: "8:00 AM",
     start: "8:00 AM",
     end: "11:30 AM",
@@ -54,6 +59,7 @@ const SLOT_OPTIONS = [
   },
   {
     key: "13:00-16:30",
+    period: "afternoon",
     name: "1:00 PM",
     start: "1:00 PM",
     end: "4:30 PM",
@@ -61,6 +67,7 @@ const SLOT_OPTIONS = [
   },
   {
     key: "13:30-17:00",
+    period: "afternoon",
     name: "1:30 PM",
     start: "1:30 PM",
     end: "5:00 PM",
@@ -68,6 +75,7 @@ const SLOT_OPTIONS = [
   },
   {
     key: "14:00-17:30",
+    period: "afternoon",
     name: "2:00 PM",
     start: "2:00 PM",
     end: "5:30 PM",
@@ -100,12 +108,14 @@ const boatData = [
     slug: "khola-to-bhitarkanika",
     eyebrow: "Start from Khola",
     title: "Bhitarkanika Boat Package",
-    tagline: "Direct departure from the Khola boating point into the core mangrove creeks and sanctuary.",
-    image: kholaRouteMap,
+    tagline: "Direct departure from the Khola jetty to Bhitarkanika into the core mangrove creeks and sanctuary.",
+    routeNote: "Starting from Bhubaneswar → Cuttack → Salipur / Chandikhol → Kendrapara → Aul → Pattamundai → Khola Jetty",
+    routeStops: ["Bhubaneswar", "Cuttack", "Salipur / Chandikhol", "Kendrapara", "Aul", "Pattamundai", "Khola Jetty"],
+    image: boatService2,
     boatPhoto: boatService2,
     duration: "1 DAY",
     category: "BOAT RIDE",
-    from: "Khola (Boating Point)",
+    from: "Khola Jetty",
     to: "Bhitarkanika",
     priceUnit: "per boat",
     fare: 3500,
@@ -113,7 +123,7 @@ const boatData = [
     fullDay: false,
     packages: null,
     highlights: [
-      "Khola Gate Departure",
+      "Khola Jetty Departure",
       "Official Forest Permit",
       "Certified Life Jackets",
       "Licensed River Guide",
@@ -121,7 +131,7 @@ const boatData = [
     map: {
       fromLabel: "Khola",
       toLabel: "Bhitarkanika",
-      origin: "Khola Boating Point, Kendrapara, Odisha",
+      origin: "Khola Jetty, Kendrapara, Odisha",
       destination: "Bhitarkanika National Park, Odisha",
       image: kholaRouteMap,
     },
@@ -132,8 +142,10 @@ const boatData = [
     eyebrow: "Start from Jaynagar",
     title: "Bhitarkanika Boat Package",
     tagline: "Glide through quiet, scenic tidal mangrove creeks on a Boat ride from Jaynagar.",
-    image: jaynagarRouteMap,
-    boatPhoto: boatService1,
+    routeNote: "Starting from Balasore → Bhadrak → Jajpur → Jaynagar",
+    routeStops: ["Balasore", "Bhadrak", "Jajpur", "Jaynagar"],
+    image: jaynagarBoatSafari,
+    boatPhoto: jaynagarBoatSafari,
     duration: "1 DAY",
     category: "BOAT RIDE",
     from: "Jaynagar",
@@ -219,13 +231,14 @@ const personWord = (n) => (n === 1 ? "person" : "people");
 // Govt tax rule: 9 people or fewer = Rs. 40 each, more than 9 = Rs. 25 each.
 const taxPerPerson = (people) => (people > 9 ? TAX_10_PLUS : TAX_UP_TO_9);
 
-const calcBill = (tour, pkg, people, boats = 1) => {
+const calcBill = (tour, pkg, people, boats = 1, sunsetPoint = false) => {
   const safeBoats = Math.max(1, parseInt(boats, 10) || 1);
   const baseFare = pkg ? pkg.price : tour.fare;
   const fare = baseFare * safeBoats;
   const perPerson = tour.govtTax ? taxPerPerson(people) : 0;
   const personTax = perPerson * people;
   const boatTax = tour.govtTax ? BOAT_TAX * safeBoats : 0;
+  const sunsetPointCharge = sunsetPoint ? SUNSET_POINT_PRICE : 0;
   return {
     baseFare,
     boats: safeBoats,
@@ -233,7 +246,8 @@ const calcBill = (tour, pkg, people, boats = 1) => {
     perPerson,
     personTax,
     boatTax,
-    total: fare + personTax + boatTax,
+    sunsetPointCharge,
+    total: fare + personTax + boatTax + sunsetPointCharge,
   };
 };
 
@@ -243,6 +257,7 @@ const INITIAL_FORM = {
   people: 1,
   date: "",
   time: "",
+  sunsetPoint: false,
   phone: "",
   aadhar: "",
   email: "",
@@ -509,32 +524,44 @@ const CustomSlotSelect = ({ value, onChange, options, hasError }) => {
 
       {isOpen && (
         <div className="bk-custom-select-menu" role="listbox">
-          {options.map((s) => {
-            const isSelected = s.key === value;
+          {[
+            { id: "morning", label: "☀️ Morning Slot" },
+            { id: "afternoon", label: "🌅 Afternoon Slot" },
+          ].map((group) => {
+            const groupOptions = options.filter((o) => o.period === group.id);
+            if (!groupOptions.length) return null;
             return (
-              <div
-                key={s.key}
-                role="option"
-                aria-selected={isSelected}
-                tabIndex={0}
-                className={`bk-custom-select-option ${isSelected ? "is-selected" : ""}`}
-                onClick={() => {
-                  onChange(s.key);
-                  setIsOpen(false);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onChange(s.key);
-                    setIsOpen(false);
-                  }
-                }}
-              >
-                <div className="bk-opt-info">
-                  <strong>{s.label || `${s.start} – ${s.end}`}</strong>
-                  <small>3.5 hrs safari · Return by {s.end}</small>
-                </div>
-                {isSelected && <span className="bk-opt-check">✓</span>}
+              <div key={group.id} className="bk-slot-group">
+                <div className="bk-slot-group-header">{group.label}</div>
+                {groupOptions.map((s) => {
+                  const isSelected = s.key === value;
+                  return (
+                    <div
+                      key={s.key}
+                      role="option"
+                      aria-selected={isSelected}
+                      tabIndex={0}
+                      className={`bk-custom-select-option ${isSelected ? "is-selected" : ""}`}
+                      onClick={() => {
+                        onChange(s.key);
+                        setIsOpen(false);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          onChange(s.key);
+                          setIsOpen(false);
+                        }
+                      }}
+                    >
+                      <div className="bk-opt-info">
+                        <strong>{s.label || `${s.start} – ${s.end}`}</strong>
+                        <small>3.5 hrs safari · Return by {s.end}</small>
+                      </div>
+                      {isSelected && <span className="bk-opt-check">✓</span>}
+                    </div>
+                  );
+                })}
               </div>
             );
           })}
@@ -602,12 +629,23 @@ const BookingModal = ({ tour, pkg, onClose }) => {
   const boatCount = Math.max(1, parseInt(form.boats, 10) || 1);
   const maxCapacity = boatCount * 18;
   const peopleNum = Math.max(0, parseInt(form.people, 10) || 0);
-  const bill = calcBill(tour, pkg, peopleNum, boatCount);
-  const fareLabel = pkg ? `${pkg.name} package fare` : "Boat fare";
   const selectedSlot = ALL_SLOTS.find((s) => s.key === form.time);
+  const isAfternoonSlot = selectedSlot?.period === "afternoon" && !tour.fullDay;
+  const activeSunsetPoint = Boolean(form.sunsetPoint && isAfternoonSlot);
+  const bill = calcBill(tour, pkg, peopleNum, boatCount, activeSunsetPoint);
+  const fareLabel = pkg ? `${pkg.name} package fare` : "Boat fare";
 
   const setField = (field, value) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
+    setForm((prev) => {
+      const next = { ...prev, [field]: value };
+      if (field === "time") {
+        const chosenSlot = ALL_SLOTS.find((s) => s.key === value);
+        if (chosenSlot?.period !== "afternoon") {
+          next.sunsetPoint = false;
+        }
+      }
+      return next;
+    });
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
   };
 
@@ -688,6 +726,7 @@ const BookingModal = ({ tour, pkg, onClose }) => {
         year: "numeric",
       }),
       ...form,
+      sunsetPoint: activeSunsetPoint,
       boats: boatCount,
       people: peopleNum,
       name: form.name.trim(),
@@ -737,6 +776,8 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       boatFare: data.bill?.fare || 0,
       forestPermit: data.bill?.personTax || 0,
       govtTax: data.bill?.boatTax || 0,
+      sunsetPoint: Boolean(data.sunsetPoint),
+      sunsetPointCharge: data.bill?.sunsetPointCharge || 0,
       status: "Confirmed",
       paymentStatus: "Paid",
       paymentMethod: "Razorpay / UPI",
@@ -777,6 +818,7 @@ const BookingModal = ({ tour, pkg, onClose }) => {
             packageName: data.tourTitle,
             category: data.category,
             from: data.from,
+            sunsetPoint: Boolean(data.sunsetPoint),
           },
         }),
       });
@@ -1135,12 +1177,18 @@ const BookingModal = ({ tour, pkg, onClose }) => {
               `Govt boat tax (${booking.boats || 1} ${(booking.boats || 1) > 1 ? "boats" : "boat"})`,
               rs(b.boatTax),
             ],
+            ...(b.sunsetPointCharge > 0
+              ? [["Sunset Point Add-on (Afternoon slot)", rs(b.sunsetPointCharge)]]
+              : []),
           ]
         : [
             [
               `${booking.fareLabel} (${booking.boats || 1} ${(booking.boats || 1) > 1 ? "boats" : "boat"})`,
               rs(b.fare),
             ],
+            ...(b.sunsetPointCharge > 0
+              ? [["Sunset Point Add-on (Afternoon slot)", rs(b.sunsetPointCharge)]]
+              : []),
           ];
 
       const boxH = 16 + lines.length * 7 + 18;
@@ -1417,6 +1465,18 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                   </>
                 ) : null}
 
+                {bill.sunsetPointCharge > 0 && (
+                  <div className="bk-fare-line">
+                    <span className="bk-fare-name">
+                      Sunset Point Add-on
+                      <small className="bk-tax-calc">(Afternoon slot extra)</small>
+                    </span>
+                    <strong className="bk-fare-val bk-pop" key={bill.sunsetPointCharge}>
+                      {formatPrice(bill.sunsetPointCharge)}
+                    </strong>
+                  </div>
+                )}
+
                 <div className="bk-total-divider"></div>
 
                 <div className="bk-fare-total-row">
@@ -1514,11 +1574,38 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                   </div>
                   {selectedSlot && (
                     <small className="bk-hint-txt">
-                      Start: {selectedSlot.start} · Return: {selectedSlot.end}
+                      {selectedSlot.period === "afternoon" ? "🌅 Afternoon Slot" : selectedSlot.period === "morning" ? "☀️ Morning Slot" : "⏱️ Full Day"} · Start: {selectedSlot.start} · Return: {selectedSlot.end}
                     </small>
                   )}
                   {errors.time && <em className="bk-err-txt">{errors.time}</em>}
                 </div>
+
+                {/* Sunset Point Add-on (shown only when an Afternoon Slot is selected) */}
+                {isAfternoonSlot && (
+                  <div className="bk-field bk-field-full">
+                    <label htmlFor="bk-sunset-point">
+                      Sunset Point Add-on <span className="bk-opt-label">(Afternoon Slot Extra)</span>
+                    </label>
+                    <label
+                      htmlFor="bk-sunset-point"
+                      className={`bk-sunset-addon-card ${activeSunsetPoint ? "is-selected" : ""}`}
+                    >
+                      <div className="bk-sunset-left">
+                        <input
+                          id="bk-sunset-point"
+                          type="checkbox"
+                          checked={activeSunsetPoint}
+                          onChange={(e) => setField("sunsetPoint", e.target.checked)}
+                        />
+                        <div className="bk-sunset-text">
+                          <strong>🌅 Include Sunset Point Visit</strong>
+                          <small>Enjoy an evening sunset viewpoint stop on your afternoon creek safari</small>
+                        </div>
+                      </div>
+                      <span className="bk-sunset-price-pill">+ {formatPrice(SUNSET_POINT_PRICE)}</span>
+                    </label>
+                  </div>
+                )}
 
                 {/* Boat Stepper */}
                 <div className={fieldClass("boats")}>
@@ -1949,14 +2036,12 @@ const Experience = () => {
                       loading="lazy"
                       onError={handleImageError}
                     />
-                    {!item.map && <div className="exp-image-overlay" />}
-                    {!item.map && <span className="exp-location">{item.category}</span>}
-                    {!item.map && (
-                      <span className="exp-brand-badge">
-                        <i aria-hidden="true" />
-                        {BRAND_NAME}
-                      </span>
-                    )}
+                    <div className="exp-image-overlay" />
+                    <span className="exp-location">{item.category}</span>
+                    <span className="exp-brand-badge">
+                      <i aria-hidden="true" />
+                      {BRAND_NAME}
+                    </span>
                     <div className="exp-image-shine" />
                   </div>
 
@@ -1967,6 +2052,30 @@ const Experience = () => {
                     </div>
                     <h2>{item.title}</h2>
                     <p className="exp-tagline">{item.tagline}</p>
+                    {item.routeStops && item.routeStops.length > 0 && (
+                      <div className="exp-route-note">
+                        <div className="exp-route-note-head">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                          </svg>
+                          <span>Starting Route Corridor</span>
+                        </div>
+                        <div className="exp-route-stops">
+                          {item.routeStops.map((stop, idx) => {
+                            const isLast = idx === item.routeStops.length - 1;
+                            return (
+                              <React.Fragment key={stop}>
+                                <span className={`exp-route-stop ${isLast ? "is-jetty" : ""}`}>
+                                  {stop}
+                                </span>
+                                {!isLast && <span className="exp-route-arrow" aria-hidden="true">→</span>}
+                              </React.Fragment>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
 
                     {hasPackages ? (
                       <div className="exp-pkg exp-pkg-has">
@@ -2121,14 +2230,12 @@ const Experience = () => {
                       loading="lazy"
                       onError={handleImageError}
                     />
-                    {!item.map && <div className="exp-image-overlay" />}
-                    {!item.map && <span className="exp-location">{item.category}</span>}
-                    {!item.map && (
-                      <span className="exp-brand-badge">
-                        <i aria-hidden="true" />
-                        {BRAND_NAME}
-                      </span>
-                    )}
+                    <div className="exp-image-overlay" />
+                    <span className="exp-location">{item.category}</span>
+                    <span className="exp-brand-badge">
+                      <i aria-hidden="true" />
+                      {BRAND_NAME}
+                    </span>
                     {item.map && (
                       <div className="exp-map-view-pill">
                         <span>🗺️ View Route Map</span>
@@ -2144,6 +2251,30 @@ const Experience = () => {
                     </div>
                     <h2>{item.title}</h2>
                     <p className="exp-tagline">{item.tagline}</p>
+                    {item.routeStops && item.routeStops.length > 0 && (
+                      <div className="exp-route-note">
+                        <div className="exp-route-note-head">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                          </svg>
+                          <span>Starting Route Corridor</span>
+                        </div>
+                        <div className="exp-route-stops">
+                          {item.routeStops.map((stop, idx) => {
+                            const isLast = idx === item.routeStops.length - 1;
+                            return (
+                              <React.Fragment key={stop}>
+                                <span className={`exp-route-stop ${isLast ? "is-jetty" : ""}`}>
+                                  {stop}
+                                </span>
+                                {!isLast && <span className="exp-route-arrow" aria-hidden="true">→</span>}
+                              </React.Fragment>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
 
                     {hasPackages ? (
                       <div className="exp-pkg exp-pkg-has">

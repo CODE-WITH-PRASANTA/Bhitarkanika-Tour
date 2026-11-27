@@ -160,8 +160,10 @@ const generateBookingTicketPdf = (b) => {
 
   // Fare Breakdown Box
   curY += boxH + 8;
+  const hasSunset = Boolean(b.sunsetPoint || b.sunsetPointCharge > 0);
+  const sunsetCharge = Number(b.sunsetPointCharge) || (b.sunsetPoint ? 1000 : 0);
   const fareW = W - 32;
-  const fareH = 38;
+  const fareH = hasSunset ? 45 : 38;
   doc.setFillColor(248, 246, 238);
   doc.setDrawColor(...gold);
   doc.roundedRect(16, curY, fareW, fareH, 3, 3, 'FD');
@@ -171,7 +173,7 @@ const generateBookingTicketPdf = (b) => {
   doc.setTextColor(90, 100, 95);
 
   const totalAmount = Number(b.amount || b.totalAmount || 3590);
-  const boatFare = b.boatFare || totalAmount - 90;
+  const boatFare = b.boatFare || totalAmount - 90 - sunsetCharge;
   const permit = b.forestPermit || 40;
   const tax = b.govtTax || 50;
 
@@ -181,15 +183,22 @@ const generateBookingTicketPdf = (b) => {
   doc.text(`Govt Forest Permit (${rs(permit)}) & Boat Tax (${rs(tax)})`, 22, curY + 17);
   doc.text(rs(permit + tax), W - 22, curY + 17, { align: 'right' });
 
+  let lineY = curY + 22;
+  if (hasSunset) {
+    doc.text('Sunset Point Add-on (Afternoon Slot)', 22, curY + 25);
+    doc.text(rs(sunsetCharge), W - 22, curY + 25, { align: 'right' });
+    lineY = curY + 29;
+  }
+
   doc.setDrawColor(215, 195, 150);
-  doc.line(22, curY + 22, W - 22, curY + 22);
+  doc.line(22, lineY, W - 22, lineY);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10.5);
   doc.setTextColor(...green);
-  doc.text('TOTAL AMOUNT PAID (INCL. ALL TAXES & PERMITS)', 22, curY + 30);
+  doc.text('TOTAL AMOUNT PAID (INCL. ALL TAXES & PERMITS)', 22, lineY + 8);
   doc.setFontSize(12.5);
-  doc.text(rs(totalAmount), W - 22, curY + 30, { align: 'right' });
+  doc.text(rs(totalAmount), W - 22, lineY + 8, { align: 'right' });
 
   // Security Notice & Instructions
   curY += fareH + 8;
@@ -468,6 +477,7 @@ const sendBookingConfirmationEmail = async (booking) => {
           <tr><td class="row-label">Package Name</td><td class="row-value">${booking.packageName || 'Bhitarkanika Boat Package'}</td></tr>
           <tr><td class="row-label">Travel Date</td><td class="row-value">${travelDate}</td></tr>
           <tr><td class="row-label">Departure Slot</td><td class="row-value">${timeSlot}</td></tr>
+          ${booking.sunsetPoint ? `<tr><td class="row-label">Sunset Point Add-on</td><td class="row-value" style="color:#b45309; font-weight:700;">Included (+${rs(booking.sunsetPointCharge || 1000)})</td></tr>` : ''}
           <tr><td class="row-label">Boarding Jetty</td><td class="row-value">${fromGate}</td></tr>
           <tr><td class="row-label">Boats Booked</td><td class="row-value">${boatsCount} ${boatsCount > 1 ? 'Boats' : 'Boat'}</td></tr>
           <tr><td class="row-label">Total Guests</td><td class="row-value">${guestsCount} Person(s)</td></tr>

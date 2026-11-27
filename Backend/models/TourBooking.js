@@ -30,6 +30,8 @@ const tourBookingSchema = new mongoose.Schema(
     boatFare: { type: Number, default: 0 },
     forestPermit: { type: Number, default: 0 },
     govtTax: { type: Number, default: 0 },
+    sunsetPoint: { type: Boolean, default: false },
+    sunsetPointCharge: { type: Number, default: 0 },
     status: {
       type: String,
       default: 'Confirmed',
