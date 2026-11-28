@@ -650,7 +650,7 @@ const BookingModal = ({ tour, pkg, onClose }) => {
   };
 
   const changeBoats = (delta) => {
-    const nextBoats = Math.min(10, Math.max(1, boatCount + delta));
+    const nextBoats = Math.min(3, Math.max(1, boatCount + delta));
     setForm((prev) => ({
       ...prev,
       boats: nextBoats,
@@ -659,8 +659,8 @@ const BookingModal = ({ tour, pkg, onClose }) => {
   };
 
   const changePeople = (delta) => {
-    const nextPeople = Math.max(1, peopleNum + delta);
-    const neededBoats = Math.max(boatCount, Math.ceil(nextPeople / 18));
+    const nextPeople = Math.min(54, Math.max(1, peopleNum + delta));
+    const neededBoats = Math.min(3, Math.max(boatCount, Math.ceil(nextPeople / 18)));
     setForm((prev) => ({
       ...prev,
       people: nextPeople,
@@ -672,7 +672,7 @@ const BookingModal = ({ tour, pkg, onClose }) => {
   const handlePeopleInput = (e) => {
     const digits = e.target.value.replace(/\D/g, "").slice(0, 3);
     const nextVal = digits === "" ? "" : parseInt(digits, 10);
-    const neededBoats = nextVal ? Math.max(boatCount, Math.ceil(nextVal / 18)) : boatCount;
+    const neededBoats = nextVal ? Math.min(3, Math.max(boatCount, Math.ceil(nextVal / 18))) : boatCount;
     setForm((prev) => ({
       ...prev,
       people: nextVal,
@@ -1640,7 +1640,7 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                       type="button"
                       className="bk-step-btn"
                       onClick={() => changeBoats(1)}
-                      disabled={boatCount >= 10}
+                      disabled={boatCount >= 3}
                       aria-label="Increase boats"
                     >
                       +
@@ -1683,7 +1683,7 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                       type="button"
                       className="bk-step-btn"
                       onClick={() => changePeople(1)}
-                      disabled={peopleNum >= 180}
+                      disabled={peopleNum >= 54}
                       aria-label="Increase people"
                     >
                       +
