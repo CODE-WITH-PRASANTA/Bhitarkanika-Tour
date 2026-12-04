@@ -59,15 +59,15 @@ const expeditionPackages = [
     tag: "PRIME HERONRY",
     title: "Bagagahana Nesting Cruise",
     route: "Khola Jetty → Bagagahana Island → Suajore Creek → Watchtower",
-    duration: "4 Hours (Morning / Dawn Departure)",
+    duration: "3 – 3.5 Hours (Morning / Dawn Departure)",
     highlights:
       "Mass nesting colonies of 8+ heron and egret species, Asian Openbills, night herons, and cormorant feeding zones.",
-    capacity: "Silent Low-Wake Eco Craft (Up to 6–10 Birders)",
+    capacity: "Silent Low-Wake Eco Craft (18 Seater)",
   },
   {
     tag: "COASTAL MIGRATION",
     title: "Estuarine Wader & Raptor Trail",
-    route: "Gupti Ghat → Barunei Mudflats → Ekakula Estuary Spits",
+    route: "Jaynagar Jetty → Barunei Mudflats → Ekakula Estuary Spits",
     duration: "Full Day / 6–7 Hours (Tide Synchronized)",
     highlights:
       "Migratory waders, curlews, plovers, godwits, Brahminy Kites, Osprey hunting dives, and White-bellied Sea Eagles.",
@@ -77,7 +77,7 @@ const expeditionPackages = [
     tag: "SPECIALIST TRAIL",
     title: "Mangrove Kingfisher & Pitta Census",
     route: "Dangmal Forest Buffer & Narrow Creeks → Habalikhati Forest Edge",
-    duration: "Dawn Trail (6:00 AM – 10:30 AM)",
+    duration: "Dawn Trail (3 – 3.5 Hours)",
     highlights:
       "Tracking 8 kingfisher species (Brown-winged, Ruddy, Pied, Black-capped), Mangrove Pitta, and nocturnal owls.",
     capacity: "Private Custom Boat with Master Spotter",
@@ -87,7 +87,7 @@ const expeditionPackages = [
 const birdingFAQs = [
   {
     q: "What is the peak season to witness migratory birds in Bhitarkanika?",
-    a: "The winter migratory window runs from November through late February, bringing thousands of trans-Himalayan waterfowl, ducks, and waders. For breeding local migrants like Asian Openbills and Darters, the peak nesting months at Bagagahana heronry are July to October.",
+    a: "The winter migratory window runs from October through February, bringing thousands of trans-Himalayan waterfowl, ducks, and waders. For breeding local migrants like Asian Openbills and Darters, the peak nesting months at Bagagahana heronry are July to October.",
   },
   {
     q: "Which specific areas are best for bird photography?",
@@ -111,17 +111,12 @@ const MigratoryBirds = () => {
   const [activeTab, setActiveTab] = useState("bird-expedition");
   const [activeImage, setActiveImage] = useState(null);
   const [faqIndex, setFaqIndex] = useState(0);
-  const [formSubmitted, setFormSubmitted] = useState(false);
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
 
     if (tabId === "species-guide") {
       setFaqIndex(0);
-    }
-
-    if (tabId === "book-tour") {
-      setFormSubmitted(false);
     }
 
     document.getElementById("migratory-birds")?.scrollIntoView({
@@ -260,7 +255,7 @@ const MigratoryBirds = () => {
                   <h3>Planning an Avian Expedition to Bhitarkanika?</h3>
                   <p>
                     Secure specialized silent boats with ornithologist spotters
-                    early during the winter migration peak (November–February).
+                    early during the winter migration peak (October – February).
                   </p>
                 </div>
 
@@ -280,7 +275,7 @@ const MigratoryBirds = () => {
             <div className="MigratoryBirds__viewPane">
               <div className="MigratoryBirds__eyebrow">
                 <span className="MigratoryBirds__eyebrowLine" />
-                <span>FIELD KNOWLEDGE & SEASON TIMETABLES</span>
+                <span>FIELD KNOWLEDGE &amp; SEASON TIMETABLES</span>
               </div>
 
               <h1 className="MigratoryBirds__pageTitle">
@@ -309,8 +304,12 @@ const MigratoryBirds = () => {
                         className="MigratoryBirds__planTrigger"
                         onClick={() => setFaqIndex(isOpen ? -1 : index)}
                       >
-                        <span>
-                          {String(index + 1).padStart(2, "0")}. {item.q}
+                        <span className="MigratoryBirds__planIndex">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <span className="MigratoryBirds__planQuestion">
+                          {item.q}
                         </span>
 
                         <span className="MigratoryBirds__planToggle">
@@ -327,23 +326,23 @@ const MigratoryBirds = () => {
               </div>
 
               <div className="MigratoryBirds__routeBox">
-                <h3>Prime Birdwatching Sectors & Hotspots</h3>
+                <h3>Prime Birdwatching Sectors &amp; Hotspots</h3>
 
                 <ul>
                   <li>
-                    <strong>Bagagahana & Dangmal Creek:</strong> Ground zero for
+                    <strong>Bagagahana &amp; Dangmal Creek:</strong> Ground zero for
                     the monumental monsoon breeding season (July–October) where
                     thousands of openbills and herons raise broods across mangrove trees.
                   </li>
 
                   <li>
-                    <strong>Raipati & Suajore Mudflats:</strong> Low-tide exposed banks
+                    <strong>Raipati &amp; Suajore Mudflats:</strong> Low-tide exposed banks
                     serving as feeding grounds for Eurasian Curlews, Common Redshanks,
                     Terek Sandpipers, and Greater Flamingos.
                   </li>
 
                   <li>
-                    <strong>Habalikhati & Hukitola Coastline:</strong> Open sea and
+                    <strong>Habalikhati &amp; Hukitola Coastline:</strong> Open sea and
                     estuary mouths frequented by White-bellied Sea Eagles, Brahminy
                     Kites, Ospreys, and Caspian Terns.
                   </li>
@@ -381,7 +380,7 @@ const MigratoryBirds = () => {
             <div className="MigratoryBirds__viewPane">
               <div className="MigratoryBirds__eyebrow">
                 <span className="MigratoryBirds__eyebrowLine" />
-                <span>EXPEDITION REGISTRATION & SLOTS</span>
+                <span>EXPEDITION REGISTRATION &amp; SLOTS</span>
               </div>
 
               <h1 className="MigratoryBirds__pageTitle">
@@ -403,7 +402,7 @@ const MigratoryBirds = () => {
             <div className="MigratoryBirds__viewPane">
               <div className="MigratoryBirds__eyebrow">
                 <span className="MigratoryBirds__eyebrowLine" />
-                <span>MIGRATORY & RESIDENT AVIAN ARCHIVE</span>
+                <span>MIGRATORY &amp; RESIDENT AVIAN ARCHIVE</span>
               </div>
 
               <h1 className="MigratoryBirds__pageTitle">
@@ -530,7 +529,7 @@ const MigratoryBirds = () => {
                 onClick={() => handleTabChange("species-guide")}
               >
                 <span className="MigratoryBirds__downloadIcon">02</span>
-                <strong>Seasons & Guides</strong>
+                <strong>Seasons &amp; Guides</strong>
                 <small>View guide ↗</small>
               </button>
             </div>

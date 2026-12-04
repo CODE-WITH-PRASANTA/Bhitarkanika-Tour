@@ -1,12 +1,99 @@
 import React, { useEffect, useState } from "react";
 import "./WhiteCrocodile.css";
 import EnquireNow from "../../Components/EnquireNow/EnquireNow";
+
 import whiteCrocOne from "../../assets/white-crocodile-1.png";
 import whiteCrocTwo from "../../assets/white-crocodile-2.png";
 import whiteCrocThree from "../../assets/white-crocodile-3.png";
 import whiteCrocFour from "../../assets/white-crocodile-4.png";
 import whiteCrocFive from "../../assets/white-crocodile-5.png";
 import whiteCrocSix from "../../assets/white-crocodile-6.png";
+
+// ============================================
+// WHATSAPP SETTINGS
+// ============================================
+
+const WHATSAPP_NUMBER = "918328982394";
+const WHATSAPP_DISPLAY = "+91 83289 82394";
+const GENERAL_MESSAGE =
+  "Hello Bhitarkanika Boat Booking! I would like to know about white crocodile safari availability and today's tide timings.";
+
+const whatsappLink = (message) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+// ============================================
+// ICONS
+// ============================================
+
+const ICONS = {
+  pin: (
+    <>
+      <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 20a6 6 0 0 1 12 0" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M17 14.5a5 5 0 0 1 4 5.5" />
+    </>
+  ),
+};
+
+const Icon = ({ name }) => (
+  <svg
+    className="WhiteCrocodile__icon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {ICONS[name]}
+  </svg>
+);
+
+const WaIcon = () => (
+  <svg
+    className="WhiteCrocodile__waIcon"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.74 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.43-8.43zM12.05 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+  </svg>
+);
+
+const WhatsAppLink = ({ message = GENERAL_MESSAGE, className, children }) => (
+  <a
+    className={className}
+    href={whatsappLink(message)}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {children}
+  </a>
+);
+
+// ============================================
+// DATA
+// ============================================
 
 const galleryImages = [
   {
@@ -54,24 +141,33 @@ const navTabs = [
   { id: "white-croc-gallery", label: "White Croc Gallery" },
 ];
 
+const heroStats = [
+  { value: "Leucistic", label: "Rare Pale Morph" },
+  { value: "3 – 3.5 hrs", label: "Safari Slot" },
+  { value: "Oct – Feb", label: "Best Safari Season" },
+  { value: "18 Seater", label: "Authorized Boats" },
+];
+
 const safariPackages = [
   {
     tag: "SIGNATURE TOUR",
     title: "Dangmal Research & White Croc Expedition",
-    route: "Khola Jetty → Dangmal Island Pier → Captive Breeding Facility → Suajore Creek",
-    duration: "3.5 to 4 Hours",
+    route:
+      "Khola Jetty → Dangmal Island Pier → Captive Breeding Facility → Suajore Creek",
+    duration: "3 to 3.5 Hours",
     highlights:
       "Exclusive guided viewing of captive and wild leucistic (white) estuarine crocodiles, offspring of the famous 'Gori', museum tour, and creek cruising.",
-    capacity: "Authorized Motor Cruisers (Up to 8 / 14 / 20 Seats)",
+    capacity: "18 Seater Authorized Boat",
   },
   {
     tag: "CONSERVATION FOCUS",
     title: "Captive Rearing & Hatchery Trail",
-    route: "Khola Ghat → Dangmal Interpretive Centre → Incubation Pools → Core Glades",
-    duration: "4 to 5 Hours",
+    route:
+      "Khola Ghat → Dangmal Interpretive Centre → Incubation Pools → Core Glades",
+    duration: "3 to 3.5 Hours",
     highlights:
       "In-depth educational walkthrough of the Forest Department's egg incubation programs, white morph conservation biology, and white croc enclosure.",
-    capacity: "Eco-Boat Transfer + Certified Forest Naturalist",
+    capacity: "18 Seater Eco-Boat + Certified Forest Naturalist",
   },
   {
     tag: "DELTA WILD TRACK",
@@ -80,7 +176,7 @@ const safariPackages = [
     duration: "Full Day / 6 Hours (Tide Synchronized)",
     highlights:
       "Track free-roaming wild sub-adults and pale-morph saltwater crocodiles along exposed mudflats during low-tide basking hours.",
-    capacity: "High-Stability Safari Cruiser (Up to 10–12 Guests)",
+    capacity: "18 Seater High-Stability Safari Cruiser",
   },
 ];
 
@@ -99,20 +195,29 @@ const whiteCrocFAQs = [
   },
   {
     q: "How does Bhitarkanika Boat Booking arrange this tour?",
-    a: "Bhitarkanika Boat Booking provides authorized safari crafts departing from Khola Jetty that cruise through core estuarine creeks directly to the Dangmal Forest pier, with dedicated time allocated for the white crocodile facility and nature trails.",
+    a: "Bhitarkanika Boat Booking provides authorized 18-seater safari crafts departing from Khola Jetty that cruise through core estuarine creeks directly to the Dangmal Forest pier, with dedicated time allocated for the white crocodile facility and nature trails.",
   },
   {
     q: "When is the best season to plan a white crocodile tour?",
-    a: "The prime window is from October through April when clear skies encourage long basking sessions on exposed riverbanks. Note that the core park remains closed annually from May 1 to July 31 for the crocodile breeding season.",
+    a: "The prime window is from October through February when clear skies encourage long basking sessions on exposed riverbanks. Note that the core park remains closed annually from May 1 to July 31 for the crocodile breeding season.",
   },
 ];
+
+// ============================================
+// COMPONENT
+// ============================================
 
 const WhiteCrocodile = () => {
   const [activeTab, setActiveTab] = useState("white-croc-safari");
   const [activeImage, setActiveImage] = useState(null);
   const [faqIndex, setFaqIndex] = useState(0);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [selectedPassengers, setSelectedPassengers] = useState(2);
+
+  const scrollToTop = () => {
+    document.getElementById("white-crocodile")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
@@ -121,15 +226,11 @@ const WhiteCrocodile = () => {
       setFaqIndex(0);
     }
 
-    if (tabId === "book-safari") {
-      setFormSubmitted(false);
-      setSelectedPassengers(2);
-    }
+    scrollToTop();
+  };
 
-    document.getElementById("white-crocodile")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+  const handleBookPackage = () => {
+    handleTabChange("book-safari");
   };
 
   useEffect(() => {
@@ -169,19 +270,21 @@ const WhiteCrocodile = () => {
             <div className="WhiteCrocodile__viewPane">
               <div className="WhiteCrocodile__eyebrow">
                 <span className="WhiteCrocodile__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • RARE ESTUARINE EXPEDITION</span>
+                <span>BHITARKANIKA BOAT BOOKING • RARE ESTUARINE EXPEDITION</span>
               </div>
 
               <h1 className="WhiteCrocodile__pageTitle">
-                Rare White Crocodiles <span>of Bhitarkanika National Park.</span>
+                Rare White Crocodiles{" "}
+                <span>of Bhitarkanika National Park.</span>
               </h1>
 
               <p className="WhiteCrocodile__lead">
-                Discover one of nature’s rarest wonders aboard authorized cruisers by
-                Bhitarkanika Boat Booking. Journey through the tidal mangrove rivers
-                to Dangmal, home to the world's most famous genetic lineage of leucistic
-                saltwater crocodiles—including the legacy of the legendary white crocodile
-                "Gori" and her descendants.
+                Discover one of nature’s rarest wonders aboard authorized
+                18-seater cruisers by Bhitarkanika Boat Booking. Journey through
+                the tidal mangrove rivers to Dangmal, home to the world's most
+                famous genetic lineage of leucistic saltwater crocodiles—including
+                the legacy of the legendary white crocodile "Gori" and her
+                descendants.
               </p>
 
               <figure className="WhiteCrocodile__heroFigure">
@@ -191,13 +294,27 @@ const WhiteCrocodile = () => {
                   alt="Rare leucistic white saltwater crocodile basking in Bhitarkanika"
                 />
 
+                <span className="WhiteCrocodile__heroChip">
+                  <Icon name="pin" /> Khola · Chandbali
+                </span>
+
                 <figcaption className="WhiteCrocodile__heroCaption">
                   <span className="WhiteCrocodile__heroCaptionDot" />
                   <span>
-                    Bhitarkanika Boat Booking • Certified Guides & Captive Rearing Tours
+                    Bhitarkanika Boat Booking • 18-Seater Cruisers &amp;
+                    Captive Rearing Tours
                   </span>
                 </figcaption>
               </figure>
+
+              <div className="WhiteCrocodile__stats">
+                {heroStats.map((stat) => (
+                  <div key={stat.label} className="WhiteCrocodile__stat">
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
 
               {/* HIGHLIGHT PILLARS */}
               <div className="WhiteCrocodile__featureGrid">
@@ -205,8 +322,9 @@ const WhiteCrocodile = () => {
                   <span className="WhiteCrocodile__specNum">01</span>
                   <h3>Leucistic Wonder</h3>
                   <p>
-                    Unlike total albinos, Bhitarkanika's white crocodiles have a natural ivory-pale
-                    pigmentation with dark pigmented eyes, making them an evolutionary marvel.
+                    Unlike total albinos, Bhitarkanika's white crocodiles have a
+                    natural ivory-pale pigmentation with dark pigmented eyes,
+                    making them an evolutionary marvel.
                   </p>
                 </div>
 
@@ -214,17 +332,19 @@ const WhiteCrocodile = () => {
                   <span className="WhiteCrocodile__specNum">02</span>
                   <h3>Dangmal Breeding Center</h3>
                   <p>
-                    Up-close access to open breeding ponds where white crocodiles and hatchlings
-                    are preserved and monitored by the Odisha Forest Department.
+                    Up-close access to open breeding ponds where white
+                    crocodiles and hatchlings are preserved and monitored by the
+                    Odisha Forest Department.
                   </p>
                 </div>
 
                 <div className="WhiteCrocodile__specBox">
                   <span className="WhiteCrocodile__specNum">03</span>
-                  <h3>River & Enclosure Tour</h3>
+                  <h3>River &amp; Enclosure Tour</h3>
                   <p>
-                    Combines scenic boat safaris through crocodile-rich creeks with
-                    walking tours through Dangmal's interpretive center and watchtower.
+                    Combines 3 to 3.5 hrs scenic boat safaris through
+                    crocodile-rich creeks with walking tours through Dangmal's
+                    interpretive center and watchtower.
                   </p>
                 </div>
               </div>
@@ -232,7 +352,7 @@ const WhiteCrocodile = () => {
               {/* SAFARI PACKAGES */}
               <div className="WhiteCrocodile__packageSection">
                 <div className="WhiteCrocodile__subHeader">
-                  <span>EXPEDITIONS BY Bhitarkanika Boat Booking</span>
+                  <span>EXPEDITIONS BY BHITARKANIKA BOAT BOOKING</span>
                   <h2>Curated White Crocodile Safari Routes</h2>
                 </div>
 
@@ -250,12 +370,33 @@ const WhiteCrocodile = () => {
                         <strong>Route:</strong> {pkg.route}
                       </p>
                       <div className="WhiteCrocodile__packageMeta">
-                        <span>⏱ {pkg.duration}</span>
-                        <span>👥 {pkg.capacity}</span>
+                        <span>
+                          <Icon name="clock" /> {pkg.duration}
+                        </span>
+                        <span>
+                          <Icon name="users" /> {pkg.capacity}
+                        </span>
                       </div>
                       <p className="WhiteCrocodile__packageDesc">
                         {pkg.highlights}
                       </p>
+
+                      <div className="WhiteCrocodile__packageActions">
+                        <button
+                          type="button"
+                          className="WhiteCrocodile__pkgBtn"
+                          onClick={handleBookPackage}
+                        >
+                          Book This Safari ↗
+                        </button>
+
+                        <WhatsAppLink
+                          className="WhiteCrocodile__pkgBtn WhiteCrocodile__pkgBtn--wa"
+                          message={`Hello Bhitarkanika Boat Booking! I'm interested in the "${pkg.title}". Please share availability and pricing.`}
+                        >
+                          <WaIcon /> Ask on WhatsApp
+                        </WhatsAppLink>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -263,20 +404,29 @@ const WhiteCrocodile = () => {
 
               <div className="WhiteCrocodile__actionBanner">
                 <div>
-                  <h3>Ready to Witness the White Crocodiles with Bhitarkanika Boat Booking?</h3>
+                  <h3>
+                    Ready to Witness the White Crocodiles with Bhitarkanika Boat
+                    Booking?
+                  </h3>
                   <p>
-                    Pre-reserve your safari vessel from Khola Jetty to guarantee preferred gate
-                    manifest clearances, prime tide timings, and expert forest guide allocation.
+                    Pre-reserve your 18-seater safari vessel from Khola Jetty to
+                    guarantee preferred gate manifest clearances, prime tide
+                    timings, and expert forest guide allocation (Oct – Feb).
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  className="WhiteCrocodile__btnPrimary"
-                  onClick={() => handleTabChange("book-safari")}
-                >
-                  Reserve Safari Boat ↗
-                </button>
+                <div className="WhiteCrocodile__bannerActions">
+                  <button
+                    type="button"
+                    className="WhiteCrocodile__btnPrimary"
+                    onClick={() => handleTabChange("book-safari")}
+                  >
+                    Reserve Safari Boat ↗
+                  </button>
+                  <WhatsAppLink className="WhiteCrocodile__btnWhatsApp">
+                    <WaIcon /> Chat on WhatsApp
+                  </WhatsAppLink>
+                </div>
               </div>
             </div>
           )}
@@ -286,16 +436,18 @@ const WhiteCrocodile = () => {
             <div className="WhiteCrocodile__viewPane">
               <div className="WhiteCrocodile__eyebrow">
                 <span className="WhiteCrocodile__eyebrowLine" />
-                <span>GENETICS, HISTORY & CONSERVATION</span>
+                <span>GENETICS, HISTORY &amp; CONSERVATION</span>
               </div>
 
               <h1 className="WhiteCrocodile__pageTitle">
-                Everything Required <span>To Understand the White Crocodile.</span>
+                Everything Required{" "}
+                <span>To Understand the White Crocodile.</span>
               </h1>
 
               <p className="WhiteCrocodile__lead">
-                Explore the conservation history of Gori, the difference between albinism
-                and leucism, and guidelines for visiting the breeding pools and tidal mudflats.
+                Explore the conservation history of Gori, the difference between
+                albinism and leucism, and guidelines for visiting the breeding
+                pools and tidal mudflats.
               </p>
 
               <div className="WhiteCrocodile__planAccordion">
@@ -315,10 +467,12 @@ const WhiteCrocodile = () => {
                         className="WhiteCrocodile__planTrigger"
                         onClick={() => setFaqIndex(isOpen ? -1 : index)}
                       >
-                        <span>
-                          {String(index + 1).padStart(2, "0")}. {item.q}
+                        <span className="WhiteCrocodile__planIndex">
+                          {String(index + 1).padStart(2, "0")}
                         </span>
-
+                        <span className="WhiteCrocodile__planQuestion">
+                          {item.q}
+                        </span>
                         <span className="WhiteCrocodile__planToggle">
                           {isOpen ? "−" : "+"}
                         </span>
@@ -333,30 +487,33 @@ const WhiteCrocodile = () => {
               </div>
 
               <div className="WhiteCrocodile__routeBox">
-                <h3>Sighting Points & Habitat Highlights</h3>
+                <h3>Sighting Points &amp; Habitat Highlights</h3>
 
                 <ul>
                   <li>
-                    <strong>Dangmal Dedicated White Croc Enclosure:</strong> The primary location
-                    housing living descendants of Gori, protected from territorial wild bulls.
+                    <strong>Dangmal Dedicated White Croc Enclosure:</strong> The
+                    primary location housing living descendants of Gori,
+                    protected from territorial wild bulls.
                   </li>
 
                   <li>
-                    <strong>Dangmal to Suajore Confluence:</strong> Brackish mangrove riverbanks
-                    where rare wild pale-phase estuarine crocodiles occasionally haul out during mid-day low tides.
+                    <strong>Dangmal to Suajore Confluence:</strong> Brackish
+                    mangrove riverbanks where rare wild pale-phase estuarine
+                    crocodiles occasionally haul out during mid-day low tides.
                   </li>
 
                   <li>
-                    <strong>Interpretation Museum & Skeletal Display:</strong> Houses the
-                    preserved history, skull specimens, and archival records of Bhitarkanika's world-record
-                    estuarine reptiles.
+                    <strong>Interpretation Museum &amp; Skeletal Display:</strong>{" "}
+                    Houses the preserved history, skull specimens, and archival
+                    records of Bhitarkanika's world-record estuarine reptiles.
                   </li>
                 </ul>
 
                 <p className="WhiteCrocodile__routeNote">
-                  <strong>Breeding Season Advisory:</strong> The sanctuary remains strictly
-                  closed to tourists every year between <strong>May 1 and July 31</strong> during the
-                  nesting season. Advance bookings are advised for winter weekends.
+                  <strong>Breeding Season Advisory:</strong> The sanctuary
+                  remains strictly closed to tourists every year between{" "}
+                  <strong>May 1 and July 31</strong> during the nesting season.
+                  Advance bookings are advised for peak season (Oct – Feb).
                 </p>
               </div>
 
@@ -364,18 +521,27 @@ const WhiteCrocodile = () => {
                 <div>
                   <h3>Planning a Research, Student or Family Tour?</h3>
                   <p>
-                    Speak with our dock managers at Bhitarkanika Boat Booking for custom
-                    safari departures synchronized with low-tide basking periods.
+                    Speak with our dock managers at Bhitarkanika Boat Booking for
+                    custom 18-seater safari departures synchronized with low-tide
+                    basking periods.
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  className="WhiteCrocodile__btnPrimary"
-                  onClick={() => handleTabChange("book-safari")}
-                >
-                  Send Safari Inquiry ↗
-                </button>
+                <div className="WhiteCrocodile__bannerActions">
+                  <button
+                    type="button"
+                    className="WhiteCrocodile__btnPrimary"
+                    onClick={() => handleTabChange("book-safari")}
+                  >
+                    Send Safari Inquiry ↗
+                  </button>
+                  <WhatsAppLink
+                    className="WhiteCrocodile__btnWhatsApp"
+                    message="Hello Bhitarkanika Boat Booking! I have a question about white crocodile tour availability and timing."
+                  >
+                    <WaIcon /> Chat on WhatsApp
+                  </WhatsAppLink>
+                </div>
               </div>
             </div>
           )}
@@ -385,7 +551,7 @@ const WhiteCrocodile = () => {
             <div className="WhiteCrocodile__viewPane">
               <div className="WhiteCrocodile__eyebrow">
                 <span className="WhiteCrocodile__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • EXPEDITION REGISTRATION</span>
+                <span>BHITARKANIKA BOAT BOOKING • EXPEDITION REGISTRATION</span>
               </div>
 
               <h1 className="WhiteCrocodile__pageTitle">
@@ -393,9 +559,10 @@ const WhiteCrocodile = () => {
               </h1>
 
               <p className="WhiteCrocodile__lead">
-                Submit your expected travel dates and party details. Bhitarkanika Boat Booking
-                will coordinate forest gate entry clearances, verify daily tide windows, and
-                confirm your dedicated safari vessel.
+                Submit your expected travel dates and party details.
+                Bhitarkanika Boat Booking will coordinate forest gate entry
+                clearances, verify daily tide windows, and confirm your
+                dedicated 18-seater safari vessel.
               </p>
 
               <EnquireNow isInline={true} />
@@ -407,7 +574,7 @@ const WhiteCrocodile = () => {
             <div className="WhiteCrocodile__viewPane">
               <div className="WhiteCrocodile__eyebrow">
                 <span className="WhiteCrocodile__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • FIELD GALLERY</span>
+                <span>BHITARKANIKA BOAT BOOKING • FIELD GALLERY</span>
               </div>
 
               <h1 className="WhiteCrocodile__pageTitle">
@@ -416,8 +583,8 @@ const WhiteCrocodile = () => {
 
               <p className="WhiteCrocodile__lead">
                 Browse photographs of white crocodiles captured during expeditions
-                to the captive research center and wild mangrove creeks of Bhitarkanika.
-                Click any photograph to view full-screen details.
+                to the captive research center and wild mangrove creeks of
+                Bhitarkanika. Click any photograph to view full-screen details.
               </p>
 
               <div className="WhiteCrocodile__galleryPageGrid">
@@ -437,7 +604,7 @@ const WhiteCrocodile = () => {
                         {img.title}
                       </span>
                       <span className="WhiteCrocodile__galleryLocation">
-                        <span aria-hidden="true">📍</span> {img.location}
+                        <Icon name="pin" /> {img.location}
                       </span>
                     </span>
                   </button>
@@ -479,12 +646,9 @@ const WhiteCrocodile = () => {
             </nav>
           </div>
 
-          {/* SUPPORT CARD */}
+          {/* SUPPORT CARD → WHATSAPP */}
           <div className="WhiteCrocodile__supportCard">
-            <div
-              className="WhiteCrocodile__supportIcon"
-              aria-hidden="true"
-            >
+            <div className="WhiteCrocodile__supportIcon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
                 <path
                   d="M5 13v-2a7 7 0 0 1 14 0v2"
@@ -520,23 +684,28 @@ const WhiteCrocodile = () => {
             </div>
 
             <div className="WhiteCrocodile__supportHeading">
-              <span>Bhitarkanika Boat Booking</span>
+              <span>BHITARKANIKA BOAT BOOKING</span>
               <h3>Need Safari Advice?</h3>
             </div>
 
             <p>
-              Tidal levels and sunny hours directly control crocodile basking visibility.
-              Speak with our dock managers for today's tide tables and enclosure visiting hours.
+              Tidal levels and sunny hours directly control crocodile basking
+              visibility. Speak with our dock managers for today's tide tables
+              and 18-seater boat availability.
             </p>
 
-            <button
-              type="button"
-              className="WhiteCrocodile__supportLink"
-              onClick={() => handleTabChange("book-safari")}
-            >
-              <span>Connect with Jetty Desk</span>
-              <span aria-hidden="true">↗</span>
-            </button>
+            <WhatsAppLink className="WhiteCrocodile__supportWa">
+              <span className="WhiteCrocodile__waBadge">
+                <WaIcon />
+              </span>
+              <span className="WhiteCrocodile__waText">
+                <strong>Connect with Jetty Desk</strong>
+                <small>Chat on WhatsApp · {WHATSAPP_DISPLAY}</small>
+              </span>
+              <span className="WhiteCrocodile__waArrow" aria-hidden="true">
+                ↗
+              </span>
+            </WhatsAppLink>
           </div>
 
           {/* QUICK LINKS */}
@@ -565,7 +734,7 @@ const WhiteCrocodile = () => {
                 onClick={() => handleTabChange("leucism-guide")}
               >
                 <span className="WhiteCrocodile__downloadIcon">02</span>
-                <strong>Gori & Genetics</strong>
+                <strong>Gori &amp; Genetics</strong>
                 <small>Read field guide ↗</small>
               </button>
             </div>
@@ -579,29 +748,34 @@ const WhiteCrocodile = () => {
             </div>
 
             <div className="WhiteCrocodile__contactInfo">
-              <span
-                className="WhiteCrocodile__contactInfoIcon"
-                aria-hidden="true"
-              >
-                📍
+              <span className="WhiteCrocodile__contactInfoIcon">
+                <Icon name="pin" />
               </span>
               <div>
                 <strong>Primary Jetty Location</strong>
                 <p>
-                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha 754225
+                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha
+                  754225
                 </p>
               </div>
             </div>
 
             <div className="WhiteCrocodile__contactInfo">
-              <span
-                className="WhiteCrocodile__contactInfoIcon"
-                aria-hidden="true"
-              >
-                ✉
+              <span className="WhiteCrocodile__contactInfoIcon WhiteCrocodile__contactInfoIcon--wa">
+                <WaIcon />
               </span>
               <div>
-                <strong>Official Bookings & Inquiries</strong>
+                <strong>Boat Service WhatsApp</strong>
+                <WhatsAppLink>{WHATSAPP_DISPLAY}</WhatsAppLink>
+              </div>
+            </div>
+
+            <div className="WhiteCrocodile__contactInfo">
+              <span className="WhiteCrocodile__contactInfoIcon">
+                <Icon name="mail" />
+              </span>
+              <div>
+                <strong>Official Bookings &amp; Inquiries</strong>
                 <a href="mailto:safari@bhitarakanikaboatservice.com">
                   safari@bhitarakanikaboatservice.com
                 </a>
@@ -609,11 +783,8 @@ const WhiteCrocodile = () => {
             </div>
 
             <div className="WhiteCrocodile__contactInfo">
-              <span
-                className="WhiteCrocodile__contactInfoIcon"
-                aria-hidden="true"
-              >
-                🕒
+              <span className="WhiteCrocodile__contactInfoIcon">
+                <Icon name="clock" />
               </span>
               <div>
                 <strong>Forest Gate Operating Hours</strong>
@@ -655,7 +826,9 @@ const WhiteCrocodile = () => {
               <div>
                 <span>{galleryImages[activeImage].category}</span>
                 <h3>{galleryImages[activeImage].title}</h3>
-                <small>📍 {galleryImages[activeImage].location}</small>
+                <small>
+                  <Icon name="pin" /> {galleryImages[activeImage].location}
+                </small>
               </div>
 
               <span className="WhiteCrocodile__lightboxCount">
@@ -677,6 +850,13 @@ const WhiteCrocodile = () => {
               >
                 ← Previous
               </button>
+
+              <WhatsAppLink
+                className="WhiteCrocodile__lightboxWa"
+                message={`Hello Bhitarkanika Boat Booking! I liked "${galleryImages[activeImage].title}" (${galleryImages[activeImage].location}). Can I book a safari to this area?`}
+              >
+                <WaIcon /> Book this area
+              </WhatsAppLink>
 
               <button
                 type="button"

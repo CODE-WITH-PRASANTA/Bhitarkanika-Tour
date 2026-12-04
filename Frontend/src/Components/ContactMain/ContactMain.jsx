@@ -1,18 +1,17 @@
-
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import './ContactMain.css'
 
 const LOCATION = {
-  name: 'Bhitarkanika, Kendrapara',
-  address: 'Bhitarkanika, Kendrapara, Odisha, India',
-  email: 'info@yourdomain.com',
-  phone: '+91 XXXXX XXXXX',
-  query: 'Bhitarkanika National Park, Odisha, India',
+  name: 'Khola Boating Point, Rajnagar',
+  address: 'Khola Boating Point, Rajnagar, Kendrapara, Odisha, 754248',
+  email: 'bhitarkanikaboatservice@gmail.com',
+  phone: '+91 832 898 2394',
+  query: 'Khola Boating Point, Rajnagar, Kendrapara, Odisha 754248',
 }
 
 const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
   LOCATION.query
-)}&z=12&output=embed`
+)}&z=13&output=embed`
 
 const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   LOCATION.query
@@ -108,10 +107,11 @@ const ContactIcon = ({ type }) => {
 const contactItems = [
   {
     id: 'location',
-    eyebrow: 'VISIT OUR OFFICE',
+    eyebrow: 'VISIT OUR BOATING POINT',
     title: 'Our Location',
-    lines: ['Bhitarkanika, Kendrapara', 'Odisha, India'],
+    lines: ['Khola Boating Point, Rajnagar', 'Kendrapara, Odisha, 754248'],
     icon: 'location',
+    scrollToMap: true,
   },
   {
     id: 'email',
@@ -129,13 +129,27 @@ const contactItems = [
   },
 ]
 
-const API_ENQUIRY_URL = `${import.meta.env.VITE_API_BASE}/enquiries`;
+const API_ENQUIRY_URL = `${import.meta.env.VITE_API_BASE}/enquiries`
 
 const ContactMain = () => {
   const [form, setForm] = useState(initialForm)
   const [sent, setSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
+  const [mapHighlighted, setMapHighlighted] = useState(false)
+
+  const mapSectionRef = useRef(null)
+
+  const handleScrollToMap = () => {
+    mapSectionRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
+    setMapHighlighted(true)
+    window.setTimeout(() => {
+      setMapHighlighted(false)
+    }, 1600)
+  }
 
   const handleChange = (e) => {
     const { name, value, checked, type } = e.target
@@ -186,9 +200,7 @@ const ContactMain = () => {
   return (
     <section className="ContactMain">
       <div className="ContactMain__container">
-
         <div className="ContactMain__grid">
-
           {/* LEFT: CONTACT FORM */}
           <div className="ContactMain__form-card">
             <div className="ContactMain__form-header">
@@ -218,7 +230,6 @@ const ContactMain = () => {
 
             <form className="ContactMain__form" onSubmit={handleSubmit}>
               <div className="ContactMain__row">
-
                 <div className="ContactMain__field">
                   <ContactIcon type="user" />
                   <input
@@ -277,7 +288,6 @@ const ContactMain = () => {
                     required
                   />
                 </div>
-
               </div>
 
               <div className="ContactMain__field ContactMain__field--message">
@@ -329,7 +339,6 @@ const ContactMain = () => {
 
           {/* RIGHT: CONTACT INFORMATION */}
           <aside className="ContactMain__info">
-
             <div className="ContactMain__info-header">
               <span className="ContactMain__eyebrow">
                 CONTACT DETAILS
@@ -337,20 +346,41 @@ const ContactMain = () => {
               </span>
 
               <h2 className="ContactMain__info-title">
-                We'd Love to
+                We&apos;d Love to
                 <br />
                 <span>Hear From You.</span>
               </h2>
 
               <p className="ContactMain__info-description">
-                Whether you need assistance or simply want to say hello,
+                Whether you need assistance with boat bookings or simply want to say hello,
                 our team is ready to help.
               </p>
             </div>
 
             <div className="ContactMain__info-list">
               {contactItems.map((item, index) => (
-                <article className="ContactMain__item" key={item.id}>
+                <article
+                  className={`ContactMain__item ${
+                    item.scrollToMap ? 'ContactMain__item--clickable' : ''
+                  }`}
+                  key={item.id}
+                  onClick={item.scrollToMap ? handleScrollToMap : undefined}
+                  role={item.scrollToMap ? 'button' : undefined}
+                  tabIndex={item.scrollToMap ? 0 : undefined}
+                  aria-label={
+                    item.scrollToMap ? 'Jump to map for Our Location' : undefined
+                  }
+                  onKeyDown={
+                    item.scrollToMap
+                      ? (e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            handleScrollToMap()
+                          }
+                        }
+                      : undefined
+                  }
+                >
                   <div className="ContactMain__icon-box">
                     <ContactIcon type={item.icon} />
                   </div>
@@ -370,7 +400,7 @@ const ContactMain = () => {
                           {item.id === 'email' && i === 0 ? (
                             <a href={`mailto:${line}`}>{line}</a>
                           ) : item.id === 'phone' && i === 0 ? (
-                            <a href={`tel:${line.replace(/\s/g, '')}`}>
+                            <a href={`tel:${line.replace(/\s+/g, '')}`}>
                               {line}
                             </a>
                           ) : (
@@ -381,6 +411,21 @@ const ContactMain = () => {
                         </React.Fragment>
                       ))}
                     </p>
+
+                    {item.scrollToMap && (
+                      <a
+                        href="#contact-map-section"
+                        className="ContactMain__jump-link"
+                        onClick={(e) => {
+                          e.preventDefault()
+                          e.stopPropagation()
+                          handleScrollToMap()
+                        }}
+                      >
+                        Jump to map
+                        <ContactIcon type="arrow" />
+                      </a>
+                    )}
                   </div>
 
                   <span className="ContactMain__item-number">
@@ -398,7 +443,7 @@ const ContactMain = () => {
 
               <div className="ContactMain__support-text">
                 <h4>Here when you need us</h4>
-                <p>Reach out and let's plan your next step.</p>
+                <p>Reach out and let&apos;s plan your next step.</p>
               </div>
 
               <div className="ContactMain__support-divider" />
@@ -411,14 +456,17 @@ const ContactMain = () => {
                 <ContactIcon type="plus" />
               </a>
             </div>
-
           </aside>
         </div>
 
-        
-       
         {/* MAP SECTION */}
-        <section className="ContactMain__map-section">
+        <section
+          id="contact-map-section"
+          ref={mapSectionRef}
+          className={`ContactMain__map-section ${
+            mapHighlighted ? 'ContactMain__map-section--highlighted' : ''
+          }`}
+        >
           <div className="ContactMain__map-header">
             <div>
               <span className="ContactMain__eyebrow">
@@ -431,7 +479,7 @@ const ContactMain = () => {
               </h2>
 
               <p className="ContactMain__map-description">
-                Find your way to us with our interactive location map.
+                Find your way to Khola Boating Point with our interactive location map.
               </p>
             </div>
 
@@ -446,7 +494,6 @@ const ContactMain = () => {
             </a>
           </div>
 
-          {/* Map only — no overlay card */}
           <div className="ContactMain__map">
             <iframe
               className="ContactMain__map-frame"
@@ -458,7 +505,6 @@ const ContactMain = () => {
             />
           </div>
 
-          {/* Location information below the map */}
           <div className="ContactMain__map-details">
             <div className="ContactMain__map-details-icon">
               <ContactIcon type="location" />
@@ -485,8 +531,6 @@ const ContactMain = () => {
             </a>
           </div>
         </section>
-
-
       </div>
     </section>
   )

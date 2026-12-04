@@ -1,13 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 .HuntingTower {
   --HuntingTower-green: #158b58;
   --HuntingTower-green-hover: #0f6f46;
   --HuntingTower-forest: #08281e;
-  --HuntingTower-ink: #142820;
-  --HuntingTower-muted: #597164;
-  --HuntingTower-line: #e1ede5;
-  --HuntingTower-soft: #f4f8f5;
+  --HuntingTower-ink: #132820;
+  --HuntingTower-muted: #425a4e;
+  --HuntingTower-line: #dcebe1;
+  --HuntingTower-soft: #f4f9f6;
+  --HuntingTower-mint: #79e3aa;
+  --HuntingTower-wa: #25d366;
+  --HuntingTower-wa-hover: #3be07b;
   --HuntingTower-radius: 16px;
   --HuntingTower-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -17,6 +20,7 @@
   background: #fff;
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
 }
 
 .HuntingTower *,
@@ -32,16 +36,30 @@
   font: inherit;
 }
 
-.HuntingTower button {
+.HuntingTower button,
+.HuntingTower a {
   -webkit-tap-highlight-color: transparent;
 }
 
 .HuntingTower button:focus-visible,
+.HuntingTower a:focus-visible,
 .HuntingTower input:focus-visible,
 .HuntingTower select:focus-visible,
 .HuntingTower textarea:focus-visible {
   outline: 3px solid rgba(21, 139, 88, 0.35);
   outline-offset: 3px;
+}
+
+.HuntingTower__icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+}
+
+.HuntingTower__waIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 /* ==============================
@@ -69,7 +87,7 @@
   flex-direction: column;
   gap: 26px;
   padding: 65px clamp(20px, 3vw, 44px) 80px;
-  background: #f7faf8;
+  background: radial-gradient(circle at 100% 0, rgba(21, 139, 88, 0.06), transparent 40%), #f7faf8;
   border-left: 1px solid var(--HuntingTower-line);
   align-self: stretch;
 }
@@ -103,14 +121,14 @@
   gap: 12px;
   margin-bottom: 16px;
   color: var(--HuntingTower-green);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
 }
 
 .HuntingTower__eyebrowLine {
-  width: 28px;
-  height: 2px;
+  width: 32px;
+  height: 2.5px;
   flex-shrink: 0;
   border-radius: 2px;
   background: var(--HuntingTower-green);
@@ -120,25 +138,26 @@
   margin: 0;
   color: var(--HuntingTower-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(32px, 3.8vw, 50px);
-  font-weight: 700;
-  line-height: 1.16;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.8px;
 }
 
 .HuntingTower__pageTitle > span {
   display: block;
-  margin-top: 5px;
+  margin-top: 6px;
   color: var(--HuntingTower-green);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .HuntingTower__lead {
-  max-width: 760px;
-  margin: 18px 0 32px;
+  max-width: 780px;
+  margin: 20px 0 34px;
   color: var(--HuntingTower-muted);
-  font-size: 14.5px;
+  font-size: 15.5px;
+  font-weight: 500;
   line-height: 1.85;
 }
 
@@ -148,11 +167,19 @@
 
 .HuntingTower__heroFigure {
   position: relative;
-  margin: 0 0 38px;
+  margin: 0 0 24px;
   overflow: hidden;
-  border-radius: var(--HuntingTower-radius);
+  border-radius: 20px;
   background: #e6eee8;
-  box-shadow: 0 16px 38px -12px rgba(10, 45, 34, 0.15);
+  box-shadow: 0 22px 46px -16px rgba(10, 45, 34, 0.28);
+}
+
+.HuntingTower__heroFigure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4, 24, 17, 0.58), transparent 48%);
+  pointer-events: none;
 }
 
 .HuntingTower__heroImage {
@@ -167,31 +194,100 @@
   transform: scale(1.035);
 }
 
+.HuntingTower__heroChip {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--HuntingTower-forest);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  box-shadow: 0 6px 18px rgba(8, 40, 30, 0.16);
+}
+
+.HuntingTower__heroChip .HuntingTower__icon {
+  color: var(--HuntingTower-green);
+}
+
 .HuntingTower__heroCaption {
   position: absolute;
+  z-index: 2;
   right: 16px;
   bottom: 16px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   max-width: calc(100% - 32px);
-  padding: 11px 16px;
+  padding: 11px 18px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 30px;
-  background: rgba(7, 35, 26, 0.86);
+  background: rgba(7, 35, 26, 0.88);
   color: #fff;
-  font-size: 11.5px;
-  line-height: 1.6;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .HuntingTower__heroCaptionDot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #73e6a8;
-  box-shadow: 0 0 0 4px rgba(115, 230, 168, 0.2);
+  background: var(--HuntingTower-mint);
+  box-shadow: 0 0 0 4px rgba(115, 230, 168, 0.25);
+}
+
+/* ==============================
+   STATS STRIP (HIGHLIGHTED)
+============================== */
+
+.HuntingTower__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 34px;
+  border: 1.5px solid #cde4d5;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
+  box-shadow: 0 12px 30px -14px rgba(10, 45, 34, 0.18);
+  overflow: hidden;
+}
+
+.HuntingTower__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 14px;
+  text-align: center;
+}
+
+.HuntingTower__stat + .HuntingTower__stat {
+  border-left: 1px solid var(--HuntingTower-line);
+}
+
+.HuntingTower__stat strong {
+  color: var(--HuntingTower-green);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+.HuntingTower__stat span {
+  color: var(--HuntingTower-forest);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
 /* ==============================
@@ -201,26 +297,23 @@
 .HuntingTower__featureGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 38px;
+  gap: 18px;
+  margin-bottom: 42px;
 }
 
 .HuntingTower__specBox {
   min-width: 0;
-  padding: 24px 19px;
+  padding: 26px 22px;
   border: 1px solid var(--HuntingTower-line);
-  border-radius: 13px;
+  border-radius: 16px;
   background: var(--HuntingTower-soft);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .HuntingTower__specBox:hover {
   transform: translateY(-4px);
-  border-color: #b7ddc5;
-  box-shadow: 0 12px 28px rgba(10, 45, 34, 0.07);
+  border-color: #a9d9bc;
+  box-shadow: 0 14px 30px rgba(10, 45, 34, 0.08);
 }
 
 .HuntingTower__specNum {
@@ -228,23 +321,25 @@
   margin-bottom: 12px;
   color: var(--HuntingTower-green);
   font-family: "Cinzel", serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .HuntingTower__specBox h3 {
-  margin: 0 0 9px;
+  margin: 0 0 10px;
   color: var(--HuntingTower-forest);
-  font-size: 15px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18.5px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .HuntingTower__specBox p {
   margin: 0;
   color: var(--HuntingTower-muted);
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.75;
 }
 
 /* ==============================
@@ -252,96 +347,172 @@
 ============================== */
 
 .HuntingTower__packageSection {
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 
 .HuntingTower__subHeader {
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .HuntingTower__subHeader span {
   color: var(--HuntingTower-green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
 }
 
 .HuntingTower__subHeader h2 {
-  margin: 6px 0 0;
+  margin: 7px 0 0;
   color: var(--HuntingTower-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 24px;
+  font-size: 30px;
+  font-weight: 800;
 }
 
 .HuntingTower__packageGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .HuntingTower__packageCard {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 22px 18px;
-  border: 1px solid var(--HuntingTower-line);
-  border-radius: 13px;
+  padding: 26px 20px 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--HuntingTower-line);
+  border-radius: 18px;
   background: #fff;
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: transform 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.HuntingTower__packageCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--HuntingTower-green), var(--HuntingTower-mint));
 }
 
 .HuntingTower__packageCard:hover {
-  border-color: #a4d7b7;
-  box-shadow: 0 10px 24px rgba(10, 45, 34, 0.06);
+  transform: translateY(-5px);
+  border-color: #96d1ad;
+  box-shadow: 0 18px 36px -10px rgba(10, 45, 34, 0.16);
 }
 
 .HuntingTower__packageTag {
   display: inline-block;
   align-self: flex-start;
-  margin-bottom: 10px;
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: #e7f5ed;
+  margin-bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: #e5f6ec;
   color: var(--HuntingTower-green);
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 800;
   letter-spacing: 1px;
 }
 
 .HuntingTower__packageCard h3 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--HuntingTower-forest);
-  font-size: 15px;
-  font-weight: 700;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
 .HuntingTower__packageRoute {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: var(--HuntingTower-muted);
-  font-size: 11.5px;
-  line-height: 1.7;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.HuntingTower__packageRoute strong {
+  color: var(--HuntingTower-forest);
+  font-weight: 800;
 }
 
 .HuntingTower__packageMeta {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 10px 0;
-  margin-bottom: 10px;
-  border-top: 1px dashed var(--HuntingTower-line);
-  border-bottom: 1px dashed var(--HuntingTower-line);
+  gap: 8px;
+  padding: 12px 0;
+  margin-bottom: 12px;
+  border-top: 1px dashed #c8dfd0;
+  border-bottom: 1px dashed #c8dfd0;
   color: var(--HuntingTower-forest);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.HuntingTower__packageMeta > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.HuntingTower__packageMeta .HuntingTower__icon {
+  color: var(--HuntingTower-green);
 }
 
 .HuntingTower__packageDesc {
-  margin: 0;
+  margin: 0 0 20px;
   color: var(--HuntingTower-muted);
-  font-size: 11.5px;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.7;
+}
+
+.HuntingTower__packageActions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: auto;
+}
+
+.HuntingTower__pkgBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--HuntingTower-forest);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.HuntingTower__pkgBtn:hover {
+  transform: translateY(-2px);
+  background: var(--HuntingTower-green);
+  box-shadow: 0 8px 18px rgba(21, 139, 88, 0.28);
+}
+
+.HuntingTower__pkgBtn--wa {
+  border-color: #b4e8c7;
+  background: #effaf3;
+  color: #0b5a34;
+}
+
+.HuntingTower__pkgBtn--wa:hover {
+  border-color: var(--HuntingTower-wa);
+  background: var(--HuntingTower-wa);
+  color: #052e1c;
+  box-shadow: 0 8px 18px rgba(37, 211, 102, 0.3);
 }
 
 /* ==============================
@@ -352,34 +523,38 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
+  gap: 24px;
   margin-top: 20px;
-  padding: 30px;
+  padding: 34px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--HuntingTower-radius);
-  background:
-    radial-gradient(
-      circle at 100% 0,
-      rgba(33, 181, 115, 0.17),
-      transparent 45%
-    ),
+  border-radius: 20px;
+  background: radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.2), transparent 45%),
     linear-gradient(135deg, #0e3d2e, #061c14);
   color: #fff;
+  box-shadow: 0 22px 44px -18px rgba(6, 28, 20, 0.5);
 }
 
 .HuntingTower__actionBanner h3 {
   margin: 0 0 8px;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 22px;
-  line-height: 1.4;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .HuntingTower__actionBanner p {
   margin: 0;
-  color: #b7d6c6;
-  font-size: 12px;
-  line-height: 1.8;
+  color: #c4e0d1;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.HuntingTower__bannerActions {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .HuntingTower__btnPrimary {
@@ -387,25 +562,47 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 13px 23px;
+  padding: 13px 24px;
   border: 1px solid transparent;
   border-radius: 30px;
   background: var(--HuntingTower-green);
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .HuntingTower__btnPrimary:hover {
   transform: translateY(-2px);
   background: #1cb572;
   box-shadow: 0 8px 22px rgba(21, 139, 88, 0.3);
+}
+
+.HuntingTower__btnWhatsApp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 9px;
+  padding: 13px 24px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background: var(--HuntingTower-wa);
+  color: #052e1c;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.HuntingTower__btnWhatsApp:hover {
+  transform: translateY(-2px);
+  background: var(--HuntingTower-wa-hover);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
 }
 
 /* ==============================
@@ -422,32 +619,29 @@
 .HuntingTower__planItem {
   overflow: hidden;
   border: 1px solid var(--HuntingTower-line);
-  border-radius: 12px;
+  border-radius: 14px;
   background: #fff;
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .HuntingTower__planItem.is-open {
   border-color: #a4d7b7;
-  box-shadow: 0 8px 20px rgba(10, 45, 34, 0.06);
+  box-shadow: 0 10px 24px rgba(10, 45, 34, 0.07);
 }
 
 .HuntingTower__planTrigger {
   display: flex;
   width: 100%;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 19px 21px;
+  gap: 16px;
+  padding: 18px 20px;
   border: 0;
   background: #fff;
   color: var(--HuntingTower-forest);
   text-align: left;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 700;
-  line-height: 1.7;
+  line-height: 1.6;
   cursor: pointer;
   transition: background 0.25s ease;
 }
@@ -456,10 +650,23 @@
   background: #f8fbf9;
 }
 
+.HuntingTower__planIndex {
+  flex-shrink: 0;
+  color: var(--HuntingTower-green);
+  font-family: "Cinzel", serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.HuntingTower__planQuestion {
+  flex: 1;
+  min-width: 0;
+}
+
 .HuntingTower__planToggle {
   display: inline-flex;
-  width: 29px;
-  height: 29px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -470,12 +677,17 @@
   line-height: 1;
 }
 
+.HuntingTower__planItem.is-open .HuntingTower__planToggle {
+  background: var(--HuntingTower-green);
+  color: #fff;
+}
+
 .HuntingTower__planAnswer {
   margin: 0;
-  padding: 0 21px 21px;
+  padding: 0 20px 22px 54px;
   color: var(--HuntingTower-muted);
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: 14px;
+  line-height: 1.85;
 }
 
 /* ==============================
@@ -483,9 +695,9 @@
 ============================== */
 
 .HuntingTower__routeBox {
-  padding: 27px;
+  padding: 28px;
   border: 1px dashed #bddfcb;
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--HuntingTower-soft);
 }
 
@@ -493,7 +705,7 @@
   margin: 0 0 17px;
   color: var(--HuntingTower-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 21px;
+  font-size: 24px;
 }
 
 .HuntingTower__routeBox ul {
@@ -506,8 +718,12 @@
 
 .HuntingTower__routeBox li {
   color: var(--HuntingTower-muted);
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.8;
+}
+
+.HuntingTower__routeBox li strong {
+  color: var(--HuntingTower-forest);
 }
 
 .HuntingTower__routeBox li::marker {
@@ -516,173 +732,13 @@
 
 .HuntingTower__routeNote {
   margin: 18px 0 0;
-  padding-top: 15px;
-  border-top: 1px solid var(--HuntingTower-line);
-  color: var(--HuntingTower-muted);
-  font-size: 11.5px;
-  line-height: 1.8;
-}
-
-/* ==============================
-   BOOKING FORM
-============================== */
-
-.HuntingTower__form {
-  padding: 30px;
-  border: 1px solid var(--HuntingTower-line);
-  border-radius: var(--HuntingTower-radius);
-  background: var(--HuntingTower-soft);
-}
-
-.HuntingTower__formHeading {
-  margin-bottom: 27px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--HuntingTower-line);
-}
-
-.HuntingTower__formHeading > span {
-  color: var(--HuntingTower-green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.HuntingTower__formHeading h3 {
-  margin: 7px 0;
-  color: var(--HuntingTower-forest);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 24px;
-}
-
-.HuntingTower__formHeading p {
-  margin: 0;
-  color: var(--HuntingTower-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.HuntingTower__formGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 18px;
-}
-
-.HuntingTower__inputGroup {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 19px;
-}
-
-.HuntingTower__inputGroup--full {
-  grid-column: 1 / -1;
-}
-
-.HuntingTower__inputGroup label {
-  color: var(--HuntingTower-forest);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-}
-
-.HuntingTower__inputGroup input,
-.HuntingTower__inputGroup select,
-.HuntingTower__inputGroup textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 46px;
-  padding: 12px 14px;
-  border: 1px solid #d4e2d8;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--HuntingTower-ink);
-  font-size: 12px;
-  line-height: 1.6;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.HuntingTower__inputGroup input::placeholder,
-.HuntingTower__inputGroup textarea::placeholder {
-  color: #98a99e;
-}
-
-.HuntingTower__inputGroup input:focus,
-.HuntingTower__inputGroup select:focus,
-.HuntingTower__inputGroup textarea:focus {
-  border-color: var(--HuntingTower-green);
-  box-shadow: 0 0 0 3px rgba(21, 139, 88, 0.12);
-  outline: none;
-}
-
-.HuntingTower__inputGroup textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-.HuntingTower__submitBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 49px;
-  padding: 14px 24px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--HuntingTower-green);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.HuntingTower__submitBtn:hover {
-  transform: translateY(-2px);
-  background: var(--HuntingTower-green-hover);
-  box-shadow: 0 10px 24px rgba(21, 139, 88, 0.22);
-}
-
-/* FORM SUCCESS */
-
-.HuntingTower__formSuccess {
-  padding: 45px 28px;
-  border: 1px solid #bce2cb;
-  border-radius: var(--HuntingTower-radius);
-  background: var(--HuntingTower-soft);
-  text-align: center;
-}
-
-.HuntingTower__checkIcon {
-  display: inline-flex;
-  width: 56px;
-  height: 56px;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 17px;
-  border-radius: 50%;
-  background: var(--HuntingTower-green);
-  color: #fff;
-  font-size: 25px;
-}
-
-.HuntingTower__formSuccess h3 {
-  margin: 0 0 12px;
-  color: var(--HuntingTower-forest);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 24px;
-}
-
-.HuntingTower__formSuccess p {
-  margin: 0 0 23px;
-  color: var(--HuntingTower-muted);
-  font-size: 12px;
-  line-height: 1.9;
+  padding: 14px 16px;
+  border-left: 3px solid #d9a441;
+  border-radius: 0 10px 10px 0;
+  background: #fff8e8;
+  color: #6b5421;
+  font-size: 12.5px;
+  line-height: 1.75;
 }
 
 /* ==============================
@@ -704,11 +760,17 @@
   overflow: hidden;
   aspect-ratio: 4 / 4.5;
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #0d2a1f;
   text-align: left;
   cursor: pointer;
   isolation: isolate;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.HuntingTower__galleryPageCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 36px -14px rgba(6, 28, 20, 0.5);
 }
 
 .HuntingTower__galleryPageCard > img {
@@ -731,8 +793,8 @@
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
-  gap: 5px;
-  padding: 15px;
+  gap: 6px;
+  padding: 16px;
   background: linear-gradient(
     180deg,
     transparent 20%,
@@ -743,24 +805,28 @@
 }
 
 .HuntingTower__galleryCardOverlay > span:first-child {
-  color: #79e3aa;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
+  color: var(--HuntingTower-mint);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
 }
 
 .HuntingTower__galleryCardTitle {
   color: #fff;
-  font-size: 13px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .HuntingTower__galleryLocation {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: #d4e6dc;
-  font-size: 10px;
-  line-height: 1.6;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 /* ==============================
@@ -769,25 +835,25 @@
 
 .HuntingTower__sideBox {
   min-width: 0;
-  padding: 27px 23px;
+  padding: 24px;
   border: 1px solid var(--HuntingTower-line);
-  border-radius: var(--HuntingTower-radius);
+  border-radius: 16px;
   background: #fff;
-  box-shadow: 0 6px 20px rgba(10, 45, 34, 0.035);
+  box-shadow: 0 12px 28px -20px rgba(10, 45, 34, 0.2);
 }
 
 .HuntingTower__sideTitle {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 21px;
+  gap: 10px;
+  margin-bottom: 19px;
 }
 
 .HuntingTower__sideTitle > span {
   width: 4px;
-  height: 26px;
+  height: 22px;
   flex-shrink: 0;
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--HuntingTower-green);
 }
 
@@ -795,9 +861,9 @@
   margin: 0;
   color: var(--HuntingTower-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 /* ==============================
@@ -815,35 +881,37 @@
   width: 100%;
   min-height: 49px;
   align-items: center;
-  gap: 13px;
-  padding: 13px 15px;
+  gap: 12px;
+  padding: 13px 14px;
   border: 1px solid transparent;
-  border-radius: 9px;
-  background: #f3f7f4;
-  color: #2b4035;
+  border-radius: 10px;
+  background: #f7faf8;
+  color: var(--HuntingTower-ink);
   text-align: left;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.6;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
   cursor: pointer;
-  transition:
-    background 0.25s var(--HuntingTower-ease),
-    color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .HuntingTower__navArrow {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
   color: var(--HuntingTower-green);
-  font-size: 15px;
-  transition: transform 0.25s ease;
 }
 
 .HuntingTower__serviceNav button:hover {
   transform: translateX(3px);
-  background: #e7f3ec;
-  color: var(--HuntingTower-forest);
+  border-color: #cce7d5;
+  background: #edf8f1;
+  color: var(--HuntingTower-green);
 }
 
 .HuntingTower__serviceNav button.is-highlighted {
@@ -855,29 +923,24 @@
 }
 
 .HuntingTower__serviceNav button.is-highlighted .HuntingTower__navArrow {
-  transform: translate(2px, -2px);
+  background: rgba(255, 255, 255, 0.2);
   color: #fff;
 }
 
 /* ==============================
-   SUPPORT CARD
+   SUPPORT CARD (→ WhatsApp)
 ============================== */
 
 .HuntingTower__supportCard {
   position: relative;
   overflow: hidden;
-  padding: 29px 24px;
+  padding: 28px 24px 24px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--HuntingTower-radius);
-  background:
-    radial-gradient(
-      circle at 100% 0,
-      rgba(33, 181, 115, 0.22),
-      transparent 50%
-    ),
+  border-radius: 18px;
+  background: radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.26), transparent 50%),
     linear-gradient(155deg, #0d3829, #061c14);
   color: #fff;
-  box-shadow: 0 16px 36px -10px rgba(6, 28, 20, 0.24);
+  box-shadow: 0 20px 40px -14px rgba(6, 28, 20, 0.36);
 }
 
 .HuntingTower__supportIcon {
@@ -889,7 +952,7 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 13px;
   background: rgba(255, 255, 255, 0.1);
-  color: #79e3aa;
+  color: var(--HuntingTower-mint);
 }
 
 .HuntingTower__supportIcon svg {
@@ -898,53 +961,120 @@
 }
 
 .HuntingTower__supportHeading {
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .HuntingTower__supportHeading > span {
-  color: #79e3aa;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  color: var(--HuntingTower-mint);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
 }
 
 .HuntingTower__supportHeading h3 {
-  margin: 7px 0 0;
+  margin: 6px 0 0;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 23px;
-  font-weight: 600;
-  line-height: 1.35;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .HuntingTower__supportCard > p {
-  margin: 13px 0 0;
-  color: #b9d5c6;
-  font-size: 11.5px;
-  line-height: 1.9;
+  margin: 12px 0 0;
+  color: #c2ded0;
+  font-size: 13px;
+  line-height: 1.75;
 }
 
-.HuntingTower__supportLink {
+.HuntingTower__supportWa {
   display: flex;
-  width: 100%;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 13px;
   margin-top: 22px;
-  padding: 16px 0 0;
-  border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  background: none;
-  color: #79e3aa;
-  text-align: left;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color 0.2s ease;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--HuntingTower-wa);
+  color: #052e1c;
+  text-decoration: none;
+  box-shadow: 0 12px 26px -8px rgba(37, 211, 102, 0.55);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
-.HuntingTower__supportLink:hover {
-  color: #fff;
+.HuntingTower__supportWa:hover {
+  transform: translateY(-3px);
+  background: var(--HuntingTower-wa-hover);
+  box-shadow: 0 16px 30px -8px rgba(37, 211, 102, 0.7);
+}
+
+.HuntingTower__waBadge {
+  position: relative;
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #052e1c;
+  color: var(--HuntingTower-wa);
+}
+
+.HuntingTower__waBadge .HuntingTower__waIcon {
+  width: 22px;
+  height: 22px;
+}
+
+.HuntingTower__waBadge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #052e1c;
+  animation: HuntingTower-waPulse 2.2s ease-out infinite;
+}
+
+@keyframes HuntingTower-waPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.HuntingTower__waText {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.HuntingTower__waText strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.HuntingTower__waText small {
+  color: rgba(5, 46, 28, 0.8);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.HuntingTower__waArrow {
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 0.25s ease;
+}
+
+.HuntingTower__supportWa:hover .HuntingTower__waArrow {
+  transform: translate(2px, -2px);
 }
 
 /* ==============================
@@ -960,62 +1090,40 @@
 .HuntingTower__downloadGrid button {
   display: flex;
   min-width: 0;
-  min-height: 132px;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  padding: 13px 11px;
+  gap: 7px;
+  padding: 14px;
   border: 1px solid var(--HuntingTower-line);
   border-radius: 11px;
-  background: var(--HuntingTower-soft);
+  background: #f8fbf9;
+  color: var(--HuntingTower-forest);
   text-align: left;
   cursor: pointer;
-  transition:
-    transform 0.25s var(--HuntingTower-ease),
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.HuntingTower__downloadGrid button.is-active-btn {
-  border-color: var(--HuntingTower-green);
-  background: #eef8f2;
-}
-
+.HuntingTower__downloadGrid button.is-active-btn,
 .HuntingTower__downloadGrid button:hover {
-  transform: translateY(-3px);
-  border-color: #a4d8b6;
-  background: #fff;
-  box-shadow: 0 8px 20px rgba(21, 139, 88, 0.08);
+  transform: translateY(-2px);
+  border-color: #a8d8ba;
+  background: #edf8f1;
 }
 
 .HuntingTower__downloadIcon {
-  display: flex;
-  width: 32px;
-  height: 32px;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-  border: 1px solid #c2e4ce;
-  border-radius: 50%;
-  background: #fff;
   color: var(--HuntingTower-green);
   font-family: "Cinzel", serif;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .HuntingTower__downloadGrid strong {
-  color: var(--HuntingTower-forest);
-  font-size: 11px;
-  line-height: 1.6;
+  font-size: 12px;
 }
 
 .HuntingTower__downloadGrid small {
-  margin-top: 5px;
   color: var(--HuntingTower-muted);
-  font-size: 9px;
-  line-height: 1.6;
+  font-size: 10.5px;
 }
 
 /* ==============================
@@ -1023,42 +1131,56 @@
 ============================== */
 
 .HuntingTower__contactInfo {
-  display: grid;
-  grid-template-columns: 27px minmax(0, 1fr);
-  align-items: start;
-  gap: 11px;
-  margin-top: 21px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf2ee;
 }
 
-.HuntingTower__contactInfo:first-of-type {
-  margin-top: 0;
+.HuntingTower__contactInfo:last-child {
+  border-bottom: 0;
 }
 
 .HuntingTower__contactInfoIcon {
-  font-size: 17px;
-  line-height: 1.5;
+  display: flex;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #edf7f0;
+  color: var(--HuntingTower-green);
+}
+
+.HuntingTower__contactInfoIcon--wa {
+  background: #e2f9e9;
+  color: #0a6938;
 }
 
 .HuntingTower__contactInfo strong {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   color: var(--HuntingTower-forest);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
 .HuntingTower__contactInfo p,
 .HuntingTower__contactInfo a {
-  display: inline-block;
+  display: block;
   margin: 0;
   color: var(--HuntingTower-muted);
-  font-size: 11px;
-  line-height: 1.8;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.65;
   overflow-wrap: anywhere;
 }
 
 .HuntingTower__contactInfo a {
   color: var(--HuntingTower-green);
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -1067,7 +1189,7 @@
 }
 
 /* ==============================
-   LIGHTBOX
+   FULLSCREEN LIGHTBOX
 ============================== */
 
 .HuntingTower__lightbox {
@@ -1080,6 +1202,7 @@
   padding: 25px 18px;
   background: rgba(3, 18, 12, 0.94);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .HuntingTower__lightboxBox {
@@ -1089,7 +1212,7 @@
   max-height: 95vh;
   overflow: auto;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
+  border-radius: 18px;
   background: #082218;
   scrollbar-width: thin;
 }
@@ -1110,9 +1233,7 @@
   color: #fff;
   font-size: 16px;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .HuntingTower__lightboxClose:hover {
@@ -1138,10 +1259,10 @@
 }
 
 .HuntingTower__lightboxCaption > div > span {
-  color: #79e3aa;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  color: var(--HuntingTower-mint);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
@@ -1149,93 +1270,100 @@
   margin: 5px 0;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 22px;
-  line-height: 1.4;
+  font-size: 23px;
+  line-height: 1.35;
 }
 
 .HuntingTower__lightboxCaption small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: #c9e3d4;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .HuntingTower__lightboxCount {
   flex-shrink: 0;
-  color: #79e3aa;
+  color: var(--HuntingTower-mint);
   font-family: "Cinzel", serif;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .HuntingTower__lightboxControls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding: 0 25px 20px;
+  gap: 12px;
+  padding: 0 25px 22px;
 }
 
 .HuntingTower__lightboxControls button {
-  padding: 10px 15px;
+  padding: 10px 16px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 25px;
   background: rgba(255, 255, 255, 0.07);
   color: #fff;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .HuntingTower__lightboxControls button:hover {
-  border-color: #79e3aa;
+  border-color: var(--HuntingTower-mint);
   background: rgba(21, 139, 88, 0.4);
 }
 
+.HuntingTower__lightboxWa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 25px;
+  background: var(--HuntingTower-wa);
+  color: #052e1c;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.HuntingTower__lightboxWa:hover {
+  transform: translateY(-2px);
+  background: var(--HuntingTower-wa-hover);
+}
+
 /* ==============================
-   TABLET RESPONSIVE
+   TABLET & MOBILE RESPONSIVE
 ============================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1150px) {
   .HuntingTower__layout {
-    grid-template-columns: minmax(0, 1.6fr) minmax(270px, 0.9fr);
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.9fr);
   }
 
   .HuntingTower__main {
-    padding: 48px 28px 65px;
+    padding: 50px 30px 70px;
   }
 
   .HuntingTower__sidebar {
     gap: 20px;
-    padding: 48px 20px 65px;
+    padding: 50px 22px 65px;
   }
 
   .HuntingTower__featureGrid,
   .HuntingTower__packageGrid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .HuntingTower__specBox {
-    padding: 21px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .HuntingTower__galleryPageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .HuntingTower__actionBanner {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 26px;
-  }
 }
 
-/* ==============================
-   SMALL TABLET RESPONSIVE
-============================== */
-
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .HuntingTower__layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1248,156 +1376,168 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 20px;
+    gap: 18px;
     padding: 35px 30px 45px;
     border-top: 1px solid var(--HuntingTower-line);
     border-left: 0;
   }
 
-  .HuntingTower__sideBox {
-    padding: 24px 20px;
+  .HuntingTower__contactBox {
+    grid-column: 1 / -1;
   }
 
-  .HuntingTower__featureGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .HuntingTower__packageGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .HuntingTower__specBox {
-    padding: 18px 14px;
-  }
-
-  .HuntingTower__specBox h3 {
-    font-size: 13px;
-  }
-
-  .HuntingTower__specBox p {
-    font-size: 11px;
-  }
-
-  .HuntingTower__actionBanner {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .HuntingTower__formGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .HuntingTower__galleryPageGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .HuntingTower__heroImage {
+    height: 400px;
   }
 }
 
-/* ==============================
-   MOBILE RESPONSIVE
-============================== */
-
 @media (max-width: 600px) {
   .HuntingTower__main {
-    padding: 35px 17px 42px;
+    padding: 35px 17px 45px;
   }
 
   .HuntingTower__sidebar {
     grid-template-columns: minmax(0, 1fr);
     gap: 17px;
-    padding: 28px 17px 38px;
+    padding: 25px 17px 38px;
+  }
+
+  .HuntingTower__contactBox {
+    grid-column: auto;
   }
 
   .HuntingTower__pageTitle {
-    font-size: clamp(28px, 8vw, 38px);
+    font-size: clamp(29px, 8vw, 39px);
     letter-spacing: -0.5px;
   }
 
   .HuntingTower__eyebrow {
     gap: 9px;
-    font-size: 9px;
-    letter-spacing: 1.5px;
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
   }
 
   .HuntingTower__eyebrowLine {
-    width: 20px;
+    width: 22px;
   }
 
   .HuntingTower__lead {
     margin: 15px 0 25px;
-    font-size: 12.5px;
-    line-height: 1.8;
+    font-size: 14px;
+    line-height: 1.75;
   }
 
   .HuntingTower__heroImage {
-    height: 260px;
+    height: 265px;
   }
 
   .HuntingTower__heroCaption {
     right: 10px;
     bottom: 10px;
+    max-width: calc(100% - 20px);
     padding: 8px 12px;
-    font-size: 9.5px;
+    font-size: 11px;
+  }
+
+  .HuntingTower__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .HuntingTower__stat {
+    padding: 16px 10px;
+  }
+
+  .HuntingTower__stat strong {
+    font-size: 21px;
+  }
+
+  .HuntingTower__stat span {
+    font-size: 11px;
+  }
+
+  .HuntingTower__stat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .HuntingTower__stat:nth-child(n + 3) {
+    border-top: 1px solid var(--HuntingTower-line);
   }
 
   .HuntingTower__featureGrid,
   .HuntingTower__packageGrid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 13px;
   }
 
-  .HuntingTower__specBox {
-    padding: 20px;
-  }
-
-  .HuntingTower__actionBanner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 18px;
+  .HuntingTower__specBox,
+  .HuntingTower__packageCard {
     padding: 22px 18px;
   }
 
-  .HuntingTower__actionBanner h3 {
-    font-size: 20px;
+  .HuntingTower__actionBanner {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 19px;
   }
 
-  .HuntingTower__btnPrimary {
+  .HuntingTower__actionBanner h3 {
+    font-size: 22px;
+  }
+
+  .HuntingTower__bannerActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .HuntingTower__btnPrimary,
+  .HuntingTower__btnWhatsApp {
     width: 100%;
     white-space: normal;
   }
 
   .HuntingTower__planTrigger {
-    gap: 12px;
-    padding: 16px;
-    font-size: 12.5px;
+    gap: 10px;
+    padding: 15px 14px;
+    font-size: 13.5px;
   }
 
   .HuntingTower__planAnswer {
-    padding: 0 16px 17px;
-    font-size: 12px;
+    padding: 0 14px 18px 42px;
+    font-size: 13px;
   }
 
   .HuntingTower__routeBox {
     padding: 22px 18px;
   }
 
-  .HuntingTower__form {
-    padding: 21px 16px;
-  }
-
-  .HuntingTower__formGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
   .HuntingTower__galleryPageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
-}
 
-/* ==============================
-   REDUCED MOTION
-============================== */
+  .HuntingTower__lightboxCaption {
+    padding: 16px 18px;
+  }
+
+  .HuntingTower__lightboxCaption h3 {
+    font-size: 18px;
+  }
+
+  .HuntingTower__lightboxControls {
+    flex-wrap: wrap;
+    padding: 0 18px 18px;
+  }
+
+  .HuntingTower__lightboxWa {
+    order: -1;
+    width: 100%;
+  }
+
+  .HuntingTower__lightboxControls button {
+    flex: 1;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .HuntingTower *,

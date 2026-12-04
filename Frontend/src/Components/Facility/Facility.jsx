@@ -28,7 +28,7 @@ const facilitySlides = [
 
     eyebrow: "EXPLORE THE MANGROVES",
 
-    title: "Discover the Natural Beauty of Bhitarkanika",
+    title: "Experience the Untamed Beauty of Bhitarkanika",
 
     description:
       "Experience the peaceful beauty of Bhitarkanika, Odisha, with Bhitarkanika Boat Booking. Discover lush mangrove forests, winding waterways, beautiful birdlife, and a remarkable coastal ecosystem. From scenic nature trails to unforgettable boat journeys, explore a destination where nature takes centre stage.",

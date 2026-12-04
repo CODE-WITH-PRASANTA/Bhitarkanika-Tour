@@ -14,8 +14,8 @@ import heroImage8 from "../../assets/h.png";
 // SETTINGS
 // ============================================
 
-const BRAND_NAME = "WELCOME TO BHITARKANIKA NATIONAL PARK";
-const LOCATION_TEXT = "Bhitarkanika National Park, Odisha";
+const BRAND_NAME = "";
+const TAGLINE_WORDS = ["Nature", "Wildlife", "Adventure"];
 const SLIDE_DURATION = 6000; // 6 seconds per slide
 
 const heroSlides = [
@@ -85,7 +85,11 @@ const heroSlides = [
   },
 ];
 
-const trustPoints = ["Certified Boat Captains", "Safety Jackets Provided", "Eco-Tour Guide"];
+const trustPoints = [
+  "Certified Boat Captains",
+  "Safety Jackets Provided",
+  "Eco-Tour Guide",
+];
 
 // ============================================
 // COMPONENT
@@ -157,22 +161,38 @@ const HeroSection = () => {
         <div className="HeroSection-overlay" />
       </div>
 
-      {/* BRAND BADGE */}
+      {/* BRAND BADGE (Glassmorphic Pill + Nature • Wildlife • Adventure) */}
       <div className="HeroSection-brand">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <path d="M6 30c6 0 6-4 12-4s6 4 12 4 6-4 12-4" />
           <path d="M6 38c6 0 6-4 12-4s6 4 12 4 6-4 12-4" />
           <path d="M24 6v16M24 6l10 12H24M24 6L14 18h10" />
         </svg>
-        <div>
+
+        <div className="HeroSection-brandText">
           <strong>{BRAND_NAME}</strong>
-          <span>{LOCATION_TEXT}</span>
+          <div className="HeroSection-brandTagline">
+            <span className="HeroSection-brandLine" aria-hidden="true" />
+            {TAGLINE_WORDS.map((word, idx) => (
+              <React.Fragment key={word}>
+                <em className="HeroSection-brandWord">{word}</em>
+                {idx < TAGLINE_WORDS.length - 1 && (
+                  <span className="HeroSection-brandDot" aria-hidden="true" />
+                )}
+              </React.Fragment>
+            ))}
+            <span className="HeroSection-brandLine" aria-hidden="true" />
+          </div>
         </div>
       </div>
 
       {/* MAIN CONTENT */}
       <div className="HeroSection-inner">
-        <div className="HeroSection-content" key={activeSlide} aria-live="polite">
+        <div
+          className="HeroSection-content"
+          key={activeSlide}
+          aria-live="polite"
+        >
           <span className="HeroSection-eyebrow">{currentSlide.eyebrow}</span>
 
           <h1 className="HeroSection-title">
@@ -195,10 +215,18 @@ const HeroSection = () => {
 
       {/* BOTTOM BAR: PROGRESS + COUNTER + ARROWS */}
       <div className="HeroSection-bottom">
-        <div className="HeroSection-progress" role="tablist" aria-label="Choose a slide">
+        <div
+          className="HeroSection-progress"
+          role="tablist"
+          aria-label="Choose a slide"
+        >
           {heroSlides.map((slide, index) => {
             const state =
-              index < activeSlide ? "done" : index === activeSlide ? "active" : "";
+              index < activeSlide
+                ? "done"
+                : index === activeSlide
+                ? "active"
+                : "";
             return (
               <button
                 key={index}
@@ -206,7 +234,9 @@ const HeroSection = () => {
                 role="tab"
                 aria-selected={activeSlide === index}
                 aria-label={`Go to slide ${index + 1}`}
-                className={`HeroSection-bar ${state ? `HeroSection-bar--${state}` : ""}`}
+                className={`HeroSection-bar ${
+                  state ? `HeroSection-bar--${state}` : ""
+                }`}
                 onClick={() => setActiveSlide(index)}
               >
                 <span style={{ animationDuration: `${SLIDE_DURATION}ms` }} />

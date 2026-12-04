@@ -10,12 +10,42 @@ import skywalkImgFive from "../../assets/skywalk-5.png";
 import skywalkImgSix from "../../assets/skywalk-6.jpeg";
 
 const galleryImages = [
-  { src: skywalkImgOne, title: "Elevated Mangrove Skywalk Pathway", location: "Dangmal Core Forest Canopy", category: "Canopy Walkway" },
-  { src: skywalkImgTwo, title: "Panoramic Wetland Observation Deck", location: "Bhitarkanika High Watchtower", category: "Observation Point" },
-  { src: skywalkImgThree, title: "Canopy Eye-Level Birding Platform", location: "Bagagahana Perch Line", category: "Avian Spotting" },
-  { src: skywalkImgFour, title: "Creek Aerial Overlook Trail", location: "Dangmal Backwater Curve", category: "Tidal Aerial View" },
-  { src: skywalkImgFive, title: "Ancient Sundari Tree Canopy Span", location: "Core Boardwalk Section", category: "Botanical Canopy" },
-  { src: skywalkImgSix, title: "Golden Hour Forest Vista", location: "Delta Sky Observation Tower", category: "Sunset Deck" },
+  {
+    src: skywalkImgOne,
+    title: "Elevated Mangrove Skywalk Pathway",
+    location: "Dangmal Core Forest Canopy",
+    category: "Canopy Walkway",
+  },
+  {
+    src: skywalkImgTwo,
+    title: "Panoramic Wetland Observation Deck",
+    location: "Bhitarkanika High Watchtower",
+    category: "Observation Point",
+  },
+  {
+    src: skywalkImgThree,
+    title: "Canopy Eye-Level Birding Platform",
+    location: "Bagagahana Perch Line",
+    category: "Avian Spotting",
+  },
+  {
+    src: skywalkImgFour,
+    title: "Creek Aerial Overlook Trail",
+    location: "Dangmal Backwater Curve",
+    category: "Tidal Aerial View",
+  },
+  {
+    src: skywalkImgFive,
+    title: "Ancient Sundari Tree Canopy Span",
+    location: "Core Boardwalk Section",
+    category: "Botanical Canopy",
+  },
+  {
+    src: skywalkImgSix,
+    title: "Golden Hour Forest Vista",
+    location: "Delta Sky Observation Tower",
+    category: "Sunset Deck",
+  },
 ];
 
 const navTabs = [
@@ -25,37 +55,50 @@ const navTabs = [
   { id: "canopy-gallery", label: "Skywalk Photo Gallery" },
 ];
 
+const heroStats = [
+  { value: "3 – 3.5 hrs", label: "Safari & Trail Slot" },
+  { value: "Oct – Feb", label: "Best Safari Season" },
+  { value: "18 Seater", label: "Authorized Boats" },
+  { value: "Dangmal", label: "Core Canopy Hub" },
+];
+
 const skywalkExperiences = [
   {
     tag: "TOP RATED",
     title: "Dangmal Canopy Skywalk & Forest Trail",
-    route: "Dangmal Jetty → Elevated Wooden Boardwalk → Central Canopy Deck → Forest Museum",
-    duration: "2 to 2.5 Hours",
-    highlights: "Stroll safely above the tidal mudflats, view kingfishers and monitor lizards at eye level, and examine giant Sundari tree crowns.",
-    capacity: "Available for Families, Birders & Educational Groups",
+    route:
+      "Dangmal Jetty → Elevated Wooden Boardwalk → Central Canopy Deck → Forest Museum",
+    duration: "3 to 3.5 Hours",
+    highlights:
+      "Stroll safely above the tidal mudflats, view kingfishers and monitor lizards at eye level, and examine giant Sundari tree crowns.",
+    capacity: "18 Seater Authorized Boat & Guided Walk",
   },
   {
     tag: "AERIAL WILDLIFE",
     title: "Watchtower Apex & Creek Panorama",
-    route: "Core Forest Trail → Multi-Tier Watchtower Deck → Crocodile Pond Overlook",
-    duration: "1.5 to 2 Hours",
-    highlights: "Sweeping 360-degree aerial views of the Brahmani-Baitarani delta waterways, openbill flight paths, and distant basking crocodiles.",
-    capacity: "Guided Forest Batch Departures",
+    route:
+      "Core Forest Trail → Multi-Tier Watchtower Deck → Crocodile Pond Overlook",
+    duration: "3 to 3.5 Hours",
+    highlights:
+      "Sweeping 360-degree aerial views of the Brahmani-Baitarani delta waterways, openbill flight paths, and distant basking crocodiles.",
+    capacity: "18 Seater Boat with Forest Spotter",
   },
   {
     tag: "BOAT & SKYWALK COMBO",
     title: "Full Day Safari & Canopy Expedition",
-    route: "Khola Jetty Boat Safari → Dangmal Skywalk → Core River Creeks → Return",
-    duration: "5 to 6 Hours (Comprehensive Package)",
-    highlights: "Seamless blend of tidal creek motorboating by Bhitarkanika Boat Service followed by a guided elevated walk through the core canopy.",
-    capacity: "Custom Private Cruisers & Forest Naturalist",
+    route:
+      "Khola Jetty Boat Safari → Dangmal Skywalk → Core River Creeks → Return",
+    duration: "Full Day / 6–7 Hours (Comprehensive Package)",
+    highlights:
+      "Seamless blend of tidal creek motorboating by Bhitarkanika Boat Service followed by a guided elevated walk through the core canopy.",
+    capacity: "18 Seater Cruisers & Forest Naturalist",
   },
 ];
 
 const skywalkFAQs = [
   {
     q: "Where is the Mangrove Skywalk located and how do visitors reach it?",
-    a: "The elevated canopy boardwalk is situated inside the core Dangmal forest sector. Visitors typically arrive via authorized safari boats operated by Bhitarkanika Boat Service departing from Khola Jetty Terminal, disembarking directly at the Dangmal Forest Ghat.",
+    a: "The elevated canopy boardwalk is situated inside the core Dangmal forest sector. Visitors typically arrive via authorized 18-seater safari boats operated by Bhitarkanika Boat Service departing from Khola Jetty Terminal, disembarking directly at the Dangmal Forest Ghat.",
   },
   {
     q: "Is the elevated boardwalk safe for elderly visitors and children?",
@@ -71,7 +114,7 @@ const skywalkFAQs = [
   },
   {
     q: "What is the best time of day to experience the Skywalk?",
-    a: "Early mornings (7:00 AM – 10:00 AM) and late afternoons (2:30 PM – 4:30 PM) offer cooler canopy breezes, active bird choruses, and golden photographic lighting across the delta treetops.",
+    a: "Early mornings and late afternoons during the October to February season offer cooler canopy breezes, active bird choruses, and golden photographic lighting across the delta treetops.",
   },
 ];
 
@@ -79,17 +122,11 @@ const SkyWalk = () => {
   const [activeTab, setActiveTab] = useState("skywalk-overview");
   const [activeImage, setActiveImage] = useState(null);
   const [faqIndex, setFaqIndex] = useState(0);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [selectedPassengers, setSelectedPassengers] = useState(2);
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
 
     if (tabId === "visit-guide") setFaqIndex(0);
-
-    if (tabId === "book-visit") {
-      setFormSubmitted(false);
-    }
 
     document.getElementById("skywalk-experience")?.scrollIntoView({
       behavior: "smooth",
@@ -109,7 +146,8 @@ const SkyWalk = () => {
 
       if (event.key === "ArrowLeft") {
         setActiveImage(
-          (current) => (current - 1 + galleryImages.length) % galleryImages.length
+          (current) =>
+            (current - 1 + galleryImages.length) % galleryImages.length
         );
       }
     };
@@ -132,7 +170,7 @@ const SkyWalk = () => {
             <div className="SkyWalk__viewPane">
               <div className="SkyWalk__eyebrow">
                 <span className="SkyWalk__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • CANOPY EXPEDITIONS</span>
+                <span>BHITARKANIKA BOAT BOOKING • CANOPY EXPEDITIONS</span>
               </div>
 
               <h1 className="SkyWalk__pageTitle">
@@ -141,10 +179,10 @@ const SkyWalk = () => {
 
               <p className="SkyWalk__lead">
                 Step above the coastal tides and wander along the elevated timber
-                skywalks of Bhitarkanika. Seamlessly integrated with our signature
-                river cruises, this aerial nature trail lets you explore the untouched
-                core canopy of Dangmal, witness rare birds at eye level, and view
-                estuarine wildlife from secure observation decks.
+                skywalks of Bhitarkanika. Seamlessly integrated with our
+                18-seater river cruises, this aerial nature trail lets you explore
+                the untouched core canopy of Dangmal, witness rare birds at eye
+                level, and view estuarine wildlife from secure observation decks.
               </p>
 
               <figure className="SkyWalk__heroFigure">
@@ -156,10 +194,20 @@ const SkyWalk = () => {
                 <figcaption className="SkyWalk__heroCaption">
                   <span className="SkyWalk__heroCaptionDot" />
                   <span>
-                    Bhitarkanika Boat Service • Forest Boardwalks & High Observation Platforms
+                    Bhitarkanika Boat Service • Forest Boardwalks &amp; High
+                    Observation Platforms
                   </span>
                 </figcaption>
               </figure>
+
+              <div className="SkyWalk__stats">
+                {heroStats.map((stat) => (
+                  <div key={stat.label} className="SkyWalk__stat">
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
 
               <div className="SkyWalk__featureGrid">
                 <div className="SkyWalk__specBox">
@@ -176,24 +224,26 @@ const SkyWalk = () => {
                   <h3>Multi-Tier Watchtower</h3>
                   <p>
                     Ascend panoramic vantage platforms overlooking river
-                    confluences, waterfowl heronries, and distant crocodile mudflats.
+                    confluences, waterfowl heronries, and distant crocodile
+                    mudflats.
                   </p>
                 </div>
 
                 <div className="SkyWalk__specBox">
                   <span className="SkyWalk__specNum">03</span>
-                  <h3>Boat & Trail Sync</h3>
+                  <h3>Boat &amp; Trail Sync</h3>
                   <p>
-                    Coordinated jetty transfers from Khola directly to the Dangmal
-                    forest trailhead with certified Forest Department eco-guides.
+                    Coordinated jetty transfers from Khola directly to the
+                    Dangmal forest trailhead with certified Forest Department
+                    eco-guides.
                   </p>
                 </div>
               </div>
 
               <div className="SkyWalk__packageSection">
                 <div className="SkyWalk__subHeader">
-                  <span>CANOPY PACKAGES & TRAILS</span>
-                  <h2>Curated Skywalk & Forest Experiences</h2>
+                  <span>CANOPY PACKAGES &amp; TRAILS</span>
+                  <h2>Curated Skywalk &amp; Forest Experiences</h2>
                 </div>
 
                 <div className="SkyWalk__packageGrid">
@@ -217,11 +267,13 @@ const SkyWalk = () => {
               <div className="SkyWalk__actionBanner">
                 <div>
                   <h3>
-                    Plan Your Skywalk & Boat Safari with Bhitarkanika Boat Booking
+                    Plan Your Skywalk &amp; Boat Safari with Bhitarkanika Boat
+                    Booking
                   </h3>
                   <p>
-                    Combine your river creek cruise with reserved access to the
-                    Dangmal canopy boardwalk and watchtower observation platforms.
+                    Combine your 18-seater river creek cruise with reserved
+                    access to the Dangmal canopy boardwalk and watchtower
+                    observation platforms (Oct – Feb).
                   </p>
                 </div>
                 <button
@@ -240,7 +292,7 @@ const SkyWalk = () => {
             <div className="SkyWalk__viewPane">
               <div className="SkyWalk__eyebrow">
                 <span className="SkyWalk__eyebrowLine" />
-                <span>CANOPY LOGISTICS & TRAIL REGULATIONS</span>
+                <span>CANOPY LOGISTICS &amp; TRAIL REGULATIONS</span>
               </div>
 
               <h1 className="SkyWalk__pageTitle">
@@ -248,8 +300,9 @@ const SkyWalk = () => {
               </h1>
 
               <p className="SkyWalk__lead">
-                Review visitor safety guidelines, optimal photography hours, permit
-                arrangements, and jetty boat connectivity for the Dangmal Skywalk.
+                Review visitor safety guidelines, optimal photography hours,
+                permit arrangements, and jetty boat connectivity for the
+                Dangmal Skywalk.
               </p>
 
               <div className="SkyWalk__planAccordion">
@@ -259,7 +312,9 @@ const SkyWalk = () => {
                   return (
                     <div
                       key={item.q}
-                      className={`SkyWalk__planItem ${isOpen ? "is-open" : ""}`}
+                      className={`SkyWalk__planItem ${
+                        isOpen ? "is-open" : ""
+                      }`}
                     >
                       <button
                         type="button"
@@ -267,8 +322,11 @@ const SkyWalk = () => {
                         className="SkyWalk__planTrigger"
                         onClick={() => setFaqIndex(isOpen ? -1 : index)}
                       >
-                        <span>
-                          {String(index + 1).padStart(2, "0")}. {item.q}
+                        <span className="SkyWalk__planIndex">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="SkyWalk__planQuestion">
+                          {item.q}
                         </span>
                         <span className="SkyWalk__planToggle">
                           {isOpen ? "−" : "+"}
@@ -284,12 +342,13 @@ const SkyWalk = () => {
               </div>
 
               <div className="SkyWalk__routeBox">
-                <h3>Connecting Transit & Trail Access</h3>
+                <h3>Connecting Transit &amp; Trail Access</h3>
                 <ul>
                   <li>
-                    <strong>From Khola Departure Jetty:</strong> Board authorized
-                    safari crafts via Bhitarkanika Boat Booking. A picturesque
-                    cruise delivers passengers directly to Dangmal Ghat.
+                    <strong>From Khola Departure Jetty:</strong> Board
+                    authorized 18-seater safari crafts via Bhitarkanika Boat
+                    Booking. A picturesque cruise delivers passengers directly to
+                    Dangmal Ghat.
                   </li>
                   <li>
                     <strong>Dangmal Trail Loop:</strong> The skywalk links the
@@ -297,16 +356,17 @@ const SkyWalk = () => {
                     historical watchtower, and core wetland trail.
                   </li>
                   <li>
-                    <strong>Best Footwear & Attire:</strong> Comfortable flat
+                    <strong>Best Footwear &amp; Attire:</strong> Comfortable flat
                     walking shoes are recommended. Earth-tone clothing is advised
                     for wildlife photography from the canopy deck.
                   </li>
                 </ul>
 
                 <p className="SkyWalk__routeNote">
-                  <strong>Sanctuary Regulation:</strong> Feeding wild animals from
-                  the skywalk, running along boardwalk rails, and using personal
-                  drones are strictly prohibited by the Forest Department.
+                  <strong>Sanctuary Regulation:</strong> Feeding wild animals
+                  from the skywalk, running along boardwalk rails, and using
+                  personal drones are strictly prohibited by the Forest
+                  Department.
                 </p>
               </div>
 
@@ -315,7 +375,8 @@ const SkyWalk = () => {
                   <h3>Arranging a Group or School Educational Tour?</h3>
                   <p>
                     Talk directly to Bhitarkanika Boat Booking coordinators for
-                    specialized naturalist-led canopy walks and group permit clearance.
+                    specialized naturalist-led canopy walks and group permit
+                    clearance.
                   </p>
                 </div>
                 <button
@@ -334,7 +395,7 @@ const SkyWalk = () => {
             <div className="SkyWalk__viewPane">
               <div className="SkyWalk__eyebrow">
                 <span className="SkyWalk__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • EXPEDITION REGISTRATION</span>
+                <span>BHITARKANIKA BOAT BOOKING • EXPEDITION REGISTRATION</span>
               </div>
 
               <h1 className="SkyWalk__pageTitle">
@@ -342,9 +403,10 @@ const SkyWalk = () => {
               </h1>
 
               <p className="SkyWalk__lead">
-                Submit your expected travel dates and party details. Bhitarakanika
-                Boat Service will synchronize your boat departure from Khola Jetty
-                with Dangmal Skywalk passes and dedicated naturalist guides.
+                Submit your expected travel dates and party details.
+                Bhitarkanika Boat Service will synchronize your boat departure
+                from Khola Jetty with Dangmal Skywalk passes and dedicated
+                naturalist guides.
               </p>
 
               <EnquireNow isInline={true} />
@@ -356,7 +418,7 @@ const SkyWalk = () => {
             <div className="SkyWalk__viewPane">
               <div className="SkyWalk__eyebrow">
                 <span className="SkyWalk__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • CANOPY PERSPECTIVES</span>
+                <span>BHITARKANIKA BOAT BOOKING • CANOPY PERSPECTIVES</span>
               </div>
 
               <h1 className="SkyWalk__pageTitle">
@@ -365,8 +427,8 @@ const SkyWalk = () => {
 
               <p className="SkyWalk__lead">
                 Preview views along the elevated wooden boardwalks, watchtower
-                perches, and creek bridges across Bhitarkanika. Click any image to
-                view details in full screen.
+                perches, and creek bridges across Bhitarkanika. Click any image
+                to view details in full screen.
               </p>
 
               <div className="SkyWalk__galleryPageGrid">
@@ -403,7 +465,10 @@ const SkyWalk = () => {
               <h2>Explore Skywalk</h2>
             </div>
 
-            <nav className="SkyWalk__serviceNav" aria-label="Explore skywalk navigation">
+            <nav
+              className="SkyWalk__serviceNav"
+              aria-label="Explore skywalk navigation"
+            >
               {navTabs.map((tab) => {
                 const isSelected = activeTab === tab.id;
 
@@ -437,14 +502,14 @@ const SkyWalk = () => {
             </div>
 
             <div className="SkyWalk__supportHeading">
-              <span>Bhitarkanika Boat Booking</span>
+              <span>BHITARKANIKA BOAT BOOKING</span>
               <h3>Need Trail Assistance?</h3>
             </div>
 
             <p>
               Tidal schedules affect boat transfers connecting to the Dangmal
-              Skywalk. Reach out to our jetty tour desk for today's tide charts and
-              trail availability.
+              Skywalk. Reach out to our jetty tour desk for today's tide charts
+              and trail availability.
             </p>
 
             <button
@@ -466,7 +531,9 @@ const SkyWalk = () => {
             <div className="SkyWalk__downloadGrid">
               <button
                 type="button"
-                className={activeTab === "skywalk-overview" ? "is-active-btn" : ""}
+                className={
+                  activeTab === "skywalk-overview" ? "is-active-btn" : ""
+                }
                 onClick={() => handleTabChange("skywalk-overview")}
               >
                 <span className="SkyWalk__downloadIcon">01</span>
@@ -493,17 +560,22 @@ const SkyWalk = () => {
             </div>
 
             <div className="SkyWalk__contactInfo">
-              <span className="SkyWalk__contactInfoIcon" aria-hidden="true">📍</span>
+              <span className="SkyWalk__contactInfoIcon" aria-hidden="true">
+                📍
+              </span>
               <div>
-                <strong>Primary Jetty & Dispatch</strong>
+                <strong>Primary Jetty &amp; Dispatch</strong>
                 <p>
-                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha 754225
+                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha
+                  754225
                 </p>
               </div>
             </div>
 
             <div className="SkyWalk__contactInfo">
-              <span className="SkyWalk__contactInfoIcon" aria-hidden="true">✉</span>
+              <span className="SkyWalk__contactInfoIcon" aria-hidden="true">
+                ✉
+              </span>
               <div>
                 <strong>Official Trail Inquiries</strong>
                 <a href="mailto:safari@bhitarakanikaboatservice.com">
@@ -513,9 +585,11 @@ const SkyWalk = () => {
             </div>
 
             <div className="SkyWalk__contactInfo">
-              <span className="SkyWalk__contactInfoIcon" aria-hidden="true">🕒</span>
+              <span className="SkyWalk__contactInfoIcon" aria-hidden="true">
+                🕒
+              </span>
               <div>
-                <strong>Skywalk & Gate Operating Hours</strong>
+                <strong>Skywalk &amp; Gate Operating Hours</strong>
                 <p>6:30 AM to 5:00 PM (Sunset Clearance Strictly Enforced)</p>
               </div>
             </div>
@@ -568,7 +642,8 @@ const SkyWalk = () => {
                 type="button"
                 onClick={() =>
                   setActiveImage(
-                    (activeImage - 1 + galleryImages.length) % galleryImages.length
+                    (activeImage - 1 + galleryImages.length) %
+                      galleryImages.length
                   )
                 }
                 aria-label="Previous photograph"

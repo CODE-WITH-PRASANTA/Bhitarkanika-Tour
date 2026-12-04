@@ -185,10 +185,10 @@ const navTabs = [
 // ============================================
 
 const heroStats = [
-  { value: "8", label: "Kingfisher species" },
-  { value: "Oct – Mar", label: "Best safari season" },
-  { value: "8 – 20", label: "Seater boats" },
-  { value: "3.5 – 4 hrs", label: "Standard safari" },
+  { value: "8", label: "Kingfisher Species" },
+  { value: "Oct – Feb", label: "Best Safari Season" },
+  { value: "18 Seater", label: "Authorized Boats" },
+  { value: "3 – 3.5 hrs", label: "Standard Safari" },
 ];
 
 // ============================================
@@ -229,9 +229,9 @@ const BOOKING_TIME_OPTIONS = [
 ];
 
 const SERVICE_OPTIONS = [
-  "Morning Wildlife & Crocodile Safari (4 hrs)",
+  "Morning Wildlife & Crocodile Safari (3 – 3.5 hrs)",
   "Afternoon Sunset Creek Safari (3 hrs)",
-  "Full Day Gupti & Habalikhati Coastal Cruise (6-7 hrs)",
+  "Full Day Jaynagar & Habalikhati Coastal Cruise (6-7 hrs)",
   "Bird Photography Low-Speed Private Charter",
 ];
 
@@ -245,22 +245,22 @@ const safariPackages = [
     title: "Standard Creek Safari",
     route:
       "Khola Gate → Dangmal Island → Crocodile Breeding Centre → Return",
-    duration: "3.5 to 4 Hours",
+    duration: "3 to 3.5 Hours",
     highlights:
       "Saltwater crocodile sightings, mangrove birding, Dangmal museum walk, tidal creeks.",
-    capacity: "8 / 14 / 20 seater boats available",
+    capacity: "18 Seater Authorized Boat",
     gate: GATE_OPTIONS[0],
     service: SERVICE_OPTIONS[0],
   },
   {
     tag: "COASTAL EXPEDITION",
-    title: "Gupti Estuary & Island Cruise",
+    title: "Jaynagar Estuary & Island Cruise",
     route:
-      "Gupti Gate → Habalikhati Beach → Hukitola Lighthouse Creek",
+      "Jaynagar Gate → Habalikhati Beach → Hukitola Lighthouse Creek",
     duration: "Full day · 6–7 hours (high tide dependent)",
     highlights:
       "Olive ridley coastal creeks, historic British storehouse at Hukitola, dolphin sightings.",
-    capacity: "Authorized marine cruisers · 10–12 guests",
+    capacity: "18 Seater Authorized Boat",
     gate: GATE_OPTIONS[1],
     service: SERVICE_OPTIONS[2],
   },
@@ -269,10 +269,10 @@ const safariPackages = [
     title: "Private Birding & Macro Safari",
     route:
       "Customised low-wake river cruise covering Suajore & interior creeks",
-    duration: "Early morning · 6:30 AM – 10:30 AM",
+    duration: "Early morning · 3 to 3.5 Hours",
     highlights:
       "8 kingfisher species, White-bellied Sea Eagle, mudskippers, and basking giants.",
-    capacity: "Custom Boat with eco guide",
+    capacity: "18 Seater Boat with Eco Guide",
     gate: GATE_OPTIONS[0],
     service: SERVICE_OPTIONS[3],
   },
@@ -284,12 +284,12 @@ const safariPackages = [
 
 const planningFAQs = [
   {
-    q: "Which departure jetty is recommended (Khola or Gupti)?",
-    a: "Khola Jetty is the primary entry point for wildlife enthusiasts heading straight to the core Dangmal area, crocodile breeding centre, and watchtower. Gupti Jetty is situated further south and is preferred for extensive coastal creek journeys heading towards Habalikhati and Ekakula.",
+    q: "Which departure jetty is recommended (Khola or Jaynagar)?",
+    a: "Khola Jetty is the primary entry point for wildlife enthusiasts heading straight to the core Dangmal area, crocodile breeding centre, and watchtower. Jaynagar Jetty is preferred for scenic creek routes and travellers arriving from Balasore, Bhadrak, or Kolkata.",
   },
   {
     q: "How are Bhitarkanika Forest entry permits and boat licenses managed?",
-    a: "Entry permits must be issued through the Forest Department checkpoints at Khola or Gupti. Valid government identity proofs (Aadhaar, Passport, or Voter ID) are strictly mandatory for all travellers prior to vessel clearance.",
+    a: "Entry permits must be issued through the Forest Department checkpoints at Khola or Jaynagar. Valid government identity proofs (Aadhaar, Passport, or Voter ID) are strictly mandatory for all travellers prior to vessel clearance.",
   },
   {
     q: "How do tidal timings influence the boat safari schedule?",
@@ -297,11 +297,11 @@ const planningFAQs = [
   },
   {
     q: "What safety equipment is provided on board?",
-    a: "All forest-authorized boats are equipped with standard life jackets for every passenger, ring buoys, first-aid kits, licensed helmsmen, and accompanied Forest Department certified eco-guides.",
+    a: "All forest-authorized 18-seater boats are equipped with standard life jackets for every passenger, ring buoys, fire extinguishers, first-aid kits, licensed helmsmen, and accompanied Forest Department certified eco-guides.",
   },
   {
     q: "What is the optimal season for boat safaris?",
-    a: "The ideal months are October through March when the climate is cool, migratory birds flock to the heronries, and giant saltwater crocodiles bask along the sunlit banks. The core park remains closed annually between May 1 and July 31 for crocodile nesting.",
+    a: "The ideal months are October through February when the climate is cool, migratory birds flock to the heronries, and giant saltwater crocodiles bask along the sunlit banks. The core park remains closed annually between May 1 and July 31 for crocodile nesting.",
   },
 ];
 
@@ -340,7 +340,9 @@ const buildBookingMessage = (data) =>
     `Service: ${data.service}`,
     `Entry jetty: ${data.entryGate}`,
     `Passengers: ${data.guests}`,
-  ].filter(Boolean).join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 
 // ============================================
 // MAIN COMPONENT
@@ -351,20 +353,12 @@ const BoatService = () => {
   const [activeImage, setActiveImage] = useState(null);
   const [faqIndex, setFaqIndex] = useState(0);
 
-  // ==========================================
-  // SCROLL TO TOP
-  // ==========================================
-
   const scrollToTop = () => {
     document.getElementById("boat-services")?.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
   };
-
-  // ==========================================
-  // TAB CHANGE
-  // ==========================================
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
@@ -376,17 +370,9 @@ const BoatService = () => {
     scrollToTop();
   };
 
-  // ==========================================
-  // PACKAGE BOOKING
-  // ==========================================
-
   const handleBookPackage = () => {
     handleTabChange("enquire-trip");
   };
-
-  // ==========================================
-  // LIGHTBOX KEYBOARD CONTROLS
-  // ==========================================
 
   useEffect(() => {
     if (activeImage === null) return undefined;
@@ -421,32 +407,20 @@ const BoatService = () => {
     };
   }, [activeImage]);
 
-  // ==========================================
-  // JSX
-  // ==========================================
-
   return (
     <section className="BoatService" id="boat-services">
       <div className="BoatService__layout">
-
         {/* =====================================
             MAIN CONTENT
         ===================================== */}
 
         <main className="BoatService__main" key={activeTab}>
-
-          {/* ===================================
-              1. BOAT SAFARI
-          =================================== */}
-
+          {/* 1. BOAT SAFARI */}
           {activeTab === "boat-safari" && (
             <div className="BoatService__viewPane">
-
               <div className="BoatService__eyebrow">
                 <span className="BoatService__eyebrowLine" />
-                <span>
-                  BHITARKANIKA NATIONAL PARK • ODISHA
-                </span>
+                <span>BHITARKANIKA NATIONAL PARK • ODISHA</span>
               </div>
 
               <h1 className="BoatService__pageTitle">
@@ -456,15 +430,14 @@ const BoatService = () => {
 
               <p className="BoatService__lead">
                 Traverse India’s second largest mangrove delta aboard
-                authorized motor vessels. Cruise past pristine mudflats,
-                watch giant saltwater crocodiles bask in the morning
+                authorized 18-seater motor vessels. Cruise past pristine
+                mudflats, watch giant saltwater crocodiles bask in the morning
                 sun, and explore the dense labyrinth of the Brahmani,
-                Baitarani, and Dhamra river channels with a certified
-                local guide beside you.
+                Baitarani, and Dhamra river channels with a certified local
+                guide beside you.
               </p>
 
               {/* HERO IMAGE */}
-
               <figure className="BoatService__heroFigure">
                 <img
                   className="BoatService__heroImage"
@@ -474,26 +447,22 @@ const BoatService = () => {
 
                 <span className="BoatService__heroChip">
                   <Icon name="pin" />
-                  Khola · Gupti · Chandbali
+                  Khola · Chandbali
                 </span>
 
                 <figcaption className="BoatService__heroCaption">
                   <span className="BoatService__heroCaptionDot" />
                   <span>
-                    Forest-Licensed Eco Safari Boats • Certified Local
-                    Boatmen & Guides
+                    Forest-Licensed 18-Seater Eco Safari Boats • Certified
+                    Local Boatmen &amp; Guides
                   </span>
                 </figcaption>
               </figure>
 
               {/* STATS */}
-
               <div className="BoatService__stats">
                 {heroStats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="BoatService__stat"
-                  >
+                  <div key={stat.label} className="BoatService__stat">
                     <strong>{stat.value}</strong>
                     <span>{stat.label}</span>
                   </div>
@@ -501,16 +470,14 @@ const BoatService = () => {
               </div>
 
               {/* FEATURE CARDS */}
-
               <div className="BoatService__featureGrid">
-
                 <div className="BoatService__specBox">
                   <span className="BoatService__specNum">01</span>
                   <h3>Scheduled Gate Departures</h3>
                   <p>
-                    Daily morning (6:30 AM – 10:30 AM) and afternoon
-                    (1:30 PM – 5:00 PM) safari departures from Khola
-                    and Gupti entry gates, mapped to the tidal cycle.
+                    Daily morning and afternoon (3 to 3.5 hrs) safari
+                    departures from Khola and Jaynagar entry gates, mapped to
+                    the tidal cycle.
                   </p>
                 </div>
 
@@ -518,10 +485,9 @@ const BoatService = () => {
                   <span className="BoatService__specNum">02</span>
                   <h3>Certified Eco Guides</h3>
                   <p>
-                    Every safari includes a Forest Department trained
-                    guide who tracks saltwater crocodiles, water
-                    monitor lizards, kingfishers, and migratory
-                    waterfowl.
+                    Every safari includes a Forest Department trained guide who
+                    tracks saltwater crocodiles, water monitor lizards,
+                    kingfishers, and migratory waterfowl.
                   </p>
                 </div>
 
@@ -529,18 +495,15 @@ const BoatService = () => {
                   <span className="BoatService__specNum">03</span>
                   <h3>Certified Safety Fleet</h3>
                   <p>
-                    Rigid multi-passenger motorboats with a lifejacket
-                    for every guest, high-walled railings, first-aid
+                    Rigid 18-seater FRP motorboats with a lifejacket for every
+                    guest, high-walled railings, fire extinguisher, first-aid
                     kits, and low-noise engines.
                   </p>
                 </div>
-
               </div>
 
               {/* SAFARI PACKAGES */}
-
               <div className="BoatService__packageSection">
-
                 <div className="BoatService__subHeader">
                   <span>CURATED WATER EXPEDITIONS</span>
                   <h2>Popular Bhitarkanika River Itineraries</h2>
@@ -548,13 +511,8 @@ const BoatService = () => {
 
                 <div className="BoatService__packageGrid">
                   {safariPackages.map((pkg) => (
-                    <div
-                      key={pkg.title}
-                      className="BoatService__packageCard"
-                    >
-                      <span className="BoatService__packageTag">
-                        {pkg.tag}
-                      </span>
+                    <div key={pkg.title} className="BoatService__packageCard">
+                      <span className="BoatService__packageTag">{pkg.tag}</span>
 
                       <h3>{pkg.title}</h3>
 
@@ -598,21 +556,17 @@ const BoatService = () => {
                     </div>
                   ))}
                 </div>
-
               </div>
 
               {/* ACTION BANNER */}
-
               <div className="BoatService__actionBanner">
                 <div>
-                  <h3>
-                    Ready for a River Expedition in Bhitarkanika?
-                  </h3>
+                  <h3>Ready for a River Expedition in Bhitarkanika?</h3>
 
                   <p>
-                    Pre-reserve a Boat or shared boat to secure
-                    your preferred gate clearance and eco-guide
-                    during peak tourist season.
+                    Pre-reserve an 18-seater safari boat to secure your
+                    preferred gate clearance and eco-guide during peak tourist
+                    season (Oct – Feb).
                   </p>
                 </div>
 
@@ -631,35 +585,29 @@ const BoatService = () => {
                   </WhatsAppLink>
                 </div>
               </div>
-
             </div>
           )}
 
-          {/* ===================================
-              2. TRIP PLANNING
-          =================================== */}
-
+          {/* 2. TRIP PLANNING */}
           {activeTab === "trip-planning" && (
             <div className="BoatService__viewPane">
-
               <div className="BoatService__eyebrow">
                 <span className="BoatService__eyebrowLine" />
                 <span>PLAN YOUR BHITARKANIKA JOURNEY</span>
               </div>
 
               <h1 className="BoatService__pageTitle">
-                Safari & Permit
+                Safari &amp; Permit
                 <span>Planning Guide.</span>
               </h1>
 
               <p className="BoatService__lead">
                 Prepare for your Bhitarkanika boat safari with useful
-                information about entry gates, permits, safety,
-                seasonal timings, and the best routes.
+                information about entry gates, permits, safety, seasonal
+                timings, and the best routes.
               </p>
 
               {/* FAQ ACCORDION */}
-
               <div className="BoatService__planAccordion">
                 {planningFAQs.map((faq, index) => (
                   <div
@@ -672,9 +620,7 @@ const BoatService = () => {
                       type="button"
                       className="BoatService__planTrigger"
                       onClick={() =>
-                        setFaqIndex(
-                          faqIndex === index ? -1 : index
-                        )
+                        setFaqIndex(faqIndex === index ? -1 : index)
                       }
                       aria-expanded={faqIndex === index}
                     >
@@ -692,55 +638,44 @@ const BoatService = () => {
                     </button>
 
                     {faqIndex === index && (
-                      <p className="BoatService__planAnswer">
-                        {faq.a}
-                      </p>
+                      <p className="BoatService__planAnswer">{faq.a}</p>
                     )}
                   </div>
                 ))}
               </div>
 
               {/* ROUTE INFORMATION */}
-
               <div className="BoatService__routeBox">
                 <h3>Recommended Safari Entry Routes</h3>
 
                 <ul>
                   <li>
-                    <strong>Khola Gate:</strong> Recommended for
-                    Dangmal Island, crocodile breeding centre,
-                    watchtower and core wildlife safari routes.
+                    <strong>Khola Gate:</strong> Recommended for Dangmal
+                    Island, crocodile breeding centre, watchtower and core
+                    wildlife safari routes.
                   </li>
 
                   <li>
-                    <strong>Jaynagar Gate:</strong> Use the selected
-                    local departure route after confirming current
-                    boat availability and permit arrangements.
-                  </li>
-
-                  <li>
-                    <strong>Gupti Route:</strong> Suitable for
-                    extended estuary and coastal creek journeys.
-                    Confirm route access with the local authorities.
+                    <strong>Jaynagar Gate:</strong> Use the selected local
+                    departure route after confirming current boat availability
+                    and permit arrangements.
                   </li>
                 </ul>
 
                 <p className="BoatService__routeNote">
-                  Important: Safari departure timings depend on
-                  local tide conditions, Forest Department rules,
-                  weather, and operational clearance. Confirm your
-                  actual departure before travelling.
+                  Important: Safari departure timings depend on local tide
+                  conditions, Forest Department rules, weather, and operational
+                  clearance. Confirm your actual departure before travelling.
                 </p>
               </div>
 
               {/* BOOKING CTA */}
-
               <div className="BoatService__actionBanner">
                 <div>
                   <h3>Need Help Planning Your Safari?</h3>
                   <p>
-                    Contact the boat service team for assistance
-                    with your safari route and booking.
+                    Contact the boat service team for assistance with your
+                    safari route and booking.
                   </p>
                 </div>
 
@@ -759,17 +694,12 @@ const BoatService = () => {
                   </WhatsAppLink>
                 </div>
               </div>
-
             </div>
           )}
 
-          {/* ===================================
-              3. BOOKING FORM
-          =================================== */}
-
+          {/* 3. BOOKING FORM */}
           {activeTab === "enquire-trip" && (
             <div className="BoatService__viewPane">
-
               <div className="BoatService__eyebrow">
                 <span className="BoatService__eyebrowLine" />
                 <span>RESERVE YOUR BOAT EXPERIENCE</span>
@@ -781,28 +711,21 @@ const BoatService = () => {
               </h1>
 
               <p className="BoatService__lead">
-                Fill in your details below and send your booking request directly
-                to us on WhatsApp. We will reply promptly with vessel availability
-                and tide timings.
+                Fill in your details below and send your booking request
+                directly to us on WhatsApp. We will reply promptly with vessel
+                availability and tide timings.
               </p>
 
               <EnquireNow isInline={true} />
-
             </div>
           )}
 
-          {/* ===================================
-              4. WILDLIFE GALLERY
-          =================================== */}
-
+          {/* 4. WILDLIFE GALLERY */}
           {activeTab === "wildlife-gallery" && (
             <div className="BoatService__viewPane">
-
               <div className="BoatService__eyebrow">
                 <span className="BoatService__eyebrowLine" />
-                <span>
-                  BHITARKANIKA BIODIVERSITY & FLEET GALLERY
-                </span>
+                <span>BHITARKANIKA BIODIVERSITY &amp; FLEET GALLERY</span>
               </div>
 
               <h1 className="BoatService__pageTitle">
@@ -811,8 +734,8 @@ const BoatService = () => {
               </h1>
 
               <p className="BoatService__lead">
-                Browse our fleet and safari routes across Bhitarkanika.
-                Tap any photograph to view it full screen with route details.
+                Browse our fleet and safari routes across Bhitarkanika. Tap any
+                photograph to view it full screen with route details.
               </p>
 
               <div className="BoatService__galleryPageGrid">
@@ -824,11 +747,7 @@ const BoatService = () => {
                     onClick={() => setActiveImage(index)}
                     aria-label={`View ${img.title}`}
                   >
-                    <img
-                      src={img.src}
-                      alt={img.title}
-                      loading="lazy"
-                    />
+                    <img src={img.src} alt={img.title} loading="lazy" />
 
                     <span className="BoatService__galleryCardOverlay">
                       <span>{img.category}</span>
@@ -845,10 +764,8 @@ const BoatService = () => {
                   </button>
                 ))}
               </div>
-
             </div>
           )}
-
         </main>
 
         {/* =====================================
@@ -856,11 +773,8 @@ const BoatService = () => {
         ===================================== */}
 
         <aside className="BoatService__sidebar">
-
           {/* NAVIGATION */}
-
           <div className="BoatService__sideBox">
-
             <div className="BoatService__sideTitle">
               <span />
               <h2>Explore Services</h2>
@@ -878,31 +792,20 @@ const BoatService = () => {
                     key={tab.id}
                     type="button"
                     className={isSelected ? "is-highlighted" : ""}
-                    aria-current={
-                      isSelected ? "page" : undefined
-                    }
+                    aria-current={isSelected ? "page" : undefined}
                     onClick={() => handleTabChange(tab.id)}
                   >
-                    <span className="BoatService__navArrow">
-                      ↗
-                    </span>
-
+                    <span className="BoatService__navArrow">↗</span>
                     <span>{tab.label}</span>
                   </button>
                 );
               })}
             </nav>
-
           </div>
 
           {/* SUPPORT CARD */}
-
           <div className="BoatService__supportCard">
-
-            <div
-              className="BoatService__supportIcon"
-              aria-hidden="true"
-            >
+            <div className="BoatService__supportIcon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
                 <path
                   d="M5 13v-2a7 7 0 0 1 14 0v2"
@@ -910,7 +813,6 @@ const BoatService = () => {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                 />
-
                 <rect
                   x="3.5"
                   y="11"
@@ -920,7 +822,6 @@ const BoatService = () => {
                   stroke="currentColor"
                   strokeWidth="1.8"
                 />
-
                 <rect
                   x="16.5"
                   y="11"
@@ -930,7 +831,6 @@ const BoatService = () => {
                   stroke="currentColor"
                   strokeWidth="1.8"
                 />
-
                 <path
                   d="M18 18c0 2-2 3-5 3h-1"
                   stroke="currentColor"
@@ -946,9 +846,9 @@ const BoatService = () => {
             </div>
 
             <p>
-              Tidal levels shape daily crocodile viewing. Message our
-              boat service team for today's tide timetable, boat
-              availability and permit help.
+              Tidal levels shape daily crocodile viewing. Message our boat
+              service team for today's tide timetable, boat availability and
+              permit help.
             </p>
 
             <WhatsAppLink className="BoatService__supportWa">
@@ -958,70 +858,45 @@ const BoatService = () => {
 
               <span className="BoatService__waText">
                 <strong>Connect with Boat Service</strong>
-                <small>
-                  Chat on WhatsApp · {WHATSAPP_DISPLAY}
-                </small>
+                <small>Chat on WhatsApp · {WHATSAPP_DISPLAY}</small>
               </span>
 
-              <span className="BoatService__waArrow">
-                ↗
-              </span>
+              <span className="BoatService__waArrow">↗</span>
             </WhatsAppLink>
-
           </div>
 
           {/* QUICK LINKS */}
-
           <div className="BoatService__sideBox BoatService__downloads">
-
             <div className="BoatService__sideTitle">
               <span />
               <h2>Sanctuary Quick Links</h2>
             </div>
 
             <div className="BoatService__downloadGrid">
-
               <button
                 type="button"
-                className={
-                  activeTab === "boat-safari"
-                    ? "is-active-btn"
-                    : ""
-                }
+                className={activeTab === "boat-safari" ? "is-active-btn" : ""}
                 onClick={() => handleTabChange("boat-safari")}
               >
-                <span className="BoatService__downloadIcon">
-                  01
-                </span>
-
+                <span className="BoatService__downloadIcon">01</span>
                 <strong>Boat Options</strong>
                 <small>View boat fleet ↗</small>
               </button>
 
               <button
                 type="button"
-                className={
-                  activeTab === "trip-planning"
-                    ? "is-active-btn"
-                    : ""
-                }
+                className={activeTab === "trip-planning" ? "is-active-btn" : ""}
                 onClick={() => handleTabChange("trip-planning")}
               >
-                <span className="BoatService__downloadIcon">
-                  02
-                </span>
-
-                <strong>Permits & Tides</strong>
+                <span className="BoatService__downloadIcon">02</span>
+                <strong>Permits &amp; Tides</strong>
                 <small>View guidelines ↗</small>
               </button>
-
             </div>
           </div>
 
           {/* CONTACT INFORMATION */}
-
           <div className="BoatService__sideBox BoatService__contactBox">
-
             <div className="BoatService__sideTitle">
               <span />
               <h2>Boat Information</h2>
@@ -1035,8 +910,8 @@ const BoatService = () => {
               <div>
                 <strong>Primary Jetty Location</strong>
                 <p>
-                  Khola Entry Ghat, Rajnagar Block, Kendrapara
-                  District, Odisha 754225
+                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha
+                  754225
                 </p>
               </div>
             </div>
@@ -1048,9 +923,7 @@ const BoatService = () => {
 
               <div>
                 <strong>Boat Service WhatsApp</strong>
-                <WhatsAppLink>
-                  {WHATSAPP_DISPLAY}
-                </WhatsAppLink>
+                <WhatsAppLink>{WHATSAPP_DISPLAY}</WhatsAppLink>
               </div>
             </div>
 
@@ -1079,9 +952,7 @@ const BoatService = () => {
                 </p>
               </div>
             </div>
-
           </div>
-
         </aside>
       </div>
 
@@ -1097,12 +968,10 @@ const BoatService = () => {
           aria-label="Bhitarkanika photograph viewer"
           onClick={() => setActiveImage(null)}
         >
-
           <div
             className="BoatService__lightboxBox"
             onClick={(event) => event.stopPropagation()}
           >
-
             <button
               type="button"
               className="BoatService__lightboxClose"
@@ -1118,16 +987,9 @@ const BoatService = () => {
             />
 
             <div className="BoatService__lightboxCaption">
-
               <div>
-                <span>
-                  {galleryImages[activeImage].category}
-                </span>
-
-                <h3>
-                  {galleryImages[activeImage].title}
-                </h3>
-
+                <span>{galleryImages[activeImage].category}</span>
+                <h3>{galleryImages[activeImage].title}</h3>
                 <small>
                   <Icon name="pin" />
                   {galleryImages[activeImage].location}
@@ -1138,17 +1000,15 @@ const BoatService = () => {
                 {String(activeImage + 1).padStart(2, "0")} /{" "}
                 {String(galleryImages.length).padStart(2, "0")}
               </span>
-
             </div>
 
             <div className="BoatService__lightboxControls">
-
               <button
                 type="button"
                 onClick={() =>
                   setActiveImage(
                     (activeImage - 1 + galleryImages.length) %
-                    galleryImages.length
+                      galleryImages.length
                   )
                 }
                 aria-label="Previous image"
@@ -1167,21 +1027,16 @@ const BoatService = () => {
               <button
                 type="button"
                 onClick={() =>
-                  setActiveImage(
-                    (activeImage + 1) % galleryImages.length
-                  )
+                  setActiveImage((activeImage + 1) % galleryImages.length)
                 }
                 aria-label="Next image"
               >
                 Next →
               </button>
-
             </div>
-
           </div>
         </div>
       )}
-
     </section>
   );
 };

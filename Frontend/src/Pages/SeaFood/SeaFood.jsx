@@ -1,12 +1,99 @@
 import React, { useEffect, useState } from "react";
 import "./SeaFood.css";
 import EnquireNow from "../../Components/EnquireNow/EnquireNow";
+
 import seafoodImgOne from "../../assets/sea-food-1.png";
 import seafoodImgTwo from "../../assets/sea-food-2.png";
 import seafoodImgThree from "../../assets/sea-food-3.png";
 import seafoodImgFour from "../../assets/sea-food-4.png";
 import seafoodImgFive from "../../assets/sea-food-5.png";
 import seafoodImgSix from "../../assets/sea-food-6.png";
+
+// ============================================
+// WHATSAPP SETTINGS
+// ============================================
+
+const WHATSAPP_NUMBER = "918328982394";
+const WHATSAPP_DISPLAY = "+91 83289 82394";
+const GENERAL_MESSAGE =
+  "Hello Bhitarkanika Boat Booking! I would like to know about fresh seafood dining availability and boat safari schedules.";
+
+const whatsappLink = (message) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+// ============================================
+// ICONS
+// ============================================
+
+const ICONS = {
+  pin: (
+    <>
+      <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 20a6 6 0 0 1 12 0" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M17 14.5a5 5 0 0 1 4 5.5" />
+    </>
+  ),
+};
+
+const Icon = ({ name }) => (
+  <svg
+    className="SeaFood__icon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {ICONS[name]}
+  </svg>
+);
+
+const WaIcon = () => (
+  <svg
+    className="SeaFood__waIcon"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.74 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.43-8.43zM12.05 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+  </svg>
+);
+
+const WhatsAppLink = ({ message = GENERAL_MESSAGE, className, children }) => (
+  <a
+    className={className}
+    href={whatsappLink(message)}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {children}
+  </a>
+);
+
+// ============================================
+// DATA
+// ============================================
 
 const galleryImages = [
   {
@@ -30,7 +117,7 @@ const galleryImages = [
   {
     src: seafoodImgFour,
     title: "Coastal Pomfret Tawa Fry",
-    location: "Gupti Jetty Coastal Retreat",
+    location: "Jaynagar & Khola Coastal Retreat",
     category: "Marine Grill",
   },
   {
@@ -54,6 +141,13 @@ const navTabs = [
   { id: "culinary-gallery", label: "Coastal Culinary Gallery" },
 ];
 
+const heroStats = [
+  { value: "Fresh Catch", label: "Daily River & Sea Haul" },
+  { value: "Oct – Feb", label: "Peak Safari Season" },
+  { value: "18 Seater", label: "Safari Boat Pairing" },
+  { value: "3 – 3.5 hrs", label: "Safari Meal Timing" },
+];
+
 const diningPackages = [
   {
     tag: "SIGNATURE FEAST",
@@ -68,10 +162,10 @@ const diningPackages = [
     tag: "BOAT CRUISE SPECIAL",
     title: "Onboard River Safari Seafood Lunch",
     route: "Khola Jetty → Suajore Creek → River Anchor Point",
-    duration: "Served Mid-Safari (Between 1:00 PM – 2:30 PM)",
+    duration: "3 to 3.5 Hours Safari Window",
     highlights:
-      "Hot packed estuarine prawn biryani or fish curry meal boxes prepared fresh at the jetty kitchen, served anchored amidst calm mangrove waterways.",
-    capacity: "Pre-reserved for Private & Group Safari Boats",
+      "Hot packed estuarine prawn biryani or fish curry meal boxes prepared fresh at the jetty kitchen, coordinated with your boat safari.",
+    capacity: "Pre-reserved for 18-Seater Safari Boats",
   },
   {
     tag: "CHEF'S CATCH",
@@ -79,40 +173,49 @@ const diningPackages = [
     route: "Eco Cottage Lawn / Riverside Campsite Deck",
     duration: "Evening (6:30 PM – 9:30 PM)",
     highlights:
-      "Charcoal-grilled river prawns, spice-marinated sea bass (Bhetki), whole pomfret, coastal salads, and warm rumali rotis under the starlit sky.",
-    capacity: "Custom Setup for Family & Corporate Groups",
+      "Charcoal-grilled river prawns, spice-marinated sea bass (Bhetki), whole pomfret, coastal salads, and warm rotis under the starlit sky.",
+    capacity: "Custom Setup for Family & Group Travellers",
   },
 ];
 
 const culinaryFAQs = [
   {
     q: "How fresh is the seafood served during the Bhitarkanika tours?",
-    a: "All seafood is caught daily from local estuarine river mouths, brackish backwaters, and traditional fishing villages adjoining Dhamra and Talchua. We never use frozen stock; mud crabs and giant tiger prawns are sourced live every morning.",
+    a: "All seafood is caught daily from local estuarine river mouths, brackish backwaters, and traditional fishing villages adjoining Dhamra and Talchua. Mud crabs and tiger prawns are sourced fresh based on daily guest orders.",
   },
   {
-    q: "Can hot seafood meals be pre-ordered directly on the safari boat?",
-    a: "Yes. Bhitarkanika Boat Booking allows travellers to pre-book hot packaged safari meals or full traditional seafood thalis at our jetty counters before departure, timed for anchor breaks inside the permissible river channels.",
+    q: "Can hot seafood meals be pre-ordered with the boat safari?",
+    a: "Yes. Bhitarkanika Boat Booking allows travellers to pre-book hot packaged safari meals or full traditional seafood thalis alongside their 18-seater boat safari reservation.",
   },
   {
     q: "Are vegetarian and non-seafood meals available for accompanying guests?",
-    a: "Absolutely. Along with our rich coastal seafood spread, we offer traditional Odia vegetarian thalis (Dalma, Besara, Saga Bhaja, Chhena Tarkari) and farm-fresh country chicken curries prepared in separate kitchen sections.",
+    a: "Absolutely. Along with our coastal seafood spread, we offer traditional Odia vegetarian thalis (Dalma, Besara, Saga Bhaja, Chhena Tarkari) and chicken curries prepared with care.",
   },
   {
     q: "What local fish and seafood varieties are most recommended?",
-    a: "Bhitarkanika's mud crabs (known for rich, sweet meat), giant river tiger prawns, estuarine Bhetki (Barramundi), and seasonal Ilishi (Hilsa) from the Brahmani-Baitarani confluence are absolute must-tries.",
+    a: "Bhitarkanika's mud crabs, river tiger prawns, estuarine Bhetki (Barramundi), and seasonal Ilishi (Hilsa) from the river confluence are local favorites.",
   },
   {
     q: "Is prior booking mandatory for specialized seafood dining?",
-    a: "Advance booking of at least 4 to 6 hours is strongly recommended, especially for live mud crabs and tiger prawns, as catches are procured and cleaned fresh based on daily guest orders.",
+    a: "Advance booking of at least 4 to 6 hours is strongly recommended, especially during the peak Oct – Feb season, as fresh catches are arranged daily based on reservations.",
   },
 ];
+
+// ============================================
+// COMPONENT
+// ============================================
 
 const SeaFood = () => {
   const [activeTab, setActiveTab] = useState("seafood-menu");
   const [activeImage, setActiveImage] = useState(null);
   const [faqIndex, setFaqIndex] = useState(0);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [selectedDiners, setSelectedDiners] = useState(2);
+
+  const scrollToTop = () => {
+    document.getElementById("seafood-services")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
@@ -121,14 +224,11 @@ const SeaFood = () => {
       setFaqIndex(0);
     }
 
-    if (tabId === "book-dining") {
-      setFormSubmitted(false);
-    }
+    scrollToTop();
+  };
 
-    document.getElementById("seafood-services")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+  const handleBookPackage = () => {
+    handleTabChange("book-dining");
   };
 
   useEffect(() => {
@@ -168,18 +268,21 @@ const SeaFood = () => {
             <div className="SeaFood__viewPane">
               <div className="SeaFood__eyebrow">
                 <span className="SeaFood__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • COASTAL CULINARY EXPERIENCES</span>
+                <span>
+                  BHITARKANIKA BOAT BOOKING • COASTAL CULINARY EXPERIENCES
+                </span>
               </div>
 
               <h1 className="SeaFood__pageTitle">
-                Authentic Delta Seafood <span>& Fresh Estuarine Feasts.</span>
+                Authentic Delta Seafood <span>&amp; Fresh Estuarine Feasts.</span>
               </h1>
 
               <p className="SeaFood__lead">
-                Complement your river expedition with the rich culinary heritage of coastal
-                Odisha. Savor fresh estuarine mud crabs, jumbo tiger prawns, and spiced
-                Bhetki curated by Bhitarkanika Boat Booking, freshly prepared using
-                traditional claypots, mustard pastes, and aromatic local spices.
+                Complement your river expedition with the rich culinary heritage of
+                coastal Odisha. Savor fresh estuarine mud crabs, jumbo tiger
+                prawns, and spiced Bhetki curated by Bhitarkanika Boat Booking,
+                freshly prepared using traditional claypots, mustard pastes, and
+                aromatic local spices.
               </p>
 
               <figure className="SeaFood__heroFigure">
@@ -189,13 +292,27 @@ const SeaFood = () => {
                   alt="Authentic Odia mud crab curry and prawn seafood spread in Bhitarkanika"
                 />
 
+                <span className="SeaFood__heroChip">
+                  <Icon name="pin" /> Khola · Chandbali
+                </span>
+
                 <figcaption className="SeaFood__heroCaption">
                   <span className="SeaFood__heroCaptionDot" />
                   <span>
-                    Bhitarkanika Boat Booking • Daily Fresh Catch & Riverside Kitchens
+                    Bhitarkanika Boat Booking • Daily Fresh Catch &amp; Riverside
+                    Kitchens
                   </span>
                 </figcaption>
               </figure>
+
+              <div className="SeaFood__stats">
+                {heroStats.map((stat) => (
+                  <div key={stat.label} className="SeaFood__stat">
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
 
               {/* HIGHLIGHT PILLARS */}
               <div className="SeaFood__featureGrid">
@@ -203,8 +320,8 @@ const SeaFood = () => {
                   <span className="SeaFood__specNum">01</span>
                   <h3>Daily Fresh Catch</h3>
                   <p>
-                    Procured every dawn from local coastal fishermen around Dhamra and Talchua
-                    estuary channels, ensuring tender sweetness and zero chemical preservation.
+                    Procured every morning from local coastal fishermen around
+                    estuary channels for rich flavor and freshness.
                   </p>
                 </div>
 
@@ -212,8 +329,8 @@ const SeaFood = () => {
                   <span className="SeaFood__specNum">02</span>
                   <h3>Authentic Odia Recipes</h3>
                   <p>
-                    Prepared using slow-cooked mustard bases (Besara), sun-dried spices, and
-                    aromatic coconut gravies that define coastal Kendrapara cuisine.
+                    Prepared using slow-cooked mustard bases (Besara),
+                    traditional spices, and coastal flavors of Odisha.
                   </p>
                 </div>
 
@@ -221,8 +338,8 @@ const SeaFood = () => {
                   <span className="SeaFood__specNum">03</span>
                   <h3>Boat Safari Sync</h3>
                   <p>
-                    Pre-order hot seafood lunches directly coordinated with your boat safari
-                    timings, served either onboard or at riverside forest resthouses.
+                    Pre-order seafood meals coordinated with your 18-seater boat
+                    safari schedule (3 to 3.5 hrs slots) or riverside dining.
                   </p>
                 </div>
               </div>
@@ -243,19 +360,60 @@ const SeaFood = () => {
                         <strong>Venue:</strong> {pkg.route}
                       </p>
                       <div className="SeaFood__packageMeta">
-                        <span>⏱ {pkg.duration}</span>
-                        <span>👥 {pkg.capacity}</span>
+                        <span>
+                          <Icon name="clock" /> {pkg.duration}
+                        </span>
+                        <span>
+                          <Icon name="users" /> {pkg.capacity}
+                        </span>
                       </div>
-                      <p>{pkg.highlights}</p>
-                      <button
-                        type="button"
-                        className="SeaFood__textLink"
-                        onClick={() => handleTabChange("book-dining")}
-                      >
-                        Reserve This Meal <span>↗</span>
-                      </button>
+                      <p className="SeaFood__packageDesc">{pkg.highlights}</p>
+
+                      <div className="SeaFood__packageActions">
+                        <button
+                          type="button"
+                          className="SeaFood__pkgBtn"
+                          onClick={handleBookPackage}
+                        >
+                          Reserve This Meal ↗
+                        </button>
+
+                        <WhatsAppLink
+                          className="SeaFood__pkgBtn SeaFood__pkgBtn--wa"
+                          message={`Hello Bhitarkanika Boat Booking! I'm interested in "${pkg.title}". Please share availability and pricing.`}
+                        >
+                          <WaIcon /> Ask on WhatsApp
+                        </WhatsAppLink>
+                      </div>
                     </div>
                   ))}
+                </div>
+              </div>
+
+              <div className="SeaFood__actionBanner">
+                <div>
+                  <h3>
+                    Plan Fresh Delta Seafood Dining with Bhitarkanika Boat
+                    Booking
+                  </h3>
+                  <p>
+                    Reserve your meal alongside your 18-seater boat safari during
+                    the Oct – Feb season for fresh daily catches and smooth
+                    scheduling.
+                  </p>
+                </div>
+
+                <div className="SeaFood__bannerActions">
+                  <button
+                    type="button"
+                    className="SeaFood__btnPrimary"
+                    onClick={() => handleTabChange("book-dining")}
+                  >
+                    Reserve Seafood Meal ↗
+                  </button>
+                  <WhatsAppLink className="SeaFood__btnWhatsApp">
+                    <WaIcon /> Chat on WhatsApp
+                  </WhatsAppLink>
                 </div>
               </div>
             </div>
@@ -266,7 +424,7 @@ const SeaFood = () => {
             <div className="SeaFood__viewPane">
               <div className="SeaFood__eyebrow">
                 <span className="SeaFood__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • SOURCING & PREPARATION</span>
+                <span>BHITARKANIKA BOAT BOOKING • SOURCING &amp; PREPARATION</span>
               </div>
 
               <h1 className="SeaFood__pageTitle">
@@ -274,35 +432,37 @@ const SeaFood = () => {
               </h1>
 
               <p className="SeaFood__lead">
-                Discover the local ingredients, fishing traditions, and careful preparation
-                behind every coastal meal served during your Bhitarkanika experience.
+                Discover the local ingredients, fishing traditions, and careful
+                preparation behind every coastal meal served during your
+                Bhitarkanika experience.
               </p>
 
-              <div className="SeaFood__guideGrid">
-                <article className="SeaFood__guideCard">
-                  <span className="SeaFood__guideNumber">01</span>
+              <div className="SeaFood__featureGrid">
+                <article className="SeaFood__specBox">
+                  <span className="SeaFood__specNum">01</span>
                   <h3>Locally Sourced Ingredients</h3>
                   <p>
-                    Our menus highlight seasonal estuarine fish, mud crabs, prawns, local
-                    vegetables, and ingredients sourced through nearby fishing communities.
+                    Our menus highlight seasonal estuarine fish, mud crabs,
+                    prawns, local vegetables, and ingredients sourced through
+                    nearby fishing communities.
                   </p>
                 </article>
 
-                <article className="SeaFood__guideCard">
-                  <span className="SeaFood__guideNumber">02</span>
+                <article className="SeaFood__specBox">
+                  <span className="SeaFood__specNum">02</span>
                   <h3>Traditional Coastal Cooking</h3>
                   <p>
-                    Regional cooking methods bring together mustard, turmeric, coconut,
-                    aromatic spices, and traditional Odia recipes.
+                    Regional cooking methods bring together mustard, turmeric,
+                    coconut, aromatic spices, and traditional Odia recipes.
                   </p>
                 </article>
 
-                <article className="SeaFood__guideCard">
-                  <span className="SeaFood__guideNumber">03</span>
+                <article className="SeaFood__specBox">
+                  <span className="SeaFood__specNum">03</span>
                   <h3>Safari Meal Coordination</h3>
                   <p>
-                    Advance meal requests help coordinate packed lunches and dining schedules
-                    with your planned boat safari.
+                    Advance meal requests help coordinate packed lunches and
+                    dining schedules with your planned 18-seater boat safari.
                   </p>
                 </article>
               </div>
@@ -313,53 +473,63 @@ const SeaFood = () => {
                   <h2>Seafood Dining FAQs</h2>
                 </div>
 
-                <div className="SeaFood__faqList">
+                <div className="SeaFood__planAccordion">
                   {culinaryFAQs.map((faq, index) => (
                     <div
                       key={faq.q}
-                      className={`SeaFood__faqItem ${
+                      className={`SeaFood__planItem ${
                         faqIndex === index ? "is-open" : ""
                       }`}
                     >
                       <button
                         type="button"
-                        className="SeaFood__faqQuestion"
+                        className="SeaFood__planTrigger"
                         onClick={() =>
                           setFaqIndex(faqIndex === index ? -1 : index)
                         }
                         aria-expanded={faqIndex === index}
                       >
-                        <span>{faq.q}</span>
-                        <span>{faqIndex === index ? "−" : "+"}</span>
+                        <span className="SeaFood__planIndex">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="SeaFood__planQuestion">{faq.q}</span>
+                        <span className="SeaFood__planToggle">
+                          {faqIndex === index ? "−" : "+"}
+                        </span>
                       </button>
 
                       {faqIndex === index && (
-                        <div className="SeaFood__faqAnswer">
-                          <p>{faq.a}</p>
-                        </div>
+                        <p className="SeaFood__planAnswer">{faq.a}</p>
                       )}
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="SeaFood__guideCTA">
+              <div className="SeaFood__actionBanner">
                 <div>
-                  <span>PERSONALIZED DINING ARRANGEMENTS</span>
-                  <h3>Have Large Group or Specific Dietary Inquiries?</h3>
+                  <h3>Have Group or Specific Dietary Inquiries?</h3>
                   <p>
-                    Talk directly to our catering desk at Bhitarkanika Boat Booking for
-                    banquet thali menus, picnic boxes, and cottage barbecue arrangements.
+                    Talk directly to our desk at Bhitarkanika Boat Booking for
+                    thali menus, picnic boxes, and safari meal coordination.
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  className="SeaFood__btnPrimary"
-                  onClick={() => handleTabChange("book-dining")}
-                >
-                  Send Dining Inquiry ↗
-                </button>
+                <div className="SeaFood__bannerActions">
+                  <button
+                    type="button"
+                    className="SeaFood__btnPrimary"
+                    onClick={() => handleTabChange("book-dining")}
+                  >
+                    Send Dining Inquiry ↗
+                  </button>
+                  <WhatsAppLink
+                    className="SeaFood__btnWhatsApp"
+                    message="Hello Bhitarkanika Boat Booking! I have a question about seafood dining and safari bookings."
+                  >
+                    <WaIcon /> Chat on WhatsApp
+                  </WhatsAppLink>
+                </div>
               </div>
             </div>
           )}
@@ -369,7 +539,7 @@ const SeaFood = () => {
             <div className="SeaFood__viewPane">
               <div className="SeaFood__eyebrow">
                 <span className="SeaFood__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • DINING RESERVATIONS</span>
+                <span>BHITARKANIKA BOAT BOOKING • DINING RESERVATIONS</span>
               </div>
 
               <h1 className="SeaFood__pageTitle">
@@ -377,9 +547,9 @@ const SeaFood = () => {
               </h1>
 
               <p className="SeaFood__lead">
-                Submit your travel dates and dining preferences. Our culinary desk will
-                reserve fresh catch supplies, align meal deliveries with your safari schedule,
-                and prepare your feast.
+                Submit your travel dates and dining preferences. Our desk will
+                coordinate fresh catch supplies, align meal timings with your
+                18-seater boat safari, and assist with your booking.
               </p>
 
               <EnquireNow isInline={true} />
@@ -391,7 +561,7 @@ const SeaFood = () => {
             <div className="SeaFood__viewPane">
               <div className="SeaFood__eyebrow">
                 <span className="SeaFood__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • FOOD ARCHIVE</span>
+                <span>BHITARKANIKA BOAT BOOKING • FOOD ARCHIVE</span>
               </div>
 
               <h1 className="SeaFood__pageTitle">
@@ -399,8 +569,9 @@ const SeaFood = () => {
               </h1>
 
               <p className="SeaFood__lead">
-                Explore signature seafood preparations served to travelers in Bhitarkanika.
-                Click any dish photograph to view details in full screen.
+                Explore signature seafood preparations served to travelers in
+                Bhitarkanika. Click any dish photograph to view details in full
+                screen.
               </p>
 
               <div className="SeaFood__galleryPageGrid">
@@ -420,7 +591,7 @@ const SeaFood = () => {
                         {img.title}
                       </span>
                       <span className="SeaFood__galleryLocation">
-                        <span aria-hidden="true">📍</span> {img.location}
+                        <Icon name="pin" /> {img.location}
                       </span>
                     </span>
                   </button>
@@ -462,7 +633,7 @@ const SeaFood = () => {
             </nav>
           </div>
 
-          {/* SUPPORT CARD */}
+          {/* SUPPORT CARD → WHATSAPP */}
           <div className="SeaFood__supportCard">
             <div className="SeaFood__supportIcon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
@@ -474,23 +645,28 @@ const SeaFood = () => {
             </div>
 
             <div className="SeaFood__supportHeading">
-              <span>Bhitarkanika Boat Booking</span>
+              <span>BHITARKANIKA BOAT BOOKING</span>
               <h3>Need Dining Assistance?</h3>
             </div>
 
             <p>
-              Fresh catch availability fluctuates with morning hauls. Connect directly
-              with our dining manager for today's live mud crab and prawn stocks.
+              Fresh catch availability fluctuates with morning hauls. Message us
+              on WhatsApp for today's menu options and 18-seater boat safari
+              slots.
             </p>
 
-            <button
-              type="button"
-              className="SeaFood__supportLink"
-              onClick={() => handleTabChange("book-dining")}
-            >
-              <span>Connect with Dining Desk</span>
-              <span aria-hidden="true">↗</span>
-            </button>
+            <WhatsAppLink className="SeaFood__supportWa">
+              <span className="SeaFood__waBadge">
+                <WaIcon />
+              </span>
+              <span className="SeaFood__waText">
+                <strong>Connect with Dining Desk</strong>
+                <small>Chat on WhatsApp · {WHATSAPP_DISPLAY}</small>
+              </span>
+              <span className="SeaFood__waArrow" aria-hidden="true">
+                ↗
+              </span>
+            </WhatsAppLink>
           </div>
 
           {/* QUICK LINKS */}
@@ -513,7 +689,9 @@ const SeaFood = () => {
 
               <button
                 type="button"
-                className={activeTab === "culinary-guide" ? "is-active-btn" : ""}
+                className={
+                  activeTab === "culinary-guide" ? "is-active-btn" : ""
+                }
                 onClick={() => handleTabChange("culinary-guide")}
               >
                 <span className="SeaFood__downloadIcon">02</span>
@@ -531,20 +709,31 @@ const SeaFood = () => {
             </div>
 
             <div className="SeaFood__contactInfo">
-              <span className="SeaFood__contactInfoIcon" aria-hidden="true">
-                📍
+              <span className="SeaFood__contactInfoIcon">
+                <Icon name="pin" />
               </span>
               <div>
-                <strong>Kitchen & Dining Hub</strong>
+                <strong>Kitchen &amp; Dining Hub</strong>
                 <p>
-                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha 754225
+                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha
+                  754225
                 </p>
               </div>
             </div>
 
             <div className="SeaFood__contactInfo">
-              <span className="SeaFood__contactInfoIcon" aria-hidden="true">
-                ✉
+              <span className="SeaFood__contactInfoIcon SeaFood__contactInfoIcon--wa">
+                <WaIcon />
+              </span>
+              <div>
+                <strong>Boat Service WhatsApp</strong>
+                <WhatsAppLink>{WHATSAPP_DISPLAY}</WhatsAppLink>
+              </div>
+            </div>
+
+            <div className="SeaFood__contactInfo">
+              <span className="SeaFood__contactInfoIcon">
+                <Icon name="mail" />
               </span>
               <div>
                 <strong>Dining Inquiries</strong>
@@ -555,8 +744,8 @@ const SeaFood = () => {
             </div>
 
             <div className="SeaFood__contactInfo">
-              <span className="SeaFood__contactInfoIcon" aria-hidden="true">
-                🕒
+              <span className="SeaFood__contactInfoIcon">
+                <Icon name="clock" />
               </span>
               <div>
                 <strong>Kitchen Operating Hours</strong>
@@ -598,7 +787,9 @@ const SeaFood = () => {
               <div>
                 <span>{galleryImages[activeImage].category}</span>
                 <h3>{galleryImages[activeImage].title}</h3>
-                <small>📍 {galleryImages[activeImage].location}</small>
+                <small>
+                  <Icon name="pin" /> {galleryImages[activeImage].location}
+                </small>
               </div>
 
               <span className="SeaFood__lightboxCount">
@@ -620,6 +811,13 @@ const SeaFood = () => {
               >
                 ← Previous
               </button>
+
+              <WhatsAppLink
+                className="SeaFood__lightboxWa"
+                message={`Hello Bhitarkanika Boat Booking! I liked "${galleryImages[activeImage].title}" (${galleryImages[activeImage].location}). Can I book this with my safari?`}
+              >
+                <WaIcon /> Order with safari
+              </WhatsAppLink>
 
               <button
                 type="button"

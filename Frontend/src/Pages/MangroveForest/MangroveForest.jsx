@@ -12,7 +12,7 @@ import mangroveImgSix from "../../assets/MangroveForest-6.png";
 // WHATSAPP SETTINGS
 // ============================================
 
-const WHATSAPP_NUMBER = "918328982394"; // country code + number, digits only
+const WHATSAPP_NUMBER = "918328982394";
 const WHATSAPP_DISPLAY = "+91 83289 82394";
 const GENERAL_MESSAGE =
   "Hello Bhitarkanika Forest Desk! I would like to know about mangrove safari availability and today's tide timings.";
@@ -21,24 +21,8 @@ const whatsappLink = (message) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 // ============================================
-// SMALL HELPERS
+// ICONS
 // ============================================
-
-const todayISO = () => {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-};
-
-const formatDate = (iso) => {
-  if (!iso) return "Not selected";
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-};
 
 const ICONS = {
   pin: (
@@ -85,7 +69,12 @@ const Icon = ({ name }) => (
 );
 
 const WaIcon = () => (
-  <svg className="MangroveForest__waIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg
+    className="MangroveForest__waIcon"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
     <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.74 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.43-8.43zM12.05 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
   </svg>
 );
@@ -152,30 +141,10 @@ const navTabs = [
 ];
 
 const heroStats = [
-  { value: "62+", label: "Mangrove species" },
-  { value: "Oct – Mar", label: "Best safari season" },
-  { value: "2nd", label: "Largest in India" },
-  { value: "3.5 – 4 hrs", label: "Core creek safari" },
-];
-
-const GATE_OPTIONS = [
-  "Khola Gate (Direct to Core Mangrove Creeks)",
-  "Gupti Gate (Estuarine & Coastal Mangroves)",
-  "Chandbali Ghat (Delta Approach)",
-];
-
-const GUEST_OPTIONS = [
-  "1–4 Persons (Private Small Boat)",
-  "5–8 Persons (Standard Safari Vessel)",
-  "9–14 Persons (Large Group Cruiser)",
-  "15+ Persons (Botany / College Group)",
-];
-
-const SERVICE_OPTIONS = [
-  "Core Creek Mangrove Safari (4 hrs)",
-  "Dangmal Boardwalk & Botany Walk (4-5 hrs)",
-  "Full Day Outer Estuary & Delta Exploration (6-7 hrs)",
-  "Private Low-Wake Photography & Research Charter",
+  { value: "62+", label: "Mangrove Species" },
+  { value: "Oct – Feb", label: "Best Safari Season" },
+  { value: "18 Seater", label: "Authorized Boats" },
+  { value: "3 – 3.5 hrs", label: "Core Creek Safari" },
 ];
 
 const safariPackages = [
@@ -183,34 +152,28 @@ const safariPackages = [
     tag: "PRIMARY EXPEDITION",
     title: "Ancient Core Creek Safari",
     route: "Khola Jetty → Dangmal Core Forest → Suajore Pass → Return",
-    duration: "3.5 to 4 Hours",
+    duration: "3 to 3.5 Hours",
     highlights:
       "Dense stilt roots of Rhizophora, massive Avicennia stands, Heritiera fomes (Sundari), mudflats, and crab populations.",
-    capacity: "Authorized Forest Vessels (Up to 8 / 14 / 20 Seats)",
-    gate: GATE_OPTIONS[0],
-    service: SERVICE_OPTIONS[0],
+    capacity: "18 Seater Authorized Boat",
   },
   {
     tag: "CANOPY & BOTANY",
     title: "Dangmal Boardwalk & Floral Walk",
     route: "Khola Ghat → Dangmal Nature Trail → Watchtower Loop → Tidal Creek",
-    duration: "4 to 5 Hours",
+    duration: "3 to 3.5 Hours",
     highlights:
       "Guided walk along the elevated wooden boardwalk into pristine mangrove interiors, medicinal shrub tracking, and view deck.",
-    capacity: "Forest Eco-Cruiser with Certified Botanist Guide",
-    gate: GATE_OPTIONS[0],
-    service: SERVICE_OPTIONS[1],
+    capacity: "18 Seater Eco-Cruiser with Botanist Guide",
   },
   {
     tag: "COASTAL ECOSYSTEM",
     title: "Outer Estuarine Delta Cruise",
-    route: "Gupti Gate → Brahmani Estuary → Hukitola Channel → Barrier Spits",
+    route: "Jaynagar Jetty → Brahmani Estuary → Hukitola Channel → Barrier Spits",
     duration: "Full Day / 6–7 Hours (Tide Synchronized)",
     highlights:
       "Expansive saltwater mangroves, dynamic silt shoals, coastal forest buffers against cyclonic tides, and estuary birdlife.",
-    capacity: "Marine Certified Cruisers (Up to 10–12 Guests)",
-    gate: GATE_OPTIONS[1],
-    service: SERVICE_OPTIONS[2],
+    capacity: "18 Seater Marine Certified Cruiser",
   },
 ];
 
@@ -233,38 +196,9 @@ const mangroveFAQs = [
   },
   {
     q: "What is the best season to explore the mangrove trails?",
-    a: "October through March offers pleasant weather, clear waterways, and active wetland ecology. The core park remains closed annually between May 1 and July 31 for saltwater crocodile breeding.",
+    a: "October through February offers pleasant weather, clear waterways, and active wetland ecology. The core park remains closed annually between May 1 and July 31 for saltwater crocodile breeding.",
   },
 ];
-
-const INITIAL_FORM = {
-  name: "",
-  email: "",
-  phone: "",
-  homeTown: "",
-  travelDate: "",
-  entryGate: GATE_OPTIONS[0],
-  guests: GUEST_OPTIONS[0],
-  service: SERVICE_OPTIONS[0],
-  notes: "",
-};
-
-const buildBookingMessage = (d) =>
-  [
-    "Hello Bhitarkanika Forest Desk! I would like to book a mangrove safari.",
-    "",
-    `Name: ${d.name}`,
-    `Mobile: ${d.phone}`,
-    d.homeTown ? `Home Town: ${d.homeTown}` : null,
-    `Email: ${d.email}`,
-    `Safari date: ${formatDate(d.travelDate)}`,
-    `Expedition: ${d.service}`,
-    `Departure jetty: ${d.entryGate}`,
-    `Visitors: ${d.guests}`,
-    d.notes ? `Notes: ${d.notes}` : null,
-  ]
-    .filter((line) => line !== null)
-    .join("\n");
 
 // ============================================
 // COMPONENT
@@ -274,8 +208,6 @@ const MangroveForest = () => {
   const [activeTab, setActiveTab] = useState("mangrove-safari");
   const [activeImage, setActiveImage] = useState(null);
   const [faqIndex, setFaqIndex] = useState(0);
-  const [form, setForm] = useState(INITIAL_FORM);
-  const [submitted, setSubmitted] = useState(null); // holds the sent form data
 
   const scrollToTop = () => {
     document.getElementById("mangrove-forest")?.scrollIntoView({
@@ -287,34 +219,13 @@ const MangroveForest = () => {
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
     if (tabId === "botany-guide") setFaqIndex(0);
-    if (tabId === "book-safari") setSubmitted(null);
     scrollToTop();
   };
 
-  // "Book" button on a package card: open the form with that package filled in
-  const handleBookPackage = (pkg) => {
-    setForm((prev) => ({ ...prev, entryGate: pkg.gate, service: pkg.service }));
+  const handleBookPackage = () => {
     handleTabChange("book-safari");
   };
 
-  const updateField = (event) => {
-    const { name, value } = event.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    // TODO: also send `form` to your backend / email service here.
-    setSubmitted({ ...form });
-    scrollToTop();
-  };
-
-  const handleNewRequest = () => {
-    setForm(INITIAL_FORM);
-    setSubmitted(null);
-  };
-
-  // Lightbox: keyboard + scroll lock
   useEffect(() => {
     if (activeImage === null) return undefined;
 
@@ -325,7 +236,8 @@ const MangroveForest = () => {
       }
       if (event.key === "ArrowLeft") {
         setActiveImage(
-          (current) => (current - 1 + galleryImages.length) % galleryImages.length
+          (current) =>
+            (current - 1 + galleryImages.length) % galleryImages.length
         );
       }
     };
@@ -353,15 +265,15 @@ const MangroveForest = () => {
               </div>
 
               <h1 className="MangroveForest__pageTitle">
-                Ancient Mangrove Forests <span>& Labyrinthine Creeks.</span>
+                Ancient Mangrove Forests <span>&amp; Labyrinthine Creeks.</span>
               </h1>
 
               <p className="MangroveForest__lead">
                 Immerse yourself in India’s richest coastal green barrier.
-                Navigate quiet brackish passages fringed by centuries-old
-                Sundari, Phoenix, and Rhizophora trees that shield the Odisha
-                coastline from surging cyclonic tides and nurture a complex
-                estuarine web of life.
+                Navigate quiet brackish passages aboard authorized 18-seater
+                vessels fringed by centuries-old Sundari, Phoenix, and
+                Rhizophora trees that shield the Odisha coastline from surging
+                cyclonic tides and nurture a complex estuarine web of life.
               </p>
 
               <figure className="MangroveForest__heroFigure">
@@ -372,7 +284,7 @@ const MangroveForest = () => {
                 />
 
                 <span className="MangroveForest__heroChip">
-                  <Icon name="pin" /> Khola · Gupti · Chandbali
+                  <Icon name="pin" /> Khola · Chandbali
                 </span>
 
                 <figcaption className="MangroveForest__heroCaption">
@@ -435,8 +347,13 @@ const MangroveForest = () => {
 
                 <div className="MangroveForest__packageGrid">
                   {safariPackages.map((pkg) => (
-                    <div key={pkg.title} className="MangroveForest__packageCard">
-                      <span className="MangroveForest__packageTag">{pkg.tag}</span>
+                    <div
+                      key={pkg.title}
+                      className="MangroveForest__packageCard"
+                    >
+                      <span className="MangroveForest__packageTag">
+                        {pkg.tag}
+                      </span>
                       <h3>{pkg.title}</h3>
                       <p className="MangroveForest__packageRoute">
                         <strong>Route:</strong> {pkg.route}
@@ -459,7 +376,7 @@ const MangroveForest = () => {
                         <button
                           type="button"
                           className="MangroveForest__pkgBtn"
-                          onClick={() => handleBookPackage(pkg)}
+                          onClick={handleBookPackage}
                         >
                           Book This Safari ↗
                         </button>
@@ -480,9 +397,9 @@ const MangroveForest = () => {
                 <div>
                   <h3>Ready to Cruise Through Ancient Mangrove Waterways?</h3>
                   <p>
-                    Book authorized silent crafts and forest-certified
+                    Book authorized 18-seater silent crafts and forest-certified
                     eco-guides to explore the untouched creek labyrinths of
-                    Bhitarkanika.
+                    Bhitarkanika (Oct – Feb).
                   </p>
                 </div>
 
@@ -507,7 +424,7 @@ const MangroveForest = () => {
             <div className="MangroveForest__viewPane">
               <div className="MangroveForest__eyebrow">
                 <span className="MangroveForest__eyebrowLine" />
-                <span>BOTANICAL ADAPTATIONS & PARK LOGISTICS</span>
+                <span>BOTANICAL ADAPTATIONS &amp; PARK LOGISTICS</span>
               </div>
 
               <h1 className="MangroveForest__pageTitle">
@@ -527,7 +444,9 @@ const MangroveForest = () => {
                   return (
                     <div
                       key={item.q}
-                      className={`MangroveForest__planItem ${isOpen ? "is-open" : ""}`}
+                      className={`MangroveForest__planItem ${
+                        isOpen ? "is-open" : ""
+                      }`}
                     >
                       <button
                         type="button"
@@ -555,7 +474,7 @@ const MangroveForest = () => {
               </div>
 
               <div className="MangroveForest__routeBox">
-                <h3>Botanical Hotspots & Key Trail Sectors</h3>
+                <h3>Botanical Hotspots &amp; Key Trail Sectors</h3>
 
                 <ul>
                   <li>
@@ -572,7 +491,7 @@ const MangroveForest = () => {
                   </li>
 
                   <li>
-                    <strong>Gupti to Habalikhati Forest Spits:</strong>{" "}
+                    <strong>Jaynagar to Habalikhati Forest Spits:</strong>{" "}
                     Expansive coastal mangroves and Casuarina belts that absorb
                     strong maritime winds and anchor shifting coastal sandbars.
                   </li>
@@ -620,7 +539,7 @@ const MangroveForest = () => {
             <div className="MangroveForest__viewPane">
               <div className="MangroveForest__eyebrow">
                 <span className="MangroveForest__eyebrowLine" />
-                <span>EXPEDITION PERMITS & PASSENGER MANIFEST</span>
+                <span>EXPEDITION PERMITS &amp; PASSENGER MANIFEST</span>
               </div>
 
               <h1 className="MangroveForest__pageTitle">
@@ -642,7 +561,7 @@ const MangroveForest = () => {
             <div className="MangroveForest__viewPane">
               <div className="MangroveForest__eyebrow">
                 <span className="MangroveForest__eyebrowLine" />
-                <span>FLORA & WETLAND PHOTOGRAPHY ARCHIVE</span>
+                <span>FLORA &amp; WETLAND PHOTOGRAPHY ARCHIVE</span>
               </div>
 
               <h1 className="MangroveForest__pageTitle">
@@ -724,9 +643,30 @@ const MangroveForest = () => {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                 />
-                <rect x="3.5" y="11" width="4" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-                <rect x="16.5" y="11" width="4" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-                <path d="M18 18c0 2-2 3-5 3h-1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <rect
+                  x="3.5"
+                  y="11"
+                  width="4"
+                  height="7"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <rect
+                  x="16.5"
+                  y="11"
+                  width="4"
+                  height="7"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="M18 18c0 2-2 3-5 3h-1"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
               </svg>
             </div>
 
@@ -765,7 +705,9 @@ const MangroveForest = () => {
             <div className="MangroveForest__downloadGrid">
               <button
                 type="button"
-                className={activeTab === "mangrove-safari" ? "is-active-btn" : ""}
+                className={
+                  activeTab === "mangrove-safari" ? "is-active-btn" : ""
+                }
                 onClick={() => handleTabChange("mangrove-safari")}
               >
                 <span className="MangroveForest__downloadIcon">01</span>
@@ -887,7 +829,8 @@ const MangroveForest = () => {
                 type="button"
                 onClick={() =>
                   setActiveImage(
-                    (activeImage - 1 + galleryImages.length) % galleryImages.length
+                    (activeImage - 1 + galleryImages.length) %
+                      galleryImages.length
                   )
                 }
                 aria-label="Previous photograph"

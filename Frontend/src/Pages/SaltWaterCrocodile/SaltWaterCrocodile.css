@@ -1,21 +1,24 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 .SaltWaterCrocodile {
   --SaltWaterCrocodile-green: #158b58;
   --SaltWaterCrocodile-green-hover: #0f6f46;
   --SaltWaterCrocodile-forest: #08281e;
-  --SaltWaterCrocodile-ink: #142820;
-  --SaltWaterCrocodile-muted: #597164;
-  --SaltWaterCrocodile-line: #e1ede5;
-  --SaltWaterCrocodile-soft: #f4f8f5;
+  --SaltWaterCrocodile-ink: #132820;
+  --SaltWaterCrocodile-muted: #425a4e;
+  --SaltWaterCrocodile-line: #dcebe1;
+  --SaltWaterCrocodile-soft: #f4f9f6;
+  --SaltWaterCrocodile-mint: #79e3aa;
   --SaltWaterCrocodile-radius: 16px;
+  --SaltWaterCrocodile-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   width: 100%;
   margin: 0;
   color: var(--SaltWaterCrocodile-ink);
   background: #fff;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
 }
 
 .SaltWaterCrocodile *,
@@ -31,15 +34,17 @@
   font: inherit;
 }
 
-.SaltWaterCrocodile button {
+.SaltWaterCrocodile button,
+.SaltWaterCrocodile a {
   -webkit-tap-highlight-color: transparent;
 }
 
 .SaltWaterCrocodile button:focus-visible,
+.SaltWaterCrocodile a:focus-visible,
 .SaltWaterCrocodile input:focus-visible,
 .SaltWaterCrocodile select:focus-visible,
 .SaltWaterCrocodile textarea:focus-visible {
-  outline: 3px solid rgba(21, 139, 88, 0.3);
+  outline: 3px solid rgba(21, 139, 88, 0.35);
   outline-offset: 3px;
 }
 
@@ -68,8 +73,9 @@
   flex-direction: column;
   gap: 26px;
   padding: 65px clamp(20px, 3vw, 44px) 80px;
-  background: #f7faf8;
+  background: radial-gradient(circle at 100% 0, rgba(21, 139, 88, 0.06), transparent 40%), #f7faf8;
   border-left: 1px solid var(--SaltWaterCrocodile-line);
+  align-self: stretch;
 }
 
 /* =====================================
@@ -77,7 +83,7 @@
 ===================================== */
 
 .SaltWaterCrocodile__viewPane {
-  animation: SaltWaterCrocodile-slideFade 0.36s ease both;
+  animation: SaltWaterCrocodile-slideFade 0.36s var(--SaltWaterCrocodile-ease) both;
 }
 
 @keyframes SaltWaterCrocodile-slideFade {
@@ -85,7 +91,6 @@
     opacity: 0;
     transform: translateY(14px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -102,14 +107,14 @@
   gap: 12px;
   margin-bottom: 16px;
   color: var(--SaltWaterCrocodile-green);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
 }
 
 .SaltWaterCrocodile__eyebrowLine {
-  width: 28px;
-  height: 2px;
+  width: 32px;
+  height: 2.5px;
   flex-shrink: 0;
   border-radius: 2px;
   background: var(--SaltWaterCrocodile-green);
@@ -119,25 +124,26 @@
   margin: 0;
   color: var(--SaltWaterCrocodile-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(32px, 3.8vw, 50px);
-  font-weight: 700;
-  line-height: 1.16;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.8px;
 }
 
 .SaltWaterCrocodile__pageTitle > span {
   display: block;
-  margin-top: 5px;
+  margin-top: 6px;
   color: var(--SaltWaterCrocodile-green);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .SaltWaterCrocodile__lead {
-  max-width: 760px;
-  margin: 18px 0 32px;
+  max-width: 780px;
+  margin: 20px 0 34px;
   color: var(--SaltWaterCrocodile-muted);
-  font-size: 14.5px;
+  font-size: 15.5px;
+  font-weight: 500;
   line-height: 1.85;
 }
 
@@ -149,9 +155,17 @@
   position: relative;
   margin: 0 0 38px;
   overflow: hidden;
-  border-radius: var(--SaltWaterCrocodile-radius);
+  border-radius: 20px;
   background: #e6eee8;
-  box-shadow: 0 16px 38px -12px rgba(10, 45, 34, 0.15);
+  box-shadow: 0 22px 46px -16px rgba(10, 45, 34, 0.28);
+}
+
+.SaltWaterCrocodile__heroFigure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4, 24, 17, 0.56), transparent 48%);
+  pointer-events: none;
 }
 
 .SaltWaterCrocodile__heroImage {
@@ -159,7 +173,7 @@
   width: 100%;
   height: clamp(280px, 36vw, 490px);
   object-fit: cover;
-  transition: transform 0.8s ease;
+  transition: transform 0.8s var(--SaltWaterCrocodile-ease);
 }
 
 .SaltWaterCrocodile__heroFigure:hover .SaltWaterCrocodile__heroImage {
@@ -168,29 +182,32 @@
 
 .SaltWaterCrocodile__heroCaption {
   position: absolute;
+  z-index: 2;
   right: 16px;
   bottom: 16px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   max-width: calc(100% - 32px);
-  padding: 11px 16px;
+  padding: 11px 18px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 30px;
-  background: rgba(7, 35, 26, 0.86);
+  background: rgba(7, 35, 26, 0.88);
   color: #fff;
-  font-size: 11.5px;
-  line-height: 1.6;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .SaltWaterCrocodile__heroCaptionDot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #73e6a8;
-  box-shadow: 0 0 0 4px rgba(115, 230, 168, 0.2);
+  background: var(--SaltWaterCrocodile-mint);
+  box-shadow: 0 0 0 4px rgba(115, 230, 168, 0.25);
 }
 
 /* =====================================
@@ -200,23 +217,23 @@
 .SaltWaterCrocodile__featureGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 38px;
+  gap: 18px;
+  margin-bottom: 42px;
 }
 
 .SaltWaterCrocodile__specBox {
   min-width: 0;
-  padding: 24px 19px;
+  padding: 26px 22px;
   border: 1px solid var(--SaltWaterCrocodile-line);
-  border-radius: 13px;
+  border-radius: 16px;
   background: var(--SaltWaterCrocodile-soft);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .SaltWaterCrocodile__specBox:hover {
   transform: translateY(-4px);
-  border-color: #b7ddc5;
-  box-shadow: 0 12px 28px rgba(10, 45, 34, 0.07);
+  border-color: #a9d9bc;
+  box-shadow: 0 14px 30px rgba(10, 45, 34, 0.08);
 }
 
 .SaltWaterCrocodile__specNum {
@@ -224,23 +241,25 @@
   margin-bottom: 12px;
   color: var(--SaltWaterCrocodile-green);
   font-family: "Cinzel", serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .SaltWaterCrocodile__specBox h3 {
-  margin: 0 0 9px;
+  margin: 0 0 10px;
   color: var(--SaltWaterCrocodile-forest);
-  font-size: 15px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18.5px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .SaltWaterCrocodile__specBox p {
   margin: 0;
   color: var(--SaltWaterCrocodile-muted);
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.75;
 }
 
 /* =====================================
@@ -248,93 +267,115 @@
 ===================================== */
 
 .SaltWaterCrocodile__packageSection {
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 
 .SaltWaterCrocodile__subHeader {
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .SaltWaterCrocodile__subHeader span {
   color: var(--SaltWaterCrocodile-green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
 }
 
 .SaltWaterCrocodile__subHeader h2 {
-  margin: 6px 0 0;
+  margin: 7px 0 0;
   color: var(--SaltWaterCrocodile-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 24px;
+  font-size: 30px;
+  font-weight: 800;
 }
 
 .SaltWaterCrocodile__packageGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .SaltWaterCrocodile__packageCard {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 22px 18px;
-  border: 1px solid var(--SaltWaterCrocodile-line);
-  border-radius: 13px;
+  padding: 26px 20px 22px;
+  overflow: hidden;
+  border: 1.5px solid var(--SaltWaterCrocodile-line);
+  border-radius: 18px;
   background: #fff;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.SaltWaterCrocodile__packageCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--SaltWaterCrocodile-green), var(--SaltWaterCrocodile-mint));
 }
 
 .SaltWaterCrocodile__packageCard:hover {
-  border-color: #a4d7b7;
-  box-shadow: 0 10px 24px rgba(10, 45, 34, 0.06);
+  transform: translateY(-5px);
+  border-color: #96d1ad;
+  box-shadow: 0 18px 36px -10px rgba(10, 45, 34, 0.16);
 }
 
 .SaltWaterCrocodile__packageTag {
   display: inline-block;
   align-self: flex-start;
-  margin-bottom: 10px;
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: #e7f5ed;
+  margin-bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: #e5f6ec;
   color: var(--SaltWaterCrocodile-green);
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 800;
   letter-spacing: 1px;
 }
 
 .SaltWaterCrocodile__packageCard h3 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--SaltWaterCrocodile-forest);
-  font-size: 15px;
-  font-weight: 700;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
 .SaltWaterCrocodile__packageRoute {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: var(--SaltWaterCrocodile-muted);
-  font-size: 11.5px;
-  line-height: 1.7;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.SaltWaterCrocodile__packageRoute strong {
+  color: var(--SaltWaterCrocodile-forest);
+  font-weight: 800;
 }
 
 .SaltWaterCrocodile__packageMeta {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 10px 0;
-  margin-bottom: 10px;
-  border-top: 1px dashed var(--SaltWaterCrocodile-line);
-  border-bottom: 1px dashed var(--SaltWaterCrocodile-line);
+  gap: 8px;
+  padding: 12px 0;
+  margin-bottom: 12px;
+  border-top: 1px dashed #c8dfd0;
+  border-bottom: 1px dashed #c8dfd0;
   color: var(--SaltWaterCrocodile-forest);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .SaltWaterCrocodile__packageDesc {
   margin: 0;
   color: var(--SaltWaterCrocodile-muted);
-  font-size: 11.5px;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.7;
 }
 
@@ -346,29 +387,31 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
+  gap: 24px;
   margin-top: 20px;
-  padding: 30px;
-  border-radius: var(--SaltWaterCrocodile-radius);
-  background:
-    radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.17), transparent 45%),
+  padding: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background: radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.2), transparent 45%),
     linear-gradient(135deg, #0e3d2e, #061c14);
   color: #fff;
+  box-shadow: 0 22px 44px -18px rgba(6, 28, 20, 0.5);
 }
 
 .SaltWaterCrocodile__actionBanner h3 {
   margin: 0 0 8px;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 22px;
-  line-height: 1.4;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .SaltWaterCrocodile__actionBanner p {
   margin: 0;
-  color: #b7d6c6;
-  font-size: 12px;
-  line-height: 1.8;
+  color: #c4e0d1;
+  font-size: 13.5px;
+  line-height: 1.75;
 }
 
 .SaltWaterCrocodile__btnPrimary {
@@ -376,12 +419,12 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 13px 23px;
+  padding: 13px 24px;
   border: 1px solid transparent;
   border-radius: 30px;
   background: var(--SaltWaterCrocodile-green);
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -408,41 +451,54 @@
 .SaltWaterCrocodile__planItem {
   overflow: hidden;
   border: 1px solid var(--SaltWaterCrocodile-line);
-  border-radius: 12px;
+  border-radius: 14px;
   background: #fff;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .SaltWaterCrocodile__planItem.is-open {
   border-color: #a4d7b7;
-  box-shadow: 0 8px 20px rgba(10, 45, 34, 0.06);
+  box-shadow: 0 10px 24px rgba(10, 45, 34, 0.07);
 }
 
 .SaltWaterCrocodile__planTrigger {
   display: flex;
   width: 100%;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 19px 21px;
+  gap: 16px;
+  padding: 18px 20px;
   border: 0;
   background: #fff;
   color: var(--SaltWaterCrocodile-forest);
   text-align: left;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 700;
-  line-height: 1.7;
+  line-height: 1.6;
   cursor: pointer;
+  transition: background 0.25s ease;
 }
 
 .SaltWaterCrocodile__planTrigger:hover {
   background: #f8fbf9;
 }
 
+.SaltWaterCrocodile__planIndex {
+  flex-shrink: 0;
+  color: var(--SaltWaterCrocodile-green);
+  font-family: "Cinzel", serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.SaltWaterCrocodile__planQuestion {
+  flex: 1;
+  min-width: 0;
+}
+
 .SaltWaterCrocodile__planToggle {
   display: inline-flex;
-  width: 29px;
-  height: 29px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -453,12 +509,17 @@
   line-height: 1;
 }
 
+.SaltWaterCrocodile__planItem.is-open .SaltWaterCrocodile__planToggle {
+  background: var(--SaltWaterCrocodile-green);
+  color: #fff;
+}
+
 .SaltWaterCrocodile__planAnswer {
   margin: 0;
-  padding: 0 21px 21px;
+  padding: 0 20px 22px 54px;
   color: var(--SaltWaterCrocodile-muted);
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: 14px;
+  line-height: 1.85;
 }
 
 /* =====================================
@@ -466,9 +527,9 @@
 ===================================== */
 
 .SaltWaterCrocodile__routeBox {
-  padding: 27px;
+  padding: 28px;
   border: 1px dashed #bddfcb;
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--SaltWaterCrocodile-soft);
 }
 
@@ -476,7 +537,7 @@
   margin: 0 0 17px;
   color: var(--SaltWaterCrocodile-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 21px;
+  font-size: 24px;
 }
 
 .SaltWaterCrocodile__routeBox ul {
@@ -489,8 +550,12 @@
 
 .SaltWaterCrocodile__routeBox li {
   color: var(--SaltWaterCrocodile-muted);
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.8;
+}
+
+.SaltWaterCrocodile__routeBox li strong {
+  color: var(--SaltWaterCrocodile-forest);
 }
 
 .SaltWaterCrocodile__routeBox li::marker {
@@ -499,339 +564,13 @@
 
 .SaltWaterCrocodile__routeNote {
   margin: 18px 0 0;
-  padding-top: 15px;
-  border-top: 1px solid var(--SaltWaterCrocodile-line);
-  color: var(--SaltWaterCrocodile-muted);
-  font-size: 11.5px;
-  line-height: 1.8;
-}
-
-/* =====================================
-   BOOKING FORM - MATCHED DESIGN
-===================================== */
-
-.SaltWaterCrocodile__form {
-  width: 100%;
-  padding: 32px;
-  border: 1px solid #dfece3;
-  border-radius: 15px;
-  background: #f5f9f6;
-  box-shadow: 0 8px 30px rgba(8, 40, 30, 0.045);
-}
-
-.SaltWaterCrocodile__formHeading {
-  margin-bottom: 27px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #dce9df;
-}
-
-.SaltWaterCrocodile__formHeading > span {
-  display: block;
-  margin-bottom: 8px;
-  color: #158b58;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-}
-
-.SaltWaterCrocodile__formHeading h3 {
-  margin: 0 0 8px;
-  color: #08281e;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 26px;
-  font-weight: 700;
-}
-
-.SaltWaterCrocodile__formHeading p {
-  margin: 0;
-  color: #718277;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.SaltWaterCrocodile__formGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 18px;
-}
-
-.SaltWaterCrocodile__inputGroup {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.SaltWaterCrocodile__inputGroup--full {
-  grid-column: 1 / -1;
-}
-
-.SaltWaterCrocodile__inputGroup label {
-  color: #183b2c;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.SaltWaterCrocodile__inputGroup input,
-.SaltWaterCrocodile__inputGroup select,
-.SaltWaterCrocodile__inputGroup textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: 1px solid #d9e5dc;
-  border-radius: 7px;
-  outline: none;
-  background: #fff;
-  color: #183b2c;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 12px;
-  transition: all 0.25s ease;
-}
-
-.SaltWaterCrocodile__inputGroup input::placeholder,
-.SaltWaterCrocodile__inputGroup textarea::placeholder {
-  color: #a2afa6;
-}
-
-.SaltWaterCrocodile__inputGroup input:focus,
-.SaltWaterCrocodile__inputGroup select:focus,
-.SaltWaterCrocodile__inputGroup textarea:focus {
-  border-color: #158b58;
-  box-shadow: 0 0 0 3px rgba(21, 139, 88, 0.1);
-}
-
-.SaltWaterCrocodile__inputGroup select {
-  cursor: pointer;
-}
-
-.SaltWaterCrocodile__inputGroup select optgroup {
-  color: #158b58;
-  font-weight: 700;
-}
-
-.SaltWaterCrocodile__inputGroup textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-/* PASSENGER SELECTOR */
-
-.SaltWaterCrocodile__passengerBox {
-  width: 100%;
-  padding: 20px;
-  border: 1px solid #dce9df;
-  border-radius: 10px;
-  background: #fff;
-}
-
-.SaltWaterCrocodile__passengerHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 19px;
-}
-
-.SaltWaterCrocodile__passengerHeader > div:first-child {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.SaltWaterCrocodile__passengerHeader strong {
-  color: #183b2c;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.SaltWaterCrocodile__passengerHeader span {
-  color: #87968b;
-  font-size: 10px;
-}
-
-.SaltWaterCrocodile__passengerCount {
-  padding: 8px 12px;
-  border-radius: 6px;
-  background: #eaf6ee;
-  color: #158b58;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.SaltWaterCrocodile__passengerGrid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.SaltWaterCrocodile__passengerOption {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  height: 45px;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  border: 1px solid #dce9df;
-  border-radius: 7px;
-  background: #f8fbf9;
-  color: #53675b;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.SaltWaterCrocodile__passengerOption input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.SaltWaterCrocodile__passengerOption span {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.SaltWaterCrocodile__passengerOption:hover {
-  border-color: #158b58;
-  background: #edf7f0;
-  color: #158b58;
-}
-
-.SaltWaterCrocodile__passengerOption.is-selected {
-  border-color: #158b58;
-  background: #158b58;
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(21, 139, 88, 0.18);
-}
-
-.SaltWaterCrocodile__passengerOption:focus-within {
-  outline: 3px solid rgba(21, 139, 88, 0.2);
-  outline-offset: 2px;
-}
-
-.SaltWaterCrocodile__passengerFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 17px;
-  padding-top: 13px;
-  border-top: 1px solid #e8f0ea;
-  color: #718277;
-  font-size: 10px;
-}
-
-.SaltWaterCrocodile__passengerFooter > span:first-child {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.SaltWaterCrocodile__passengerDot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #158b58;
-}
-
-/* FORM FOOTER */
-
-.SaltWaterCrocodile__formBottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  margin-top: 8px;
-  padding-top: 20px;
-  border-top: 1px solid #dce9df;
-}
-
-.SaltWaterCrocodile__formBottom p {
-  margin: 0;
-  color: #7b8b80;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-.SaltWaterCrocodile__formBottom p span {
-  color: #e05252;
-}
-
-.SaltWaterCrocodile__submitBtn {
-  display: inline-flex;
-  min-width: 190px;
-  min-height: 47px;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 12px 22px;
-  border: 0;
-  border-radius: 7px;
-  background: #158b58;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.SaltWaterCrocodile__submitBtn:hover {
-  transform: translateY(-2px);
-  background: #0f6f46;
-  box-shadow: 0 7px 18px rgba(21, 139, 88, 0.2);
-}
-
-.SaltWaterCrocodile__submitBtn span {
-  font-size: 15px;
-}
-
-/* SUCCESS MESSAGE */
-
-.SaltWaterCrocodile__formSuccess {
-  padding: 45px 28px;
-  border: 1px solid #bce2cb;
-  border-radius: var(--SaltWaterCrocodile-radius);
-  background: var(--SaltWaterCrocodile-soft);
-  text-align: center;
-}
-
-.SaltWaterCrocodile__checkIcon {
-  display: inline-flex;
-  width: 56px;
-  height: 56px;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 17px;
-  border-radius: 50%;
-  background: var(--SaltWaterCrocodile-green);
-  color: #fff;
-  font-size: 25px;
-}
-
-.SaltWaterCrocodile__formSuccess h3 {
-  margin: 0 0 12px;
-  color: var(--SaltWaterCrocodile-forest);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 24px;
-}
-
-.SaltWaterCrocodile__formSuccess p {
-  margin: 0 0 23px;
-  color: var(--SaltWaterCrocodile-muted);
-  font-size: 12px;
-  line-height: 1.9;
+  padding: 14px 16px;
+  border-left: 3px solid #d9a441;
+  border-radius: 0 10px 10px 0;
+  background: #fff8e8;
+  color: #6b5421;
+  font-size: 12.5px;
+  line-height: 1.75;
 }
 
 /* =====================================
@@ -853,7 +592,7 @@
   overflow: hidden;
   aspect-ratio: 4 / 4.5;
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #0d2a1f;
   text-align: left;
   cursor: pointer;
@@ -865,7 +604,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.65s ease;
+  transition: transform 0.65s var(--SaltWaterCrocodile-ease);
 }
 
 .SaltWaterCrocodile__galleryPageCard:hover > img {
@@ -880,8 +619,8 @@
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
-  gap: 5px;
-  padding: 15px;
+  gap: 6px;
+  padding: 16px;
   background: linear-gradient(
     180deg,
     transparent 20%,
@@ -892,24 +631,25 @@
 }
 
 .SaltWaterCrocodile__galleryCardOverlay > span:first-child {
-  color: #79e3aa;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
+  color: var(--SaltWaterCrocodile-mint);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
 }
 
 .SaltWaterCrocodile__galleryCardTitle {
   color: #fff;
-  font-size: 13px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .SaltWaterCrocodile__galleryLocation {
   color: #d4e6dc;
-  font-size: 10px;
-  line-height: 1.6;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 /* =====================================
@@ -918,25 +658,25 @@
 
 .SaltWaterCrocodile__sideBox {
   min-width: 0;
-  padding: 27px 23px;
+  padding: 24px;
   border: 1px solid var(--SaltWaterCrocodile-line);
-  border-radius: var(--SaltWaterCrocodile-radius);
+  border-radius: 16px;
   background: #fff;
-  box-shadow: 0 6px 20px rgba(10, 45, 34, 0.035);
+  box-shadow: 0 12px 28px -20px rgba(10, 45, 34, 0.2);
 }
 
 .SaltWaterCrocodile__sideTitle {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 21px;
+  gap: 10px;
+  margin-bottom: 19px;
 }
 
 .SaltWaterCrocodile__sideTitle > span {
   width: 4px;
-  height: 26px;
+  height: 22px;
   flex-shrink: 0;
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--SaltWaterCrocodile-green);
 }
 
@@ -944,9 +684,9 @@
   margin: 0;
   color: var(--SaltWaterCrocodile-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 /* SIDEBAR NAVIGATION */
@@ -954,37 +694,26 @@
 .SaltWaterCrocodile__serviceNav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .SaltWaterCrocodile__serviceNav button {
   display: flex;
+  width: 100%;
+  min-height: 49px;
   align-items: center;
   gap: 12px;
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 13px;
+  padding: 13px 14px;
   border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--SaltWaterCrocodile-muted);
+  border-radius: 10px;
+  background: #f7faf8;
+  color: var(--SaltWaterCrocodile-ink);
   text-align: left;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
-}
-
-.SaltWaterCrocodile__serviceNav button:hover {
-  transform: translateX(3px);
-  background: #f2f8f4;
-  color: var(--SaltWaterCrocodile-green);
-}
-
-.SaltWaterCrocodile__serviceNav button.is-highlighted {
-  border-color: #d7ebdf;
-  background: #eaf6ee;
-  color: var(--SaltWaterCrocodile-green);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .SaltWaterCrocodile__navArrow {
@@ -994,10 +723,29 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  background: #f0f6f2;
+  border-radius: 50%;
+  background: #fff;
   color: var(--SaltWaterCrocodile-green);
-  font-size: 13px;
+}
+
+.SaltWaterCrocodile__serviceNav button:hover {
+  transform: translateX(3px);
+  border-color: #cce7d5;
+  background: #edf8f1;
+  color: var(--SaltWaterCrocodile-green);
+}
+
+.SaltWaterCrocodile__serviceNav button.is-highlighted {
+  transform: translateX(3px);
+  border-color: var(--SaltWaterCrocodile-green);
+  background: var(--SaltWaterCrocodile-green);
+  color: #fff;
+  box-shadow: 0 8px 20px -4px rgba(21, 139, 88, 0.3);
+}
+
+.SaltWaterCrocodile__serviceNav button.is-highlighted .SaltWaterCrocodile__navArrow {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
 }
 
 /* SUPPORT CARD */
@@ -1006,11 +754,12 @@
   position: relative;
   overflow: hidden;
   padding: 28px 24px;
-  border-radius: var(--SaltWaterCrocodile-radius);
-  background:
-    radial-gradient(circle at 100% 0, rgba(65, 189, 128, 0.22), transparent 45%),
-    linear-gradient(145deg, #0d3c2c, #061d15);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 17px;
+  background: radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.22), transparent 50%),
+    linear-gradient(155deg, #0d3829, #061c14);
   color: #fff;
+  box-shadow: 0 16px 36px -10px rgba(6, 28, 20, 0.24);
 }
 
 .SaltWaterCrocodile__supportIcon {
@@ -1019,38 +768,42 @@
   height: 48px;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #8be5b3;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--SaltWaterCrocodile-mint);
 }
 
 .SaltWaterCrocodile__supportIcon svg {
-  width: 25px;
-  height: 25px;
+  width: 24px;
+  height: 24px;
+}
+
+.SaltWaterCrocodile__supportHeading {
+  margin-top: 18px;
 }
 
 .SaltWaterCrocodile__supportHeading > span {
-  color: #8be5b3;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  color: var(--SaltWaterCrocodile-mint);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
 }
 
 .SaltWaterCrocodile__supportHeading h3 {
-  margin: 8px 0 12px;
+  margin: 6px 0 0;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
   font-size: 24px;
+  font-weight: 700;
   line-height: 1.3;
 }
 
 .SaltWaterCrocodile__supportCard > p {
-  margin: 0 0 22px;
-  color: #c1d9cc;
-  font-size: 11.5px;
-  line-height: 1.85;
+  margin: 12px 0 0;
+  color: #c2ded0;
+  font-size: 13px;
+  line-height: 1.75;
 }
 
 .SaltWaterCrocodile__supportLink {
@@ -1059,20 +812,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  font-size: 11px;
+  margin-top: 22px;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: none;
+  color: var(--SaltWaterCrocodile-mint);
+  text-align: left;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease;
+  transition: color 0.2s ease;
 }
 
 .SaltWaterCrocodile__supportLink:hover {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
 }
 
 /* QUICK LINKS */
@@ -1089,48 +843,37 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 7px;
-  padding: 15px 12px;
+  padding: 14px;
   border: 1px solid var(--SaltWaterCrocodile-line);
-  border-radius: 10px;
-  background: #fbfdfb;
+  border-radius: 11px;
+  background: #f8fbf9;
+  color: var(--SaltWaterCrocodile-forest);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
+.SaltWaterCrocodile__downloadGrid button.is-active-btn,
 .SaltWaterCrocodile__downloadGrid button:hover {
-  transform: translateY(-3px);
-  border-color: #a4d7b7;
-  background: #f1f8f3;
-}
-
-.SaltWaterCrocodile__downloadGrid button.is-active-btn {
-  border-color: #a4d7b7;
-  background: #edf7f0;
+  transform: translateY(-2px);
+  border-color: #a8d8ba;
+  background: #edf8f1;
 }
 
 .SaltWaterCrocodile__downloadIcon {
-  display: flex;
-  width: 30px;
-  height: 30px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  background: #e6f4eb;
   color: var(--SaltWaterCrocodile-green);
   font-family: "Cinzel", serif;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .SaltWaterCrocodile__downloadGrid strong {
-  color: var(--SaltWaterCrocodile-forest);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .SaltWaterCrocodile__downloadGrid small {
   color: var(--SaltWaterCrocodile-muted);
-  font-size: 9.5px;
+  font-size: 10.5px;
 }
 
 /* CONTACT INFORMATION */
@@ -1139,37 +882,31 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--SaltWaterCrocodile-line);
-}
-
-.SaltWaterCrocodile__contactInfo:first-of-type {
-  padding-top: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf2ee;
 }
 
 .SaltWaterCrocodile__contactInfo:last-child {
-  padding-bottom: 0;
   border-bottom: 0;
 }
 
 .SaltWaterCrocodile__contactInfoIcon {
   display: flex;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 10px;
   background: #edf7f0;
-  color: var(--SaltWaterCrocodile-green);
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .SaltWaterCrocodile__contactInfo strong {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   color: var(--SaltWaterCrocodile-forest);
-  font-size: 10.5px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
@@ -1178,8 +915,9 @@
   display: block;
   margin: 0;
   color: var(--SaltWaterCrocodile-muted);
-  font-size: 10px;
-  line-height: 1.8;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.65;
   overflow-wrap: anywhere;
 }
 
@@ -1198,25 +936,26 @@
 
 .SaltWaterCrocodile__lightbox {
   position: fixed;
-  z-index: 9999;
+  z-index: 999999;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: rgba(2, 15, 10, 0.92);
-  backdrop-filter: blur(8px);
+  padding: 25px 18px;
+  background: rgba(3, 18, 12, 0.94);
+  backdrop-filter: blur(14px);
 }
 
 .SaltWaterCrocodile__lightboxBox {
   position: relative;
-  width: min(100%, 1000px);
-  max-height: 92vh;
+  width: 100%;
+  max-width: 900px;
+  max-height: 95vh;
   overflow: auto;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 14px;
-  background: #071d14;
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  background: #082218;
+  scrollbar-width: thin;
 }
 
 .SaltWaterCrocodile__lightboxClose {
@@ -1229,11 +968,11 @@
   height: 40px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.65);
   color: #fff;
-  font-size: 18px;
+  font-size: 16px;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
@@ -1246,9 +985,9 @@
 .SaltWaterCrocodile__lightboxBox > img {
   display: block;
   width: 100%;
-  max-height: 68vh;
+  max-height: 65vh;
   object-fit: contain;
-  background: #020a06;
+  background: #020e09;
 }
 
 .SaltWaterCrocodile__lightboxCaption {
@@ -1256,87 +995,85 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 20px 24px;
+  padding: 20px 25px;
   color: #fff;
 }
 
 .SaltWaterCrocodile__lightboxCaption > div > span {
-  color: #8be5b3;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  color: var(--SaltWaterCrocodile-mint);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
 .SaltWaterCrocodile__lightboxCaption h3 {
-  margin: 6px 0;
+  margin: 5px 0;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 21px;
+  font-size: 23px;
+  line-height: 1.35;
 }
 
 .SaltWaterCrocodile__lightboxCaption small {
-  color: #b7d6c6;
-  font-size: 11px;
+  color: #c9e3d4;
+  font-size: 12px;
 }
 
 .SaltWaterCrocodile__lightboxCount {
   flex-shrink: 0;
-  color: #a7c7b5;
-  font-size: 11px;
-  font-weight: 700;
+  color: var(--SaltWaterCrocodile-mint);
+  font-family: "Cinzel", serif;
+  font-size: 13.5px;
 }
 
 .SaltWaterCrocodile__lightboxControls {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 0 24px 22px;
+  gap: 15px;
+  padding: 0 25px 20px;
 }
 
 .SaltWaterCrocodile__lightboxControls button {
-  min-width: 120px;
-  padding: 11px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.08);
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.07);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .SaltWaterCrocodile__lightboxControls button:hover {
-  border-color: var(--SaltWaterCrocodile-green);
-  background: var(--SaltWaterCrocodile-green);
+  border-color: var(--SaltWaterCrocodile-mint);
+  background: rgba(21, 139, 88, 0.4);
 }
 
 /* =====================================
-   RESPONSIVE - LAPTOP
+   RESPONSIVE - TABLET
 ===================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1150px) {
   .SaltWaterCrocodile__layout {
     grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.9fr);
   }
 
   .SaltWaterCrocodile__main {
-    padding: 52px 30px 70px;
+    padding: 50px 30px 70px;
   }
 
   .SaltWaterCrocodile__sidebar {
     gap: 20px;
-    padding: 52px 20px 65px;
+    padding: 50px 22px 65px;
   }
 
   .SaltWaterCrocodile__featureGrid,
   .SaltWaterCrocodile__packageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .SaltWaterCrocodile__packageCard:last-child {
-    grid-column: 1 / -1;
+    gap: 16px;
   }
 
   .SaltWaterCrocodile__galleryPageGrid {
@@ -1345,16 +1082,16 @@
 }
 
 /* =====================================
-   RESPONSIVE - TABLET
+   RESPONSIVE - SMALL TABLET
 ===================================== */
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .SaltWaterCrocodile__layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .SaltWaterCrocodile__main {
-    padding: 48px 28px 55px;
+    padding: 45px 30px 55px;
   }
 
   .SaltWaterCrocodile__sidebar {
@@ -1362,29 +1099,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 18px;
-    padding: 30px 28px 45px;
+    padding: 35px 30px 45px;
     border-top: 1px solid var(--SaltWaterCrocodile-line);
     border-left: 0;
-  }
-
-  .SaltWaterCrocodile__sidebar > * {
-    min-width: 0;
   }
 
   .SaltWaterCrocodile__contactBox {
     grid-column: 1 / -1;
   }
 
-  .SaltWaterCrocodile__supportCard {
-    height: 100%;
-  }
-
-  .SaltWaterCrocodile__pageTitle {
-    font-size: clamp(32px, 6vw, 46px);
-  }
-
   .SaltWaterCrocodile__heroImage {
-    height: clamp(260px, 48vw, 420px);
+    height: 400px;
   }
 }
 
@@ -1394,85 +1119,72 @@
 
 @media (max-width: 600px) {
   .SaltWaterCrocodile__main {
-    padding: 35px 16px 45px;
+    padding: 35px 17px 45px;
   }
 
   .SaltWaterCrocodile__sidebar {
     grid-template-columns: minmax(0, 1fr);
-    padding: 24px 16px 35px;
+    gap: 17px;
+    padding: 25px 17px 38px;
   }
 
   .SaltWaterCrocodile__contactBox {
     grid-column: auto;
   }
 
-  .SaltWaterCrocodile__eyebrow {
-    gap: 8px;
-    font-size: 9.5px;
-    letter-spacing: 1.2px;
-  }
-
-  .SaltWaterCrocodile__eyebrowLine {
-    width: 20px;
-  }
-
   .SaltWaterCrocodile__pageTitle {
-    font-size: clamp(29px, 8vw, 38px);
+    font-size: clamp(29px, 8vw, 39px);
     letter-spacing: -0.5px;
   }
 
-  .SaltWaterCrocodile__lead {
-    margin: 15px 0 24px;
-    font-size: 12.5px;
-    line-height: 1.8;
+  .SaltWaterCrocodile__eyebrow {
+    gap: 9px;
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
   }
 
-  .SaltWaterCrocodile__heroFigure {
-    margin-bottom: 25px;
-    border-radius: 12px;
+  .SaltWaterCrocodile__eyebrowLine {
+    width: 22px;
+  }
+
+  .SaltWaterCrocodile__lead {
+    margin: 15px 0 25px;
+    font-size: 14px;
+    line-height: 1.75;
   }
 
   .SaltWaterCrocodile__heroImage {
-    height: 270px;
+    height: 265px;
   }
 
   .SaltWaterCrocodile__heroCaption {
     right: 10px;
     bottom: 10px;
-    gap: 8px;
     max-width: calc(100% - 20px);
-    padding: 8px 11px;
-    font-size: 9px;
+    padding: 8px 12px;
+    font-size: 11px;
   }
 
   .SaltWaterCrocodile__featureGrid,
   .SaltWaterCrocodile__packageGrid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 13px;
   }
 
-  .SaltWaterCrocodile__packageCard:last-child {
-    grid-column: auto;
-  }
-
-  .SaltWaterCrocodile__specBox {
-    padding: 20px;
-  }
-
-  .SaltWaterCrocodile__subHeader h2 {
-    font-size: 21px;
-    line-height: 1.4;
-  }
-
-  .SaltWaterCrocodile__actionBanner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 18px;
+  .SaltWaterCrocodile__specBox,
+  .SaltWaterCrocodile__packageCard {
     padding: 22px 18px;
   }
 
+  .SaltWaterCrocodile__actionBanner {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 19px;
+  }
+
   .SaltWaterCrocodile__actionBanner h3 {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .SaltWaterCrocodile__btnPrimary {
@@ -1481,130 +1193,23 @@
   }
 
   .SaltWaterCrocodile__planTrigger {
-    gap: 12px;
-    padding: 16px;
-    font-size: 12.5px;
+    gap: 10px;
+    padding: 15px 14px;
+    font-size: 13.5px;
   }
 
   .SaltWaterCrocodile__planAnswer {
-    padding: 0 16px 17px;
-    font-size: 12px;
+    padding: 0 14px 18px 42px;
+    font-size: 13px;
   }
 
   .SaltWaterCrocodile__routeBox {
     padding: 22px 18px;
   }
 
-  /* BOOKING FORM MOBILE */
-
-  .SaltWaterCrocodile__form {
-    padding: 22px 15px;
-  }
-
-  .SaltWaterCrocodile__formHeading h3 {
-    font-size: 22px;
-  }
-
-  .SaltWaterCrocodile__formGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .SaltWaterCrocodile__inputGroup--full {
-    grid-column: auto;
-  }
-
-  .SaltWaterCrocodile__passengerBox {
-    padding: 14px 11px;
-  }
-
-  .SaltWaterCrocodile__passengerGrid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .SaltWaterCrocodile__passengerOption {
-    height: 39px;
-  }
-
-  .SaltWaterCrocodile__passengerHeader {
-    align-items: flex-start;
-  }
-
-  .SaltWaterCrocodile__passengerFooter {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .SaltWaterCrocodile__formBottom {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .SaltWaterCrocodile__submitBtn {
-    width: 100%;
-  }
-
   .SaltWaterCrocodile__galleryPageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-  }
-
-  .SaltWaterCrocodile__galleryPageCard {
-    aspect-ratio: 3 / 4;
-  }
-
-  .SaltWaterCrocodile__galleryCardOverlay {
-    padding: 10px;
-  }
-
-  .SaltWaterCrocodile__galleryCardTitle {
-    font-size: 11px;
-  }
-
-  .SaltWaterCrocodile__galleryLocation {
-    font-size: 9px;
-  }
-
-  .SaltWaterCrocodile__sideBox {
-    padding: 22px 18px;
-  }
-
-  .SaltWaterCrocodile__lightbox {
-    padding: 12px;
-  }
-
-  .SaltWaterCrocodile__lightboxCaption {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 16px;
-  }
-
-  .SaltWaterCrocodile__lightboxCaption h3 {
-    font-size: 18px;
-  }
-
-  .SaltWaterCrocodile__lightboxControls {
-    padding: 0 16px 16px;
-  }
-
-  .SaltWaterCrocodile__lightboxControls button {
-    min-width: 0;
-    flex: 1;
-  }
-}
-
-@media (max-width: 360px) {
-  .SaltWaterCrocodile__passengerGrid {
-    gap: 5px;
-  }
-
-  .SaltWaterCrocodile__passengerOption {
-    height: 35px;
-  }
-
-  .SaltWaterCrocodile__passengerOption span {
-    font-size: 11px;
   }
 }
 

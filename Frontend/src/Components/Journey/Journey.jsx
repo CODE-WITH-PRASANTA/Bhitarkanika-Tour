@@ -76,7 +76,7 @@ const Journey = () => {
           </span>
 
           <h2 className="journey-main-title">
-            Discover The Wonders
+           Uncover The Wild
             <span> Of Bhitarkanika</span>
           </h2>
 

@@ -6,6 +6,7 @@ import Experience from '../../Components/Experience/Experience'
 import Facility from '../../Components/Facility/Facility'
 import Oursuccess from '../../Components/Oursuccess/Oursuccess'
 import HomeContact from '../../Components/HomeContact/HomeContact'
+import HomeTemple from '../../Components/HomeTemple/HomeTemple'
 
 
 const Home = () => {
@@ -14,6 +15,7 @@ const Home = () => {
       <HeroSection />
       <Experience />
       <Journey />
+      <HomeTemple/>
       <Aboutt />
       <Facility />
       <Oursuccess />

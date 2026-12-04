@@ -1,12 +1,99 @@
 import React, { useEffect, useState } from "react";
 import "./Museum.css";
 import EnquireNow from "../../Components/EnquireNow/EnquireNow";
+
 import museumImgOne from "../../assets/museum-1.png";
 import museumImgTwo from "../../assets/museum-2.png";
 import museumImgThree from "../../assets/museum-3.png";
 import museumImgFour from "../../assets/museum-4.png";
 import museumImgFive from "../../assets/museum-5.png";
 import museumImgSix from "../../assets/museum-6.png";
+
+// ============================================
+// WHATSAPP SETTINGS
+// ============================================
+
+const WHATSAPP_NUMBER = "918328982394";
+const WHATSAPP_DISPLAY = "+91 83289 82394";
+const GENERAL_MESSAGE =
+  "Hello Bhitarkanika Boat Booking! I would like to know about the Dangmal museum tour availability and today's tide timings.";
+
+const whatsappLink = (message) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+// ============================================
+// ICONS
+// ============================================
+
+const ICONS = {
+  pin: (
+    <>
+      <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 20a6 6 0 0 1 12 0" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M17 14.5a5 5 0 0 1 4 5.5" />
+    </>
+  ),
+};
+
+const Icon = ({ name }) => (
+  <svg
+    className="Museum__icon"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {ICONS[name]}
+  </svg>
+);
+
+const WaIcon = () => (
+  <svg
+    className="Museum__waIcon"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.74 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.43-8.43zM12.05 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+  </svg>
+);
+
+const WhatsAppLink = ({ message = GENERAL_MESSAGE, className, children }) => (
+  <a
+    className={className}
+    href={whatsappLink(message)}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {children}
+  </a>
+);
+
+// ============================================
+// DATA
+// ============================================
 
 const galleryImages = [
   {
@@ -54,40 +141,50 @@ const navTabs = [
   { id: "museum-gallery", label: "Interpretation Gallery" },
 ];
 
+const heroStats = [
+  { value: "3 – 3.5 hrs", label: "Safari & Museum Slot" },
+  { value: "Oct – Feb", label: "Best Safari Season" },
+  { value: "18 Seater", label: "Authorized Boats" },
+  { value: "Dangmal", label: "Heritage Campus" },
+];
+
 const museumExperiences = [
   {
     tag: "SIGNATURE TOUR",
     title: "Dangmal Nature Museum & Interpretive Walk",
-    route: "Dangmal Forest Jetty → Main Exhibition Gallery → Crocodile Osteology Section → Orientation Hall",
-    duration: "1.5 to 2 Hours",
+    route:
+      "Dangmal Forest Jetty → Main Exhibition Gallery → Crocodile Osteology Section → Orientation Hall",
+    duration: "3 to 3.5 Hours",
     highlights:
       "Explore life-size skeletal structures of giant saltwater crocodiles, seed germination models, taxidermy collections, and research archives.",
-    capacity: "Guided Forest Batch Visits (Up to 15–20 Guests)",
+    capacity: "18 Seater Boat Transfer & Guided Walk",
   },
   {
     tag: "STUDENT & RESEARCH",
     title: "Biodiversity & Ecology Education Trail",
-    route: "Interpretation Center → Hatchery Laboratory → Botanical Conservatory → Forest Library",
-    duration: "2 to 2.5 Hours",
+    route:
+      "Interpretation Center → Hatchery Laboratory → Botanical Conservatory → Forest Library",
+    duration: "3 to 3.5 Hours",
     highlights:
       "Interactive sessions with Forest Department researchers, mangrove seed pods, medicinal plant cataloguing, and audio-visual screenings.",
-    capacity: "Dedicated Group Tour with Senior Eco-Educator",
+    capacity: "18 Seater Boat with Senior Eco-Educator",
   },
   {
     tag: "BOAT & HERITAGE COMBO",
     title: "Full Day Safari & Museum Experience",
-    route: "Khola Jetty Boat Safari → Dangmal Museum Walk → Skywalk Trail → Core Creeks",
-    duration: "5 to 6 Hours (Comprehensive Package)",
+    route:
+      "Khola Jetty Boat Safari → Dangmal Museum Walk → Skywalk Trail → Core Creeks",
+    duration: "Full Day / 6 Hours (Comprehensive Package)",
     highlights:
       "Seamless blend of tidal creek motorboating by Bhitarkanika Boat Booking combined with priority access to the Dangmal museum and breeding grounds.",
-    capacity: "Custom Private Cruisers & Forest Naturalist",
+    capacity: "18 Seater Cruisers & Forest Naturalist",
   },
 ];
 
 const museumFAQs = [
   {
     q: "Where is the Bhitarkanika Interpretation Centre & Museum situated?",
-    a: "The museum is located within the core Dangmal Forest campus on Dangmal Island. Visitors reach the center by taking authorized safari boats operated by Bhitarkanika Boat Booking from Khola Jetty Terminal directly to the Dangmal pier.",
+    a: "The museum is located within the core Dangmal Forest campus on Dangmal Island. Visitors reach the center by taking authorized 18-seater safari boats operated by Bhitarkanika Boat Booking from Khola Jetty Terminal directly to the Dangmal pier.",
   },
   {
     q: "What are the most notable exhibits inside the museum?",
@@ -103,16 +200,25 @@ const museumFAQs = [
   },
   {
     q: "What are the museum operating hours and seasonal schedules?",
-    a: "The museum is open daily from 7:00 AM to 5:00 PM. Access follows the general sanctuary calendar and remains closed annually between May 1 and July 31 during the saltwater crocodile nesting season.",
+    a: "The museum is open daily from 7:00 AM to 5:00 PM during the active season (Oct – Feb). Access follows the general sanctuary calendar and remains closed annually between May 1 and July 31 during the saltwater crocodile nesting season.",
   },
 ];
+
+// ============================================
+// COMPONENT
+// ============================================
 
 const Museum = () => {
   const [activeTab, setActiveTab] = useState("museum-overview");
   const [activeImage, setActiveImage] = useState(null);
   const [faqIndex, setFaqIndex] = useState(0);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [selectedPassengers, setSelectedPassengers] = useState(2);
+
+  const scrollToTop = () => {
+    document.getElementById("museum-experience")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
@@ -121,14 +227,11 @@ const Museum = () => {
       setFaqIndex(0);
     }
 
-    if (tabId === "book-visit") {
-      setFormSubmitted(false);
-    }
+    scrollToTop();
+  };
 
-    document.getElementById("museum-experience")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+  const handleBookPackage = () => {
+    handleTabChange("book-visit");
   };
 
   useEffect(() => {
@@ -168,19 +271,21 @@ const Museum = () => {
             <div className="Museum__viewPane">
               <div className="Museum__eyebrow">
                 <span className="Museum__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • SANCTUARY INTERPRETATION</span>
+                <span>BHITARKANIKA BOAT BOOKING • SANCTUARY INTERPRETATION</span>
               </div>
 
               <h1 className="Museum__pageTitle">
-                Wildlife Interpretation Centre <span>& Natural History Museum.</span>
+                Wildlife Interpretation Centre{" "}
+                <span>&amp; Natural History Museum.</span>
               </h1>
 
               <p className="Museum__lead">
-                Delve into the evolutionary science and ecological heritage of India’s
-                coastal wetlands. Curated inside the Dangmal Forest campus and reached via
-                scenic river transit with Bhitarkanika Boat Booking, the museum showcases
-                the anatomy of giant estuarine crocodiles, rare floral specimens, archaeological
-                ruins, and decades of wetland conservation history.
+                Delve into the evolutionary science and ecological heritage of
+                India’s coastal wetlands. Curated inside the Dangmal Forest
+                campus and reached via 18-seater river transit with Bhitarkanika
+                Boat Booking, the museum showcases the anatomy of giant
+                estuarine crocodiles, rare floral specimens, archaeological ruins,
+                and decades of wetland conservation history.
               </p>
 
               <figure className="Museum__heroFigure">
@@ -190,13 +295,27 @@ const Museum = () => {
                   alt="Dangmal Wildlife Interpretation Center and Natural History Museum in Bhitarkanika"
                 />
 
+                <span className="Museum__heroChip">
+                  <Icon name="pin" /> Khola · Chandbali
+                </span>
+
                 <figcaption className="Museum__heroCaption">
                   <span className="Museum__heroCaptionDot" />
                   <span>
-                    Bhitarkanika Boat Booking • Forest Interpretive Exhibits & Heritage Tours
+                    Bhitarkanika Boat Booking • 18-Seater Transfers &amp;
+                    Heritage Tours
                   </span>
                 </figcaption>
               </figure>
+
+              <div className="Museum__stats">
+                {heroStats.map((stat) => (
+                  <div key={stat.label} className="Museum__stat">
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
 
               {/* HIGHLIGHT PILLARS */}
               <div className="Museum__featureGrid">
@@ -204,8 +323,9 @@ const Museum = () => {
                   <span className="Museum__specNum">01</span>
                   <h3>Giant Crocodile Osteology</h3>
                   <p>
-                    Inspect complete reconstructed skeletons, skull specimens, and teeth
-                    of record-sized salt marsh crocodiles documented in the delta.
+                    Inspect complete reconstructed skeletons, skull specimens, and
+                    teeth of record-sized salt marsh crocodiles documented in the
+                    delta.
                   </p>
                 </div>
 
@@ -213,8 +333,9 @@ const Museum = () => {
                   <span className="Museum__specNum">02</span>
                   <h3>Mangrove Ecology Displays</h3>
                   <p>
-                    Educational models illustrating salt-filtering roots, pneumatophores,
-                    estuarine food webs, and coastal storm mitigation.
+                    Educational models illustrating salt-filtering roots,
+                    pneumatophores, estuarine food webs, and coastal storm
+                    mitigation.
                   </p>
                 </div>
 
@@ -223,7 +344,8 @@ const Museum = () => {
                   <h3>Audio-Visual Orientation</h3>
                   <p>
                     A dedicated theatre playing informative nature documentaries on
-                    the Olive Ridley turtle nesting phenomenon and crocodile conservation.
+                    the Olive Ridley turtle nesting phenomenon and crocodile
+                    conservation.
                   </p>
                 </div>
               </div>
@@ -231,8 +353,8 @@ const Museum = () => {
               {/* PACKAGES */}
               <div className="Museum__packageSection">
                 <div className="Museum__subHeader">
-                  <span>EXHIBITION EXPERIENCES & TOURS</span>
-                  <h2>Curated Museum & Heritage Itineraries</h2>
+                  <span>EXHIBITION EXPERIENCES &amp; TOURS</span>
+                  <h2>Curated Museum &amp; Heritage Itineraries</h2>
                 </div>
 
                 <div className="Museum__packageGrid">
@@ -244,12 +366,31 @@ const Museum = () => {
                         <strong>Route:</strong> {pkg.route}
                       </p>
                       <div className="Museum__packageMeta">
-                        <span>⏱ {pkg.duration}</span>
-                        <span>👥 {pkg.capacity}</span>
+                        <span>
+                          <Icon name="clock" /> {pkg.duration}
+                        </span>
+                        <span>
+                          <Icon name="users" /> {pkg.capacity}
+                        </span>
                       </div>
-                      <p className="Museum__packageDesc">
-                        {pkg.highlights}
-                      </p>
+                      <p className="Museum__packageDesc">{pkg.highlights}</p>
+
+                      <div className="Museum__packageActions">
+                        <button
+                          type="button"
+                          className="Museum__pkgBtn"
+                          onClick={handleBookPackage}
+                        >
+                          Book This Tour ↗
+                        </button>
+
+                        <WhatsAppLink
+                          className="Museum__pkgBtn Museum__pkgBtn--wa"
+                          message={`Hello Bhitarkanika Boat Booking! I'm interested in the "${pkg.title}". Please share availability and pricing.`}
+                        >
+                          <WaIcon /> Ask on WhatsApp
+                        </WhatsAppLink>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -257,20 +398,28 @@ const Museum = () => {
 
               <div className="Museum__actionBanner">
                 <div>
-                  <h3>Plan Your Museum Visit with Bhitarkanika Boat Booking</h3>
+                  <h3>
+                    Plan Your Museum Visit with Bhitarkanika Boat Booking
+                  </h3>
                   <p>
-                    Pre-reserve complete boat cruise transfers from Khola Jetty to Dangmal
-                    Island with included museum orientation and guided nature walks.
+                    Pre-reserve 18-seater boat cruise transfers from Khola Jetty
+                    to Dangmal Island with included museum orientation and
+                    guided nature walks (Oct – Feb).
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  className="Museum__btnPrimary"
-                  onClick={() => handleTabChange("book-visit")}
-                >
-                  Reserve Museum Tour ↗
-                </button>
+                <div className="Museum__bannerActions">
+                  <button
+                    type="button"
+                    className="Museum__btnPrimary"
+                    onClick={() => handleTabChange("book-visit")}
+                  >
+                    Reserve Museum Tour ↗
+                  </button>
+                  <WhatsAppLink className="Museum__btnWhatsApp">
+                    <WaIcon /> Chat on WhatsApp
+                  </WhatsAppLink>
+                </div>
               </div>
             </div>
           )}
@@ -280,7 +429,7 @@ const Museum = () => {
             <div className="Museum__viewPane">
               <div className="Museum__eyebrow">
                 <span className="Museum__eyebrowLine" />
-                <span>EXHIBIT HIGHLIGHTS & VISITATION PROTOCOLS</span>
+                <span>EXHIBIT HIGHLIGHTS &amp; VISITATION PROTOCOLS</span>
               </div>
 
               <h1 className="Museum__pageTitle">
@@ -289,7 +438,8 @@ const Museum = () => {
 
               <p className="Museum__lead">
                 Prepare your itinerary with updated guidelines on gallery sections,
-                opening schedules, conservation archives, and transportation logistics.
+                opening schedules, conservation archives, and transportation
+                logistics.
               </p>
 
               <div className="Museum__planAccordion">
@@ -309,10 +459,10 @@ const Museum = () => {
                         className="Museum__planTrigger"
                         onClick={() => setFaqIndex(isOpen ? -1 : index)}
                       >
-                        <span>
-                          {String(index + 1).padStart(2, "0")}. {item.q}
+                        <span className="Museum__planIndex">
+                          {String(index + 1).padStart(2, "0")}
                         </span>
-
+                        <span className="Museum__planQuestion">{item.q}</span>
                         <span className="Museum__planToggle">
                           {isOpen ? "−" : "+"}
                         </span>
@@ -327,35 +477,40 @@ const Museum = () => {
               </div>
 
               <div className="Museum__routeBox">
-                <h3>Key Galleries & Visitor Directives</h3>
+                <h3>Key Galleries &amp; Visitor Directives</h3>
 
                 <ul>
                   <li>
-                    <strong>Osteology & Anatomy Wing:</strong> Displays real skull fragments,
-                    egg incubation models, and biological measurements explaining reptile longevity.
+                    <strong>Osteology &amp; Anatomy Wing:</strong> Displays real
+                    skull fragments, egg incubation models, and biological
+                    measurements explaining reptile longevity.
                   </li>
 
                   <li>
-                    <strong>Marine & Mangrove Herbarium:</strong> Preserved samples of rare
-                    medicinal mangrove plants, climbing ferns, and estuarine grasses.
+                    <strong>Marine &amp; Mangrove Herbarium:</strong> Preserved
+                    samples of rare medicinal mangrove plants, climbing ferns, and
+                    estuarine grasses.
                   </li>
 
                   <li>
-                    <strong>Kanika Royal Heritage Collection:</strong> Artifacts, antique maps,
-                    and hunting memorabilia documenting the delta's human and feudal history.
+                    <strong>Kanika Royal Heritage Collection:</strong> Artifacts,
+                    antique maps, and hunting memorabilia documenting the delta's
+                    human and feudal history.
                   </li>
 
                   <li>
-                    <strong>Visitor Etiquette:</strong> Touching glass display cases and
-                    fragile biological specimens is strictly prohibited. School groups must
-                    remain accompanied by designated group supervisors.
+                    <strong>Visitor Etiquette:</strong> Touching glass display
+                    cases and fragile biological specimens is strictly
+                    prohibited. School groups must remain accompanied by
+                    designated group supervisors.
                   </li>
                 </ul>
 
                 <p className="Museum__routeNote">
-                  <strong>Seasonal Advisory:</strong> The museum and surrounding core areas
-                  remain closed from <strong>May 1 to July 31</strong> each year for the
-                  crocodile nesting cycle. Plan trips during the winter window for ideal conditions.
+                  <strong>Seasonal Advisory:</strong> The museum and surrounding
+                  core areas remain closed from <strong>May 1 to July 31</strong>{" "}
+                  each year for the crocodile nesting cycle. Plan trips during
+                  the best season (Oct – Feb) for ideal conditions.
                 </p>
               </div>
 
@@ -363,18 +518,27 @@ const Museum = () => {
                 <div>
                   <h3>Arranging an Educational or Institutional Tour?</h3>
                   <p>
-                    Contact Bhitarkanika Boat Booking for chartered student group cruises,
-                    curated scientific walkthroughs, and audio-visual hall bookings.
+                    Contact Bhitarkanika Boat Booking for 18-seater group
+                    cruises, curated scientific walkthroughs, and audio-visual
+                    hall bookings.
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  className="Museum__btnPrimary"
-                  onClick={() => handleTabChange("book-visit")}
-                >
-                  Inquire for School & Research Groups ↗
-                </button>
+                <div className="Museum__bannerActions">
+                  <button
+                    type="button"
+                    className="Museum__btnPrimary"
+                    onClick={() => handleTabChange("book-visit")}
+                  >
+                    Inquire for School &amp; Research Groups ↗
+                  </button>
+                  <WhatsAppLink
+                    className="Museum__btnWhatsApp"
+                    message="Hello Bhitarkanika Boat Booking! I have a question about a museum group visit and timing."
+                  >
+                    <WaIcon /> Chat on WhatsApp
+                  </WhatsAppLink>
+                </div>
               </div>
             </div>
           )}
@@ -384,17 +548,18 @@ const Museum = () => {
             <div className="Museum__viewPane">
               <div className="Museum__eyebrow">
                 <span className="Museum__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • EXPEDITION REGISTRATION</span>
+                <span>BHITARKANIKA BOAT BOOKING • EXPEDITION REGISTRATION</span>
               </div>
 
               <h1 className="Museum__pageTitle">
-                Reserve Your Guided <span>Museum & Safari Experience.</span>
+                Reserve Your Guided <span>Museum &amp; Safari Experience.</span>
               </h1>
 
               <p className="Museum__lead">
-                Submit your expected travel dates and party details. Bhitarakanika Boat
-                Service will coordinate your boat transfers from Khola Jetty, organize
-                Forest Department permits, and reserve your guided museum tour.
+                Submit your expected travel dates and party details.
+                Bhitarkanika Boat Booking will coordinate your 18-seater boat
+                transfers from Khola Jetty, organize Forest Department permits,
+                and reserve your guided museum tour.
               </p>
 
               <EnquireNow isInline={true} />
@@ -406,7 +571,7 @@ const Museum = () => {
             <div className="Museum__viewPane">
               <div className="Museum__eyebrow">
                 <span className="Museum__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • ARCHIVE GALLERY</span>
+                <span>BHITARKANIKA BOAT BOOKING • ARCHIVE GALLERY</span>
               </div>
 
               <h1 className="Museum__pageTitle">
@@ -415,7 +580,8 @@ const Museum = () => {
 
               <p className="Museum__lead">
                 Browse archival displays, skeletal exhibits, and interpretive
-                halls from Dangmal. Click any image to view details in full screen.
+                halls from Dangmal. Click any image to view details in full
+                screen.
               </p>
 
               <div className="Museum__galleryPageGrid">
@@ -435,7 +601,7 @@ const Museum = () => {
                         {img.title}
                       </span>
                       <span className="Museum__galleryLocation">
-                        <span aria-hidden="true">📍</span> {img.location}
+                        <Icon name="pin" /> {img.location}
                       </span>
                     </span>
                   </button>
@@ -477,7 +643,7 @@ const Museum = () => {
             </nav>
           </div>
 
-          {/* SUPPORT CARD */}
+          {/* SUPPORT CARD → WHATSAPP */}
           <div className="Museum__supportCard">
             <div className="Museum__supportIcon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
@@ -492,23 +658,28 @@ const Museum = () => {
             </div>
 
             <div className="Museum__supportHeading">
-              <span>Bhitarkanika Boat Booking</span>
+              <span>BHITARKANIKA BOAT BOOKING</span>
               <h3>Need Visit Guidance?</h3>
             </div>
 
             <p>
-              Tidal levels govern boat transfer schedules to Dangmal Island.
-              Connect directly with our dock desk for daily timetables and naturalist bookings.
+              Tidal levels govern 18-seater boat transfer schedules to Dangmal
+              Island. Connect directly with our dock desk for daily timetables and
+              naturalist bookings.
             </p>
 
-            <button
-              type="button"
-              className="Museum__supportLink"
-              onClick={() => handleTabChange("book-visit")}
-            >
-              <span>Connect with Jetty Desk</span>
-              <span aria-hidden="true">↗</span>
-            </button>
+            <WhatsAppLink className="Museum__supportWa">
+              <span className="Museum__waBadge">
+                <WaIcon />
+              </span>
+              <span className="Museum__waText">
+                <strong>Connect with Jetty Desk</strong>
+                <small>Chat on WhatsApp · {WHATSAPP_DISPLAY}</small>
+              </span>
+              <span className="Museum__waArrow" aria-hidden="true">
+                ↗
+              </span>
+            </WhatsAppLink>
           </div>
 
           {/* QUICK LINKS */}
@@ -521,7 +692,9 @@ const Museum = () => {
             <div className="Museum__downloadGrid">
               <button
                 type="button"
-                className={activeTab === "museum-overview" ? "is-active-btn" : ""}
+                className={
+                  activeTab === "museum-overview" ? "is-active-btn" : ""
+                }
                 onClick={() => handleTabChange("museum-overview")}
               >
                 <span className="Museum__downloadIcon">01</span>
@@ -549,20 +722,31 @@ const Museum = () => {
             </div>
 
             <div className="Museum__contactInfo">
-              <span className="Museum__contactInfoIcon" aria-hidden="true">
-                📍
+              <span className="Museum__contactInfoIcon">
+                <Icon name="pin" />
               </span>
               <div>
-                <strong>Primary Jetty & Booking Counter</strong>
+                <strong>Primary Jetty &amp; Booking Counter</strong>
                 <p>
-                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha 754225
+                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha
+                  754225
                 </p>
               </div>
             </div>
 
             <div className="Museum__contactInfo">
-              <span className="Museum__contactInfoIcon" aria-hidden="true">
-                ✉
+              <span className="Museum__contactInfoIcon Museum__contactInfoIcon--wa">
+                <WaIcon />
+              </span>
+              <div>
+                <strong>Boat Service WhatsApp</strong>
+                <WhatsAppLink>{WHATSAPP_DISPLAY}</WhatsAppLink>
+              </div>
+            </div>
+
+            <div className="Museum__contactInfo">
+              <span className="Museum__contactInfoIcon">
+                <Icon name="mail" />
               </span>
               <div>
                 <strong>Official Tour Inquiries</strong>
@@ -573,11 +757,11 @@ const Museum = () => {
             </div>
 
             <div className="Museum__contactInfo">
-              <span className="Museum__contactInfoIcon" aria-hidden="true">
-                🕒
+              <span className="Museum__contactInfoIcon">
+                <Icon name="clock" />
               </span>
               <div>
-                <strong>Museum & Gate Operating Hours</strong>
+                <strong>Museum &amp; Gate Operating Hours</strong>
                 <p>7:00 AM to 5:00 PM (Sunset Closure Strictly Enforced)</p>
               </div>
             </div>
@@ -616,7 +800,9 @@ const Museum = () => {
               <div>
                 <span>{galleryImages[activeImage].category}</span>
                 <h3>{galleryImages[activeImage].title}</h3>
-                <small>📍 {galleryImages[activeImage].location}</small>
+                <small>
+                  <Icon name="pin" /> {galleryImages[activeImage].location}
+                </small>
               </div>
 
               <span className="Museum__lightboxCount">
@@ -638,6 +824,13 @@ const Museum = () => {
               >
                 ← Previous
               </button>
+
+              <WhatsAppLink
+                className="Museum__lightboxWa"
+                message={`Hello Bhitarkanika Boat Booking! I liked "${galleryImages[activeImage].title}" (${galleryImages[activeImage].location}). Can I book a tour to this area?`}
+              >
+                <WaIcon /> Book this area
+              </WhatsAppLink>
 
               <button
                 type="button"

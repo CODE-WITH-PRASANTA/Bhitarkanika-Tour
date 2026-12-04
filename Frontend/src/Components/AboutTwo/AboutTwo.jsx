@@ -139,13 +139,7 @@ const AboutTwo = () => {
 
           <div className="AboutTwo__actions">
 
-            <Link
-              to="/services/boat-safari"
-              className="AboutTwo__button AboutTwo__button--primary"
-            >
-              Explore Boat Safari <span>↗</span>
-            </Link>
-
+           
             <Link
               to="/gallery"
               className="AboutTwo__button AboutTwo__button--secondary"

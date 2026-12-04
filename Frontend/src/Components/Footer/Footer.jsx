@@ -5,6 +5,7 @@ import {
   Phone,
   CalendarDays,
   ArrowRight,
+  ArrowUpRight,
 } from "lucide-react";
 
 import {
@@ -13,6 +14,7 @@ import {
   FaInstagram,
   FaWhatsapp,
   FaLinkedinIn,
+  FaYoutube,
 } from "react-icons/fa";
 
 import { Link, useLocation } from "react-router-dom";
@@ -25,6 +27,7 @@ import "./Footer.css";
 // ============================================
 
 const BRAND_NAME = "Bhitarkanika Boat Service";
+
 const BRAND_TAGLINE =
   "Authorised mangrove boat safaris · Kendrapara, Odisha";
 
@@ -46,32 +49,17 @@ const WHATSAPP_URL = `https://wa.me/918328982394?text=${encodeURIComponent(
 
 const footerServices = [
   { title: "Boat Booking", path: "/services/boat-service" },
-  {
-    title: "Migratory Birds Point",
-    path: "/services/migratory-birds-point",
-  },
-  {
-    title: "Saltwater Crocodiles",
-    path: "/services/saltwater-crocodiles",
-  },
+  { title: "Migratory Birds Point", path: "/services/migratory-birds-point" },
+  { title: "Saltwater Crocodiles", path: "/services/saltwater-crocodiles" },
   { title: "Mangrove Forests", path: "/services/mangrove-forests" },
   { title: "Sky Walk", path: "/services/sky-walk" },
   { title: "Deer Park", path: "/services/deer" },
-  {
-    title: "White Crocodile (Gori)",
-    path: "/services/white-crocodile",
-  },
+  { title: "White Crocodile (Gori)", path: "/services/white-crocodile" },
   { title: "Jungle Trekking", path: "/services/jungle-trekking" },
   { title: "Museum", path: "/services/museum" },
-  {
-    title: "EV Vehicle Service",
-    path: "/services/ev-vehicle-service",
-  },
+  { title: "EV Vehicle Service", path: "/services/ev-vehicle-service" },
   { title: "Narrow Creek", path: "/services/narrow-creek" },
-  {
-    title: "Olive Ridley Turtles",
-    path: "/services/olive-ridley-turtles",
-  },
+  { title: "Olive Ridley Turtles", path: "/services/olive-ridley-turtles" },
   { title: "Sea Food Corner", path: "/services/sea-food" },
   { title: "Hunting Tower", path: "/services/hunting-tower" },
 ];
@@ -142,16 +130,46 @@ const socialLinks = [
     icon: <FaInstagram />,
   },
   {
-    label: "Justdial",
-    href: "https://www.justdial.com/",
-    className: "footer-social-justdial",
-    icon: <span className="footer-justdial-logo">JD</span>,
+    label: "YouTube",
+    href: "https://www.youtube.com/",
+    className: "footer-social-youtube",
+    icon: <FaYoutube />,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/",
     className: "footer-social-linkedin",
     icon: <FaLinkedinIn />,
+  },
+];
+
+// ============================================
+// CONTACT INFORMATION
+// ============================================
+
+const contactDetails = [
+  {
+    label: "OUR LOCATION",
+    title: "Visit Our Location",
+    value: ADDRESS,
+    icon: <MapPin size={23} strokeWidth={1.8} />,
+    type: "location",
+  },
+  {
+    label: "EMAIL ADDRESS",
+    title: "Send Us an Email",
+    value: EMAIL,
+    href: `mailto:${EMAIL}`,
+    icon: <Mail size={23} strokeWidth={1.8} />,
+    type: "email",
+  },
+  {
+    label: "PHONE NUMBER",
+    title: "Talk to Our Team",
+    value: PHONE_DISPLAY,
+    href: `tel:${PHONE_TEL}`,
+    icon: <Phone size={23} strokeWidth={1.8} />,
+    type: "phone",
   },
 ];
 
@@ -171,73 +189,88 @@ const Footer = () => {
 
   return (
     <footer className="footer">
-
-      {/* TOP CONTACT BAR */}
+      {/* =====================================
+          PREMIUM TOP CONTACT SECTION
+      ===================================== */}
 
       <div className="footer-contact-bar">
-        <div className="footer-container footer-contact-container">
+        <div className="footer-container">
+          <div className="footer-contact-top">
+            {/* BRAND */}
 
-          <Link
-            to="/"
-            onClick={handleLinkClick}
-            className="footer-brand"
-            aria-label={`${BRAND_NAME} home`}
-          >
-            <img
-              src={logo}
-              alt={`${BRAND_NAME} logo`}
-              className="footer-logo"
-            />
+            <Link
+              to="/"
+              onClick={handleLinkClick}
+              className="footer-brand"
+              aria-label={`${BRAND_NAME} home`}
+            >
+              <div className="footer-logo-wrap">
+                <img
+                  src={logo}
+                  alt={`${BRAND_NAME} logo`}
+                  className="footer-logo"
+                />
+              </div>
 
-            <span className="footer-brand-text">
-              <strong>{BRAND_NAME}</strong>
-              <small>{BRAND_TAGLINE}</small>
-            </span>
-          </Link>
+              <div className="footer-brand-text">
+                <span className="footer-brand-tag">
+                  EXPLORE NATURE
+                </span>
 
-          <div className="footer-contact-item">
-            <div className="footer-contact-icon">
-              <MapPin size={20} />
-            </div>
+                <strong>{BRAND_NAME}</strong>
 
-            <div className="footer-contact-content">
-              <span className="footer-label">Location</span>
-              <p>{ADDRESS}</p>
+                <small>{BRAND_TAGLINE}</small>
+              </div>
+            </Link>
+
+            {/* CONTACT INFORMATION */}
+
+            <div className="footer-contact-details">
+              {contactDetails.map((item) => (
+                <div
+                  className={`footer-contact-item footer-contact-${item.type}`}
+                  key={item.type}
+                >
+                  <div className="footer-contact-icon">
+                    {item.icon}
+                  </div>
+
+                  <div className="footer-contact-content">
+                    <span className="footer-label">
+                      {item.label}
+                    </span>
+
+                    <strong className="footer-contact-title">
+                      {item.title}
+                    </strong>
+
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="footer-contact-value"
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <p className="footer-contact-value">
+                        {item.value}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-
-          <div className="footer-contact-item">
-            <div className="footer-contact-icon">
-              <Mail size={20} />
-            </div>
-
-            <div className="footer-contact-content">
-              <span className="footer-label">Email Us</span>
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            </div>
-          </div>
-
-          <div className="footer-contact-item">
-            <div className="footer-contact-icon">
-              <Phone size={20} />
-            </div>
-
-            <div className="footer-contact-content">
-              <span className="footer-label">Call Us</span>
-              <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
-            </div>
-          </div>
-
         </div>
       </div>
 
-      {/* MAIN FOOTER */}
+      {/* =====================================
+          MAIN FOOTER
+      ===================================== */}
 
       <div className="footer-main">
         <div className="footer-container">
-
           <div className="footer-content-grid">
-
             {/* SERVICES */}
 
             <div className="footer-column footer-services">
@@ -322,11 +355,11 @@ const Footer = () => {
                 onClick={handleLinkClick}
                 className="footer-posts-all"
               >
-                View all posts <ArrowRight size={13} />
+                View all posts <ArrowRight size={14} />
               </Link>
             </div>
 
-            {/* QUICK LINKS AND SOCIAL */}
+            {/* QUICK LINKS */}
 
             <div className="footer-column footer-quick">
               <h3 className="footer-heading">
@@ -377,7 +410,6 @@ const Footer = () => {
                 </div>
               </div>
             </div>
-
           </div>
 
           {/* COPYRIGHT */}
@@ -396,10 +428,10 @@ const Footer = () => {
                 rel="noopener noreferrer"
               >
                 PR WEBSTOCK
+                <ArrowUpRight size={13} />
               </a>
             </p>
           </div>
-
         </div>
       </div>
     </footer>

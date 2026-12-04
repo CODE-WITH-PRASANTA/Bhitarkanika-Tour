@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./Deer.css";
 import EnquireNow from "../../Components/EnquireNow/EnquireNow";
+
 import deerImgOne from "../../assets/deer-1.png";
 import deerImgTwo from "../../assets/deer-2.png";
 import deerImgThree from "../../assets/deer-3.png";
@@ -12,7 +13,7 @@ import deerImgSix from "../../assets/deer-6.png";
 // WHATSAPP SETTINGS
 // ============================================
 
-const WHATSAPP_NUMBER = "918328982394"; // country code + number, digits only
+const WHATSAPP_NUMBER = "918328982394";
 const WHATSAPP_DISPLAY = "+91 83289 82394";
 const GENERAL_MESSAGE =
   "Hello Bhitarkanika Boat Booking! I would like to know about spotted deer safari availability and today's tide timings.";
@@ -21,24 +22,8 @@ const whatsappLink = (message) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 // ============================================
-// SMALL HELPERS
+// ICONS
 // ============================================
-
-const todayISO = () => {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-};
-
-const formatDate = (iso) => {
-  if (!iso) return "Not selected";
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-};
 
 const ICONS = {
   pin: (
@@ -85,7 +70,12 @@ const Icon = ({ name }) => (
 );
 
 const WaIcon = () => (
-  <svg className="Deer__waIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg
+    className="Deer__waIcon"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
     <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.74 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.43-8.43zM12.05 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
   </svg>
 );
@@ -152,30 +142,10 @@ const navTabs = [
 ];
 
 const heroStats = [
-  { value: "Axis axis", label: "Spotted deer (Chital)" },
-  { value: "6:30 – 9:30", label: "Best morning window" },
-  { value: "Oct – Mar", label: "Best safari season" },
-  { value: "3.5 – 4 hrs", label: "Standard safari" },
-];
-
-const GATE_OPTIONS = [
-  "Khola Gate (Direct to Dangmal Deer Glades)",
-  "Gupti Gate (Estuary & Coastal Islands)",
-  "Chandbali Ghat (River Approach)",
-];
-
-const GUEST_OPTIONS = [
-  "1–4 Persons (Private Small Boat)",
-  "5–8 Persons (Standard Safari Vessel)",
-  "9–14 Persons (Large Group Cruiser)",
-  "15+ Persons (Corporate / School Tour)",
-];
-
-const SERVICE_OPTIONS = [
-  "Morning Wildlife & Deer Safari (4 hrs) — Peak Activity Window",
-  "Afternoon Glade Safari (3 hrs)",
-  "Full Day Wildlife & Canopy Skywalk Combo (6 hrs)",
-  "Wildlife Photography Low-Speed Private Charter",
+  { value: "Axis axis", label: "Spotted Deer (Chital)" },
+  { value: "3 – 3.5 hrs", label: "Safari Slot" },
+  { value: "Oct – Feb", label: "Best Safari Season" },
+  { value: "18 Seater", label: "Authorized Boats" },
 ];
 
 const safariPackages = [
@@ -183,34 +153,28 @@ const safariPackages = [
     tag: "MOST POPULAR",
     title: "Dangmal Meadow & Creek Deer Safari",
     route: "Khola Jetty → Dangmal Forest Glades → Watchtower Meadow → Return",
-    duration: "3.5 to 4 Hours",
+    duration: "3 to 3.5 Hours",
     highlights:
       "Large herds of Spotted Deer (Chital) grazing in natural forest glades, water monitors, and estuarine creek cruising.",
-    capacity: "Authorized Motor Cruisers (Up to 8 / 14 / 20 Seats)",
-    gate: GATE_OPTIONS[0],
-    service: SERVICE_OPTIONS[0],
+    capacity: "18 Seater Authorized Boat",
   },
   {
     tag: "HERBIVORE TRAIL",
     title: "Dangmal Nature Walk & Deer Glade Trail",
     route: "Khola Ghat → Dangmal Jetty → Elevated Forest Boardwalk → Deer Enclosure",
-    duration: "4 to 5 Hours",
+    duration: "3 to 3.5 Hours",
     highlights:
       "Guided walk along the elevated wooden trail through dense mangroves into open pastures where spotted deer congregate.",
-    capacity: "Eco-Boat Transfer + Certified Forest Naturalist",
-    gate: GATE_OPTIONS[0],
-    service: SERVICE_OPTIONS[2],
+    capacity: "18 Seater Eco-Boat + Certified Forest Naturalist",
   },
   {
     tag: "FULL SANCTUARY TRAIL",
     title: "Extended Delta & Core Habitat Expedition",
-    route: "Gupti Gate → Coastal Creek Passages → Habalikhati Forest Meadows",
+    route: "Jaynagar Jetty → Coastal Creek Passages → Habalikhati Forest Meadows",
     duration: "Full Day / 6–7 Hours (Tide Synchronized)",
     highlights:
       "Tracking coastal herds of spotted deer, wild boars, Brahminy kites, and coastal mangrove ecology.",
-    capacity: "High-Stability Safari Cruiser (Up to 10–12 Guests)",
-    gate: GATE_OPTIONS[1],
-    service: SERVICE_OPTIONS[2],
+    capacity: "18 Seater High-Stability Safari Cruiser",
   },
 ];
 
@@ -233,37 +197,9 @@ const deerFAQs = [
   },
   {
     q: "What are the optimal hours for spotting deer?",
-    a: "Early morning hours (6:30 AM – 9:30 AM) and late afternoons (3:00 PM – 5:00 PM) are best. During midday heat, herds retreat into the cool, shady canopy of Sundari and mangrove groves.",
+    a: "Early morning hours (6:30 AM – 9:30 AM) and late afternoons (3:00 PM – 5:00 PM) during the October to February season are best. During midday heat, herds retreat into the cool, shady canopy of Sundari and mangrove groves.",
   },
 ];
-
-const INITIAL_FORM = {
-  name: "",
-  email: "",
-  phone: "",
-  homeTown: "",
-  travelDate: "",
-  entryGate: GATE_OPTIONS[0],
-  guests: GUEST_OPTIONS[0],
-  service: SERVICE_OPTIONS[0],
-  notes: "",
-};
-
-const buildBookingMessage = (d) =>
-  [
-    "Hello Bhitarkanika Boat Booking! I would like to book a spotted deer safari.",
-    "",
-    `Name: ${d.name}`,
-    `Mobile: ${d.phone}`,
-    d.homeTown ? `Home Town: ${d.homeTown}` : null,
-    `Email: ${d.email}`,
-    `Safari date: ${formatDate(d.travelDate)}`,
-    `Service: ${d.service}`,
-    `Passengers: ${d.guests}`,
-    d.notes ? `Notes: ${d.notes}` : null,
-  ]
-    .filter((line) => line !== null)
-    .join("\n");
 
 // ============================================
 // COMPONENT
@@ -273,8 +209,6 @@ const Deer = () => {
   const [activeTab, setActiveTab] = useState("deer-safari");
   const [activeImage, setActiveImage] = useState(null);
   const [faqIndex, setFaqIndex] = useState(0);
-  const [form, setForm] = useState(INITIAL_FORM);
-  const [submitted, setSubmitted] = useState(null); // holds the sent form data
 
   const scrollToTop = () => {
     document.getElementById("spotted-deer")?.scrollIntoView({
@@ -286,34 +220,13 @@ const Deer = () => {
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
     if (tabId === "ecology-guide") setFaqIndex(0);
-    if (tabId === "book-safari") setSubmitted(null);
     scrollToTop();
   };
 
-  // "Book" button on a package card: open the form with that package filled in
-  const handleBookPackage = (pkg) => {
-    setForm((prev) => ({ ...prev, entryGate: pkg.gate, service: pkg.service }));
+  const handleBookPackage = () => {
     handleTabChange("book-safari");
   };
 
-  const updateField = (event) => {
-    const { name, value } = event.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    // TODO: also send `form` to your backend / email service here.
-    setSubmitted({ ...form });
-    scrollToTop();
-  };
-
-  const handleNewRequest = () => {
-    setForm(INITIAL_FORM);
-    setSubmitted(null);
-  };
-
-  // Lightbox: keyboard + scroll lock
   useEffect(() => {
     if (activeImage === null) return undefined;
 
@@ -324,7 +237,8 @@ const Deer = () => {
       }
       if (event.key === "ArrowLeft") {
         setActiveImage(
-          (current) => (current - 1 + galleryImages.length) % galleryImages.length
+          (current) =>
+            (current - 1 + galleryImages.length) % galleryImages.length
         );
       }
     };
@@ -348,7 +262,7 @@ const Deer = () => {
             <div className="Deer__viewPane">
               <div className="Deer__eyebrow">
                 <span className="Deer__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • WILDLIFE EXPEDITIONS</span>
+                <span>BHITARKANIKA BOAT BOOKING • WILDLIFE EXPEDITIONS</span>
               </div>
 
               <h1 className="Deer__pageTitle">
@@ -357,7 +271,7 @@ const Deer = () => {
               </h1>
 
               <p className="Deer__lead">
-                Traverse tidal riverways aboard authorized motor cruisers by
+                Traverse tidal riverways aboard authorized 18-seater cruisers by
                 Bhitarkanika Boat Booking to explore the grassy savannahs and
                 elevated forest islands of Dangmal. Witness hundreds of graceful
                 Spotted Deer (Chital) browsing peacefully along mangrove fringes
@@ -372,13 +286,13 @@ const Deer = () => {
                 />
 
                 <span className="Deer__heroChip">
-                  <Icon name="pin" /> Khola · Gupti · Chandbali
+                  <Icon name="pin" /> Khola · Chandbali
                 </span>
 
                 <figcaption className="Deer__heroCaption">
                   <span className="Deer__heroCaptionDot" />
                   <span>
-                    Bhitarkanika Boat Booking • Forest Wildlife Safaris &
+                    Bhitarkanika Boat Booking • 18-Seater Wildlife Safaris &amp;
                     Eco-Guided Trails
                   </span>
                 </figcaption>
@@ -406,10 +320,11 @@ const Deer = () => {
 
                 <div className="Deer__specBox">
                   <span className="Deer__specNum">02</span>
-                  <h3>Dawn & Dusk Glades</h3>
+                  <h3>Dawn &amp; Dusk Glades</h3>
                   <p>
-                    Departures synchronized with prime grazing hours when stags
-                    with majestic antlers lead herds into open sunlight.
+                    Departures synchronized with prime grazing hours (3 to 3.5
+                    hrs slots) when stags with majestic antlers lead herds into
+                    open sunlight.
                   </p>
                 </div>
 
@@ -417,8 +332,9 @@ const Deer = () => {
                   <span className="Deer__specNum">03</span>
                   <h3>Safe Forest Trails</h3>
                   <p>
-                    Combine river cruising with elevated wooden boardwalk walks
-                    around Dangmal for close wildlife observation.
+                    Combine 18-seater river cruising with elevated wooden
+                    boardwalk walks around Dangmal for close wildlife
+                    observation.
                   </p>
                 </div>
               </div>
@@ -427,7 +343,7 @@ const Deer = () => {
               <div className="Deer__packageSection">
                 <div className="Deer__subHeader">
                   <span>CURATED FIELD ITINERARIES</span>
-                  <h2>Popular Wildlife & Deer Safari Routes</h2>
+                  <h2>Popular Wildlife &amp; Deer Safari Routes</h2>
                 </div>
 
                 <div className="Deer__packageGrid">
@@ -454,7 +370,7 @@ const Deer = () => {
                         <button
                           type="button"
                           className="Deer__pkgBtn"
-                          onClick={() => handleBookPackage(pkg)}
+                          onClick={handleBookPackage}
                         >
                           Book This Safari ↗
                         </button>
@@ -473,11 +389,13 @@ const Deer = () => {
 
               <div className="Deer__actionBanner">
                 <div>
-                  <h3>Ready to Spot Herds of Chital with Bhitarkanika Boat Booking?</h3>
+                  <h3>
+                    Ready to Spot Herds of Chital with Bhitarkanika Boat Booking?
+                  </h3>
                   <p>
-                    Reserve private or shared safari boats with forest permits
-                    and certified naturalists for seamless wildlife exploration
-                    in Bhitarkanika.
+                    Reserve 18-seater safari boats with forest permits and
+                    certified naturalists for seamless wildlife exploration in
+                    Bhitarkanika (Oct – Feb).
                   </p>
                 </div>
 
@@ -502,7 +420,7 @@ const Deer = () => {
             <div className="Deer__viewPane">
               <div className="Deer__eyebrow">
                 <span className="Deer__eyebrowLine" />
-                <span>SPECIES ECOLOGY & SANCTUARY GUIDELINES</span>
+                <span>SPECIES ECOLOGY &amp; SANCTUARY GUIDELINES</span>
               </div>
 
               <h1 className="Deer__pageTitle">
@@ -546,7 +464,7 @@ const Deer = () => {
               </div>
 
               <div className="Deer__routeBox">
-                <h3>Prime Sighting Sectors & Trail Etiquette</h3>
+                <h3>Prime Sighting Sectors &amp; Trail Etiquette</h3>
 
                 <ul>
                   <li>
@@ -582,9 +500,9 @@ const Deer = () => {
                 <div>
                   <h3>Planning a Group or Family Wildlife Tour?</h3>
                   <p>
-                    Connect with our jetty operations desk at Bhitarakanika Boat
-                    Service for custom multi-hour itineraries, boat sizing, and
-                    eco-guide support.
+                    Connect with our jetty operations desk at Bhitarkanika Boat
+                    Booking for custom multi-hour itineraries, 18-seater boat
+                    sizing, and eco-guide support.
                   </p>
                 </div>
 
@@ -612,7 +530,7 @@ const Deer = () => {
             <div className="Deer__viewPane">
               <div className="Deer__eyebrow">
                 <span className="Deer__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • EXPEDITION REGISTRATION</span>
+                <span>BHITARKANIKA BOAT BOOKING • EXPEDITION REGISTRATION</span>
               </div>
 
               <h1 className="Deer__pageTitle">
@@ -620,8 +538,8 @@ const Deer = () => {
               </h1>
 
               <p className="Deer__lead">
-                Submit your travel schedule and passenger details. Bhitarakanika
-                Boat Service will verify vessel availability, handle Forest
+                Submit your travel schedule and passenger details. Bhitarkanika
+                Boat Booking will verify vessel availability, handle Forest
                 Department entry permits, assign an eco-guide, and confirm your
                 tour on WhatsApp.
               </p>
@@ -635,7 +553,7 @@ const Deer = () => {
             <div className="Deer__viewPane">
               <div className="Deer__eyebrow">
                 <span className="Deer__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • FIELD GALLERY</span>
+                <span>BHITARKANIKA BOAT BOOKING • FIELD GALLERY</span>
               </div>
 
               <h1 className="Deer__pageTitle">
@@ -682,7 +600,10 @@ const Deer = () => {
               <h2>Explore Safari Desk</h2>
             </div>
 
-            <nav className="Deer__serviceNav" aria-label="Explore spotted deer services">
+            <nav
+              className="Deer__serviceNav"
+              aria-label="Explore spotted deer services"
+            >
               {navTabs.map((tab) => {
                 const isSelected = activeTab === tab.id;
 
@@ -712,21 +633,42 @@ const Deer = () => {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                 />
-                <rect x="3.5" y="11" width="4" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-                <rect x="16.5" y="11" width="4" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-                <path d="M18 18c0 2-2 3-5 3h-1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <rect
+                  x="3.5"
+                  y="11"
+                  width="4"
+                  height="7"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <rect
+                  x="16.5"
+                  y="11"
+                  width="4"
+                  height="7"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="M18 18c0 2-2 3-5 3h-1"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
               </svg>
             </div>
 
             <div className="Deer__supportHeading">
-              <span>Bhitarkanika Boat Booking</span>
+              <span>BHITARKANIKA BOAT BOOKING</span>
               <h3>Need Safari Advice?</h3>
             </div>
 
             <p>
               Deer sightings peak during morning and late afternoon grazing
               windows. Message our dock managers for today's wildlife movements,
-              boat availability and permit assistance.
+              18-seater boat availability and permit assistance.
             </p>
 
             <WhatsAppLink className="Deer__supportWa">

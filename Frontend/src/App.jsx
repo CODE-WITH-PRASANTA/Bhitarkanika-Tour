@@ -1,5 +1,5 @@
-import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import React, { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 
 import Loader from "./Components/Loader/Loader";
@@ -28,10 +28,24 @@ import NarrowCreek from "./Pages/NarrowCreek/NarrowCreek";
 import OliveRidleyTurtles from "./Pages/OliveRidleyTurtles/OliveRidleyTurtles";
 import SeaFood from "./Pages/SeaFood/SeaFood";
 import HuntingTower from "./Pages/HuntingTower/HuntingTower";
-import EnquireNow from "./Components/EnquireNow/EnquireNow";
+// import EnquireNow from "./Components/EnquireNow/EnquireNow";
 import Auth from "./Pages/Auth/Auth";
 import Profile from "./Pages/Profile/Profile";
 import ProtectedRoute from "./Components/ProtectedRoute/ProtectedRoute";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  }, [pathname]);
+
+  return null;
+};
 
 const App = () => {
   return (
@@ -40,6 +54,7 @@ const App = () => {
       <Loader />
 
       <BrowserRouter>
+        <ScrollToTop />
         <Topbar />
         <Navbar />
 
@@ -92,7 +107,7 @@ const App = () => {
 
         <Footer />
         <FloatingIcons />
-        <EnquireNow />
+        {/* <EnquireNow /> */}
       </BrowserRouter>
     </AuthProvider>
   );

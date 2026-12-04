@@ -20,37 +20,44 @@ const WHATSAPP_HREF = `https://wa.me/${CONTACT.wa}?text=${WHATSAPP_MESSAGE}`;
 /* Show the scroll-to-top button after this many px */
 const SHOW_AFTER = 300;
 
-/* Scroll progress ring: circle r=24 -> circumference */
-const RING_RADIUS = 24;
-const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
-
 /* ---------------------------------
    Icons
 --------------------------------- */
 const PhoneIcon = () => (
-  <svg className="FloatingIcons__svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.72 11.72 0 003.68.59 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.68 1 1 0 01-.24 1.02l-2.23 2.09z" />
+  <svg
+    className="FloatingIcons__svg"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
   </svg>
 );
 
 const WhatsAppIcon = () => (
-  <svg className="FloatingIcons__svg FloatingIcons__svg--wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15c-1.49 0-2.94-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.83c.01 4.54-3.69 8.23-8.22 8.23zm4.51-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.73 2.65 4.2 3.71.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.12-.22-.19-.47-.31z" />
+  <svg
+    className="FloatingIcons__svg FloatingIcons__svg--wa"
+    viewBox="0 0 32 32"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M16.002 3C8.832 3 3 8.832 3 16.002c0 2.293.6 4.53 1.738 6.498L3 29l6.678-1.752A12.94 12.94 0 0 0 16.002 29C23.17 29 29 23.17 29 16.002 29 8.832 23.17 3 16.002 3zm0 23.79a10.74 10.74 0 0 1-5.482-1.5l-.393-.234-3.963 1.04 1.058-3.863-.256-.408a10.74 10.74 0 0 1-1.652-5.823c0-5.948 4.84-10.788 10.788-10.788 2.882 0 5.59 1.123 7.628 3.162a10.72 10.72 0 0 1 3.16 7.626c0 5.948-4.84 10.788-10.788 10.788zm5.918-8.084c-.324-.162-1.918-.946-2.215-1.054-.297-.108-.513-.162-.73.162-.216.324-.837 1.054-1.026 1.27-.189.216-.378.243-.702.081-.324-.162-1.368-.504-2.606-1.608-.963-.86-1.614-1.922-1.803-2.246-.189-.324-.02-.499.142-.66.146-.146.324-.378.486-.567.162-.189.216-.324.324-.54.108-.216.054-.405-.027-.567-.081-.162-.73-1.756-1-2.404-.263-.632-.53-.546-.73-.556l-.622-.011c-.216 0-.567.081-.864.405-.297.324-1.134 1.108-1.134 2.702 0 1.594 1.161 3.134 1.323 3.35.162.216 2.285 3.49 5.535 4.893.773.334 1.377.533 1.848.682.777.247 1.484.212 2.043.129.623-.093 1.918-.784 2.188-1.541.27-.757.27-1.406.189-1.541-.081-.135-.297-.216-.621-.378z" />
   </svg>
 );
 
 const ArrowUpIcon = () => (
   <svg
-    className="FloatingIcons__svg"
+    className="FloatingIcons__svg FloatingIcons__svg--arrow"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.5"
+    strokeWidth="2.6"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
   >
-    <polyline points="18 15 12 9 6 15" />
+    <line x1="12" y1="19" x2="12" y2="5" />
+    <polyline points="5 12 12 5 19 12" />
   </svg>
 );
 
@@ -108,7 +115,6 @@ const getScrolledElements = (preferred) => {
 --------------------------------- */
 const FloatingIcons = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [progress, setProgress] = useState(0);
 
   /* The element that is actually scrolling (null = window) */
   const scrollerRef = useRef(null);
@@ -116,15 +122,14 @@ const FloatingIcons = () => {
   /* Running scroll-to-top animation (frame id + cleanup) */
   const animRef = useRef({ frame: 0, stop: null });
 
-  /* Scroll visibility + progress (works for window AND inner containers) */
+  /* Scroll visibility (works for window AND inner containers) */
   useEffect(() => {
     let frame = 0;
 
     const update = () => {
       frame = 0;
-      const { top, max } = getMetrics(scrollerRef.current);
+      const { top } = getMetrics(scrollerRef.current);
       setShowScrollTop(top > SHOW_AFTER);
-      setProgress(max > 0 ? Math.min(1, Math.max(0, top / max)) : 0);
     };
 
     const schedule = () => {
@@ -250,7 +255,7 @@ const FloatingIcons = () => {
 
   return (
     <aside className="FloatingIcons" aria-label="Floating quick actions">
-      {/* Scroll to top */}
+      {/* Scroll to top (transparent background, only arrow) */}
       <div
         className={`FloatingIcons__item FloatingIcons__item--scroll ${
           showScrollTop ? "FloatingIcons__item--visible" : ""
@@ -263,23 +268,15 @@ const FloatingIcons = () => {
           aria-label="Scroll to top"
           tabIndex={showScrollTop ? 0 : -1}
         >
-          <svg className="FloatingIcons__ring" viewBox="0 0 52 52" aria-hidden="true">
-            <circle className="FloatingIcons__ring-track" cx="26" cy="26" r={RING_RADIUS} />
-            <circle
-              className="FloatingIcons__ring-bar"
-              cx="26"
-              cy="26"
-              r={RING_RADIUS}
-              strokeDasharray={RING_LENGTH}
-              strokeDashoffset={RING_LENGTH * (1 - progress)}
-            />
-          </svg>
           <ArrowUpIcon />
         </button>
       </div>
 
       {/* Call */}
-      <div className="FloatingIcons__item FloatingIcons__item--call" style={{ "--enter": 1 }}>
+      <div
+        className="FloatingIcons__item FloatingIcons__item--call"
+        style={{ "--enter": 1 }}
+      >
         <a
           href={CALL_HREF}
           className="FloatingIcons__btn FloatingIcons__btn--call"
@@ -290,7 +287,10 @@ const FloatingIcons = () => {
       </div>
 
       {/* WhatsApp */}
-      <div className="FloatingIcons__item FloatingIcons__item--whatsapp" style={{ "--enter": 2 }}>
+      <div
+        className="FloatingIcons__item FloatingIcons__item--whatsapp"
+        style={{ "--enter": 2 }}
+      >
         <a
           href={WHATSAPP_HREF}
           target="_blank"

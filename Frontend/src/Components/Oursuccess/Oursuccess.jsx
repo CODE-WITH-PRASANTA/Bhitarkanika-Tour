@@ -177,7 +177,7 @@ const Oursuccess = () => {
             className="oursuccess-title"
             itemProp="name"
           >
-            Discover Bhitarkanika with Bhitarkanika Boat Booking
+           Seamless Boat Journeys Through Bhitarkanika
           </h2>
 
           <p

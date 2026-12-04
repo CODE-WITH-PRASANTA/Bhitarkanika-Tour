@@ -27,15 +27,39 @@ const useCounter = (end, start, duration = 2200) => {
   return count;
 };
 
-const BadgeCounter = ({ end, suffix, start }) => {
+const Counter = ({ end, suffix = "", start }) => {
   const value = useCounter(end, start);
   return (
-    <span className="AboutkanikaTour__badge-number">
+    <>
       {value}
       {suffix}
-    </span>
+    </>
   );
 };
+
+/* ---------- Icons ---------- */
+const BoatIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 14h18l-2.5 4.5h-13L3 14Z" />
+    <path d="M7 14V9h10v5M12 9V5" />
+    <path d="M3 21.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1" />
+  </svg>
+);
+
+const UsersIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+    <path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M17.5 14.4c2.4.7 4 2.800 4 5.600" />
+  </svg>
+);
+
+const PinIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 21.5S5 15.2 5 10a7 7 0 0 1 14 0c0 5.2-7 11.5-7 11.5Z" />
+    <circle cx="12" cy="10" r="2.5" />
+  </svg>
+);
 
 /* ---------- Decorative leaf (background) ---------- */
 const Leaf = ({ className }) => (
@@ -54,6 +78,15 @@ const Leaf = ({ className }) => (
     />
   </svg>
 );
+
+const features = [
+  "Boat Safari",
+  "Saltwater Crocodile",
+  "Gahirmatha & Habalikhati",
+  "Mangrove Forest",
+  "White Crocodile",
+  "Kingfisher Bird",
+];
 
 const AboutkanikaTour = () => {
   const sectionRef = useRef(null);
@@ -77,15 +110,6 @@ const AboutkanikaTour = () => {
     return () => observer.disconnect();
   }, []);
 
-  const features = [
-    "Boat Safari",
-    "Saltwater Crocodile",
-    "Gahirmatha & Habalikhati",
-    "Mangrove Forest",
-    "White Crocodile",
-    "Kingfisher Bird",
-  ];
-
   return (
     <section
       ref={sectionRef}
@@ -107,38 +131,82 @@ const AboutkanikaTour = () => {
       </div>
 
       <div className="AboutkanikaTour__container">
-        {/* ---------- LEFT : IMAGE COLLAGE ---------- */}
+        {/* ---------- LEFT : ARCH COLLAGE ---------- */}
         <div className="AboutkanikaTour__visual">
-          <span className="AboutkanikaTour__blob" />
-          <span className="AboutkanikaTour__ring" />
-          <span className="AboutkanikaTour__dots" />
+          <span className="AboutkanikaTour__halo" aria-hidden="true" />
+          <span className="AboutkanikaTour__arch-line" aria-hidden="true" />
+          <span className="AboutkanikaTour__dots" aria-hidden="true" />
 
-          <div className="AboutkanikaTour__image-main">
+          {/* main arch image */}
+          <figure className="AboutkanikaTour__arch">
             <img
               src={aboutImg1}
               alt="Bhitarkanika mangrove boat safari"
-              className="AboutkanikaTour__img"
               loading="lazy"
             />
-          </div>
+          </figure>
 
-          <div className="AboutkanikaTour__badge AboutkanikaTour__badge--top">
-            <BadgeCounter end={25} suffix=" Years" start={inView} />
-            <span className="AboutkanikaTour__badge-label">Of Experience</span>
-          </div>
-
-          <div className="AboutkanikaTour__circle">
+          {/* second image */}
+          <figure className="AboutkanikaTour__mini">
             <img
               src={aboutImg2}
               alt="Spotted deer in Bhitarkanika"
-              className="AboutkanikaTour__img AboutkanikaTour__img--circle"
               loading="lazy"
             />
+            <figcaption>Spotted Deer</figcaption>
+          </figure>
+
+          {/* rotating stamp */}
+          <div className="AboutkanikaTour__stamp" aria-hidden="true">
+            <svg className="AboutkanikaTour__stamp-text" viewBox="0 0 120 120">
+              <defs>
+                <path
+                  id="AboutkanikaTourCircle"
+                  d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"
+                />
+              </defs>
+              <text>
+                <textPath href="#AboutkanikaTourCircle" textLength="278">
+                  EXPLORE BHITARKANIKA • BOAT SAFARI •
+                </textPath>
+              </text>
+            </svg>
+            <span className="AboutkanikaTour__stamp-icon">
+              <BoatIcon />
+            </span>
           </div>
 
-          <div className="AboutkanikaTour__badge AboutkanikaTour__badge--bottom">
-            <BadgeCounter end={5000} suffix="+" start={inView} />
-            <span className="AboutkanikaTour__badge-label">Happy Clients</span>
+          {/* location chip */}
+          <div className="AboutkanikaTour__chip">
+            <span className="AboutkanikaTour__chip-icon">
+              <PinIcon />
+            </span>
+            Bhitarkanika, Odisha
+          </div>
+
+          {/* experience card */}
+          <div className="AboutkanikaTour__years">
+            <strong>
+              <Counter end={25} start={inView} />
+            </strong>
+            <span>
+              Years Of
+              <br />
+              Experience
+            </span>
+          </div>
+
+          {/* clients card */}
+          <div className="AboutkanikaTour__clients">
+            <span className="AboutkanikaTour__clients-icon">
+              <UsersIcon />
+            </span>
+            <span className="AboutkanikaTour__clients-text">
+              <strong>
+                <Counter end={5000} suffix="+" start={inView} />
+              </strong>
+              <span>Happy Clients</span>
+            </span>
           </div>
         </div>
 
@@ -171,12 +239,7 @@ const AboutkanikaTour = () => {
           </ul>
 
           <div className="AboutkanikaTour__actions AboutkanikaTour__reveal AboutkanikaTour__delay-5">
-            <a
-              href="/contact"
-              className="AboutkanikaTour__btn AboutkanikaTour__btn--primary"
-            >
-              Book Your Boat
-            </a>
+           
             <a
               href="tel:+918328982394"
               className="AboutkanikaTour__btn AboutkanikaTour__btn--outline"

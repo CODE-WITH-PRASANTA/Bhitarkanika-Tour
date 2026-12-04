@@ -7,8 +7,7 @@ import "./Experience.css";
 const API_BASE = import.meta.env.VITE_API_BASE;
 
 // ============================================
-// BOAT SERVICE IMAGES  (put your files in src/assets)
-// If this component is not inside src/components, adjust the "../assets/" path.
+// BOAT SERVICE IMAGES (put your files in src/assets)
 // ============================================
 
 import boatService1 from "../../assets/boat-service-1.png";
@@ -25,13 +24,13 @@ import siteLogo from "../../assets/mlogo.png";
 
 const BRAND_NAME = "Bhitarkanika Boat Booking";
 
-const MAX_PEOPLE = 18;
+const MAX_PEOPLE_PER_BOAT = 18;
+const MAX_BOATS = 2;
 const BOAT_TAX = 50; // govt tax per boat (Rs.)
 const TAX_UP_TO_9 = 40; // govt tax per person when 9 or fewer people (Rs.)
 const TAX_10_PLUS = 25; // govt tax per person when more than 9 people (Rs.)
 const SUNSET_POINT_PRICE = 1000; // extra charge for Sunset Point add-on on afternoon slots (Rs.)
 
-// Time slots are chosen inside the booking popup (not shown on the card front).
 const SLOT_OPTIONS = [
   {
     key: "07:00-10:30",
@@ -82,6 +81,7 @@ const SLOT_OPTIONS = [
     label: "2:00 PM – 5:30 PM (End)",
   },
 ];
+
 const FULL_DAY_SLOT = {
   key: "fullday",
   name: "Full Day",
@@ -90,30 +90,57 @@ const FULL_DAY_SLOT = {
   label: "Full Day · 7:00 AM – 5:00 PM",
   icon: "⏱️",
 };
+
 const ALL_SLOTS = [...SLOT_OPTIONS, FULL_DAY_SLOT];
 
 const slotText = (s) => (s ? s.label || `${s.start} – ${s.end}` : "");
-const slotPdf = (s) => (s ? `${s.start} to ${s.end}${s.key === "fullday" ? ` (${s.name})` : ""}` : "");
+const slotPdf = (s) =>
+  s ? `${s.start} to ${s.end}${s.key === "fullday" ? ` (${s.name})` : ""}` : "";
 
 // ============================================
-// BOAT SERVICE DATA  (3 cards)
-// Card 1 and 2: fixed fare, no packages, route map, govt taxes added.
-// Card 3: full-day photography boat with packages (Standard = Rs. 8000).
-// Medium / Premium prices, "tag" and "features" are placeholders - edit to your real packages.
+// SHARED SAFETY & BOAT INCLUSIONS
+// ============================================
+
+const STANDARD_HIGHLIGHTS = [
+  "100% Safety Assurance",
+  "Authorised Forest Entry Permit",
+  "Provide Life Jacket and Life Buoy",
+  "Certified Crew Assistant",
+  "Certified Trained Guide",
+  "Fire Extinguisher 🧯",
+  "First Aid for Emergency",
+  "FRP Making Boat",
+  "Toilet Attached",
+];
+
+// ============================================
+// BOAT SERVICE DATA (3 cards)
 // ============================================
 
 const boatData = [
   {
     id: 1,
     slug: "khola-to-bhitarkanika",
-    eyebrow: "Start from Khola",
-    title: "Bhitarkanika Boat Package",
-    tagline: "Direct departure from the Khola jetty to Bhitarkanika into the core mangrove creeks and sanctuary.",
-    routeNote: "Starting from Bhubaneswar → Cuttack → Salipur / Chandikhol → Kendrapara → Aul → Pattamundai → Khola Jetty",
-    routeStops: ["Bhubaneswar", "Cuttack", "Salipur / Chandikhol", "Kendrapara", "Aul", "Pattamundai", "Khola Jetty"],
+    titleFrom: "Khola Jetty",
+    titleTo: "Bhitarkanika",
+    title: "Khola Jetty → Bhitarkanika",
+    tagline:
+      "Direct departure from the Khola jetty to Bhitarkanika into the core mangrove creeks and sanctuary.",
+    routeNote:
+      "Bhubaneswar → Cuttack → Salipur / Chandikhol → Kendrapara → Pattamundai → Aali → Rajnagar → Khola Jetty",
+    routeStops: [
+      "Bhubaneswar",
+      "Cuttack",
+      "Salipur / Chandikhol",
+      "Kendrapara",
+      "Pattamundai",
+      "Aali",
+      "Rajnagar",
+      "Khola Jetty",
+    ],
     image: boatService2,
     boatPhoto: boatService2,
-    duration: "1 DAY",
+    duration: "3.5 HRS",
     category: "BOAT RIDE",
     from: "Khola Jetty",
     to: "Bhitarkanika",
@@ -122,14 +149,9 @@ const boatData = [
     govtTax: true,
     fullDay: false,
     packages: null,
-    highlights: [
-      "Khola Jetty Departure",
-      "Official Forest Permit",
-      "Certified Life Jackets",
-      "Licensed River Guide",
-    ],
+    highlights: STANDARD_HIGHLIGHTS,
     map: {
-      fromLabel: "Khola",
+      fromLabel: "Khola Jetty",
       toLabel: "Bhitarkanika",
       origin: "Khola Jetty, Kendrapara, Odisha",
       destination: "Bhitarkanika National Park, Odisha",
@@ -139,30 +161,33 @@ const boatData = [
   {
     id: 2,
     slug: "jaynagar-to-bhitarkanika",
-    eyebrow: "Start from Jaynagar",
-    title: "Bhitarkanika Boat Package",
-    tagline: "Glide through quiet, scenic tidal mangrove creeks on a Boat ride from Jaynagar.",
-    routeNote: "Starting from Balasore → Bhadrak → Jajpur → Jaynagar",
-    routeStops: ["Balasore", "Bhadrak", "Jajpur", "Jaynagar"],
+    titleFrom: "Jaynagar Jetty",
+    titleTo: "Bhitarkanika",
+    title: "Jaynagar Jetty → Bhitarkanika",
+    tagline:
+      "Glide through quiet, scenic tidal mangrove creeks on a boat ride from Jaynagar Jetty.",
+    routeNote: "Kolkata → Balasore → Bhadrak → Rajkanika → Jaynagar Jetty",
+    routeStops: [
+      "Kolkata",
+      "Balasore",
+      "Bhadrak",
+      "Rajkanika",
+      "Jaynagar Jetty",
+    ],
     image: jaynagarBoatSafari,
     boatPhoto: jaynagarBoatSafari,
-    duration: "1 DAY",
+    duration: "3.5 HRS",
     category: "BOAT RIDE",
-    from: "Jaynagar",
+    from: "Jaynagar Jetty",
     to: "Bhitarkanika",
     priceUnit: "per boat",
     fare: 4000,
     govtTax: true,
     fullDay: false,
     packages: null,
-    highlights: [
-      "Jaynagar Gate Departure",
-      "Official Forest Permit",
-      "Certified Life Jackets",
-      "Scenic Creek Safari",
-    ],
+    highlights: STANDARD_HIGHLIGHTS,
     map: {
-      fromLabel: "Jaynagar",
+      fromLabel: "Jaynagar Jetty",
       toLabel: "Bhitarkanika",
       origin: "Jaynagar, Kendrapara, Odisha",
       destination: "Bhitarkanika National Park, Odisha",
@@ -172,9 +197,12 @@ const boatData = [
   {
     id: 3,
     slug: "bhitarkanika-boat-booking",
-    eyebrow: "Khola / Jaynagar",
-    title: "Bhitarkanika Boat Booking",
-    tagline: "Enjoy a scenic boat journey through the beautiful mangrove creeks of Bhitarkanika.",
+    titleFrom: "Photographer / Full Day",
+    titleTo: "Bhitarkanika",
+    title: "Photographer / Full Day → Bhitarkanika",
+    tagline:
+      "Enjoy a full-day wildlife photography and scenic boat journey through the mangrove creeks of Bhitarkanika.",
+    routeStops: ["Khola / Jaynagar Jetty", "Bhitarkanika"],
     image: boatService3,
     duration: "1 DAY",
     category: "BOAT RIDE",
@@ -185,12 +213,7 @@ const boatData = [
     govtTax: false,
     fullDay: false,
     packages: null,
-    highlights: [
-      "Boat ride through mangrove creeks",
-      "Start from Khola or Jaynagar",
-      "Explore the beauty of Bhitarkanika",
-      "A memorable river safari experience",
-    ],
+    highlights: STANDARD_HIGHLIGHTS,
     map: null,
   },
 ];
@@ -202,7 +225,8 @@ const boatData = [
 const formatPrice = (value) => `₹${Number(value).toLocaleString("en-IN")}`;
 
 const pad = (n) => String(n).padStart(2, "0");
-const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const toISO = (d) =>
+  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const parseISO = (iso) => {
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(y, m - 1, d);
@@ -222,7 +246,9 @@ const maskAadhar = (value) =>
   value ? `XXXX XXXX ${value.slice(-4)}` : "Not provided";
 
 const generateBookingId = (prefix = "BTK") =>
-  `${prefix}-${Date.now().toString().slice(-6)}${Math.floor(Math.random() * 90 + 10)}`;
+  `${prefix}-${Date.now().toString().slice(-6)}${Math.floor(
+    Math.random() * 90 + 10
+  )}`;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -232,7 +258,7 @@ const personWord = (n) => (n === 1 ? "person" : "people");
 const taxPerPerson = (people) => (people > 9 ? TAX_10_PLUS : TAX_UP_TO_9);
 
 const calcBill = (tour, pkg, people, boats = 1, sunsetPoint = false) => {
-  const safeBoats = Math.max(1, parseInt(boats, 10) || 1);
+  const safeBoats = Math.min(MAX_BOATS, Math.max(1, parseInt(boats, 10) || 1));
   const baseFare = pkg ? pkg.price : tour.fare;
   const fare = baseFare * safeBoats;
   const perPerson = tour.govtTax ? taxPerPerson(people) : 0;
@@ -263,6 +289,56 @@ const INITIAL_FORM = {
   email: "",
   address: "",
 };
+
+// Red Lollipop Location Pin SVG
+const LollipopPinIcon = () => (
+  <svg
+    className="exp-lollipop-icon"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="8.5" r="6.5" fill="#dc2626" />
+    <circle cx="10" cy="6.8" r="2.1" fill="#ffffff" fillOpacity="0.88" />
+    <path
+      d="M12 15V22"
+      stroke="#b91c1c"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+    />
+    <ellipse cx="12" cy="22.2" rx="3.8" ry="1.1" fill="rgba(220, 38, 38, 0.25)" />
+  </svg>
+);
+
+// Teal Shield Checkmark Icon (for "What's Included" list)
+const ShieldCheckIcon = () => (
+  <svg
+    className="exp-shield-check-icon"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M12 2.5L4.5 5.75V11.25C4.5 16.05 7.7 20.45 12 21.75C16.3 20.45 19.5 16.05 19.5 11.25V5.75L12 2.5Z"
+      stroke="#2bbbad"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="rgba(43, 187, 173, 0.1)"
+    />
+    <path
+      d="M8.75 12.1L11 14.35L15.5 9.85"
+      stroke="#2bbbad"
+      strokeWidth="2.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
 // ============================================
 // SHARED MODAL SHELL
@@ -302,13 +378,23 @@ const ModalShell = ({ kicker, title, onClose, children, className = "" }) => {
         if (e.target === e.currentTarget) close();
       }}
     >
-      <div className={`bk-modal ${className}`} role="dialog" aria-modal="true" aria-label={title}>
+      <div
+        className={`bk-modal ${className}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+      >
         <div className="bk-header">
           <div>
             <span className="bk-kicker">{kicker}</span>
             <h2>{title}</h2>
           </div>
-          <button type="button" className="bk-close" onClick={close} aria-label="Close">
+          <button
+            type="button"
+            className="bk-close"
+            onClick={close}
+            aria-label="Close"
+          >
             ×
           </button>
         </div>
@@ -320,74 +406,8 @@ const ModalShell = ({ kicker, title, onClose, children, className = "" }) => {
 };
 
 // ============================================
-// ROUTE MAP  (card preview + popup with directions)
+// ROUTE MAP MODAL
 // ============================================
-
-const RouteMapPreview = ({ map, onOpen }) => (
-  <button
-    type="button"
-    className="exp-map"
-    onClick={onOpen}
-    aria-label={`View route map from ${map.fromLabel} to ${map.toLabel}`}
-  >
-    {map.image ? (
-      <img
-        src={map.image}
-        alt={`Route Map from ${map.fromLabel} to ${map.toLabel}`}
-        className="exp-map-img"
-      />
-    ) : (
-      <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id={`mapBg-${map.fromLabel}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#eef3ea" />
-            <stop offset="1" stopColor="#dbe6d6" />
-          </linearGradient>
-        </defs>
-        <rect width="320" height="150" fill={`url(#mapBg-${map.fromLabel})`} />
-        {/* faint street grid */}
-        <g stroke="rgba(29,53,43,0.07)" strokeWidth="1">
-          <path d="M0 30H320M0 75H320M0 120H320" />
-          <path d="M60 0V150M130 0V150M200 0V150M270 0V150" />
-        </g>
-        {/* mangrove patches */}
-        <g fill="rgba(47,125,87,0.2)">
-          <ellipse cx="95" cy="40" rx="42" ry="17" />
-          <ellipse cx="225" cy="112" rx="50" ry="19" />
-          <ellipse cx="290" cy="22" rx="28" ry="12" />
-        </g>
-        {/* river */}
-        <path
-          d="M-10 118 C 55 96, 95 138, 165 112 S 275 76, 335 96 L335 160 L-10 160 Z"
-          fill="rgba(112,168,190,0.38)"
-        />
-        {/* route */}
-        <path
-          d="M52 100 C 100 36, 175 132, 268 48"
-          fill="none"
-          stroke="#ad863d"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          className="exp-map-route"
-        />
-        {/* pins */}
-        <circle cx="52" cy="100" r="9" fill="#fff" />
-        <circle cx="52" cy="100" r="6" fill="#1d352b" />
-        <circle cx="268" cy="48" r="9" fill="#fff" />
-        <circle cx="268" cy="48" r="6" fill="#ad863d" />
-        <text x="40" y="124" fontSize="11" fontWeight="800" fill="#1d352b">
-          {map.fromLabel}
-        </text>
-        <text x="268" y="32" fontSize="11" fontWeight="800" fill="#1d352b" textAnchor="end">
-          {map.toLabel}
-        </text>
-      </svg>
-    )}
-    <span className="exp-map-cta">
-      View route map <b aria-hidden="true">→</b>
-    </span>
-  </button>
-);
 
 const MapModal = ({ tour, onClose }) => {
   const { origin, destination, fromLabel, toLabel, image } = tour.map;
@@ -400,14 +420,22 @@ const MapModal = ({ tour, onClose }) => {
   )}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
 
   return (
-    <ModalShell kicker="Route map" title={`${fromLabel} → ${toLabel}`} onClose={onClose}>
+    <ModalShell
+      kicker="Route map"
+      title={`${fromLabel} → ${toLabel}`}
+      onClose={onClose}
+    >
       {(close) => (
         <div className="bk-body">
           {image && (
             <div style={{ display: "flex", gap: "8px", marginBottom: "12px" }}>
               <button
                 type="button"
-                className={`bk-btn ${activeTab === "infographic" ? "bk-btn-primary" : "bk-btn-ghost"}`}
+                className={`bk-btn ${
+                  activeTab === "infographic"
+                    ? "bk-btn-primary"
+                    : "bk-btn-ghost"
+                }`}
                 onClick={() => setActiveTab("infographic")}
                 style={{ fontSize: "12px", padding: "6px 14px" }}
               >
@@ -415,7 +443,9 @@ const MapModal = ({ tour, onClose }) => {
               </button>
               <button
                 type="button"
-                className={`bk-btn ${activeTab === "google" ? "bk-btn-primary" : "bk-btn-ghost"}`}
+                className={`bk-btn ${
+                  activeTab === "google" ? "bk-btn-primary" : "bk-btn-ghost"
+                }`}
                 onClick={() => setActiveTab("google")}
                 style={{ fontSize: "12px", padding: "6px 14px" }}
               >
@@ -425,11 +455,27 @@ const MapModal = ({ tour, onClose }) => {
           )}
 
           {activeTab === "infographic" && image ? (
-            <div className="bk-map-wrap" style={{ height: "auto", maxHeight: "400px", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", background: "#f5f7f4" }}>
+            <div
+              className="bk-map-wrap"
+              style={{
+                height: "auto",
+                maxHeight: "400px",
+                overflow: "hidden",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "#f5f7f4",
+              }}
+            >
               <img
                 src={image}
                 alt={`Route from ${fromLabel} to ${toLabel}`}
-                style={{ width: "100%", maxHeight: "390px", objectFit: "contain", borderRadius: "10px" }}
+                style={{
+                  width: "100%",
+                  maxHeight: "390px",
+                  objectFit: "contain",
+                  borderRadius: "10px",
+                }}
               />
             </div>
           ) : (
@@ -445,11 +491,15 @@ const MapModal = ({ tour, onClose }) => {
           )}
 
           <p className="bk-note">
-            The map shows the road route to reach the {fromLabel} boating point. The boat
-            ride into Bhitarkanika continues by water from there.
+            The map shows the road route to reach the {fromLabel} boating point.
+            The boat ride into Bhitarkanika continues by water from there.
           </p>
           <div className="bk-actions bk-actions-end">
-            <button type="button" className="bk-btn bk-btn-ghost" onClick={close}>
+            <button
+              type="button"
+              className="bk-btn bk-btn-ghost"
+              onClick={close}
+            >
               Close
             </button>
             <a
@@ -497,7 +547,9 @@ const CustomSlotSelect = ({ value, onChange, options, hasError }) => {
   return (
     <div
       ref={dropdownRef}
-      className={`bk-custom-select ${isOpen ? "is-open" : ""} ${hasError ? "has-error" : ""}`}
+      className={`bk-custom-select ${isOpen ? "is-open" : ""} ${
+        hasError ? "has-error" : ""
+      }`}
     >
       <button
         type="button"
@@ -508,10 +560,16 @@ const CustomSlotSelect = ({ value, onChange, options, hasError }) => {
         aria-expanded={isOpen}
       >
         <span className="bk-icon-lead">⏰</span>
-        <span className={`bk-custom-select-label ${!selected ? "is-placeholder" : ""}`}>
+        <span
+          className={`bk-custom-select-label ${
+            !selected ? "is-placeholder" : ""
+          }`}
+        >
           {selected ? (
             <span className="bk-slot-display">
-              <strong className="bk-slot-title">{selected.label || `${selected.start} – ${selected.end}`}</strong>
+              <strong className="bk-slot-title">
+                {selected.label || `${selected.start} – ${selected.end}`}
+              </strong>
             </span>
           ) : (
             "Select departure slot"
@@ -541,7 +599,9 @@ const CustomSlotSelect = ({ value, onChange, options, hasError }) => {
                       role="option"
                       aria-selected={isSelected}
                       tabIndex={0}
-                      className={`bk-custom-select-option ${isSelected ? "is-selected" : ""}`}
+                      className={`bk-custom-select-option ${
+                        isSelected ? "is-selected" : ""
+                      }`}
                       onClick={() => {
                         onChange(s.key);
                         setIsOpen(false);
@@ -555,7 +615,9 @@ const CustomSlotSelect = ({ value, onChange, options, hasError }) => {
                       }}
                     >
                       <div className="bk-opt-info">
-                        <strong>{s.label || `${s.start} – ${s.end}`}</strong>
+                        <strong>
+                          {s.label || `${s.start} – ${s.end}`}
+                        </strong>
                         <small>3.5 hrs safari · Return by {s.end}</small>
                       </div>
                       {isSelected && <span className="bk-opt-check">✓</span>}
@@ -593,7 +655,7 @@ const loadRazorpayScript = () => {
 
 const BookingModal = ({ tour, pkg, onClose }) => {
   const navigate = useNavigate();
-  const { isAuthenticated, user, token } = useAuth();
+  const { user, token } = useAuth();
 
   const [step, setStep] = useState("form"); // "form" | "success"
   const [form, setForm] = useState({
@@ -626,9 +688,15 @@ const BookingModal = ({ tour, pkg, onClose }) => {
     return () => clearTimeout(t);
   }, []);
 
-  const boatCount = Math.max(1, parseInt(form.boats, 10) || 1);
-  const maxCapacity = boatCount * 18;
-  const peopleNum = Math.max(0, parseInt(form.people, 10) || 0);
+  const boatCount = Math.min(
+    MAX_BOATS,
+    Math.max(1, parseInt(form.boats, 10) || 1)
+  );
+  const maxCapacity = boatCount * MAX_PEOPLE_PER_BOAT; // 18 for 1 boat, 36 for 2 boats
+  const peopleNum = Math.min(
+    maxCapacity,
+    Math.max(0, parseInt(form.people, 10) || 0)
+  );
   const selectedSlot = ALL_SLOTS.find((s) => s.key === form.time);
   const isAfternoonSlot = selectedSlot?.period === "afternoon" && !tour.fullDay;
   const activeSunsetPoint = Boolean(form.sunsetPoint && isAfternoonSlot);
@@ -649,39 +717,53 @@ const BookingModal = ({ tour, pkg, onClose }) => {
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
   };
 
+  // Max 2 boats; if boats decrease from 2 to 1, clamp people strictly to 18
   const changeBoats = (delta) => {
-    const nextBoats = Math.min(3, Math.max(1, boatCount + delta));
+    const nextBoats = Math.min(MAX_BOATS, Math.max(1, boatCount + delta));
+    const nextMaxPeople = nextBoats * MAX_PEOPLE_PER_BOAT;
     setForm((prev) => ({
       ...prev,
       boats: nextBoats,
+      people: Math.min(
+        Math.max(1, parseInt(prev.people, 10) || 1),
+        nextMaxPeople
+      ),
     }));
     if (errors.boats) setErrors((prev) => ({ ...prev, boats: "" }));
+    if (errors.people) setErrors((prev) => ({ ...prev, people: "" }));
   };
 
+  // Strict 18-seater cap per boat (cannot go to 19 on 1 boat)
   const changePeople = (delta) => {
-    const nextPeople = Math.min(54, Math.max(1, peopleNum + delta));
-    const neededBoats = Math.min(3, Math.max(boatCount, Math.ceil(nextPeople / 18)));
+    const nextPeople = Math.min(maxCapacity, Math.max(1, peopleNum + delta));
     setForm((prev) => ({
       ...prev,
       people: nextPeople,
-      boats: neededBoats,
     }));
     if (errors.people) setErrors((prev) => ({ ...prev, people: "" }));
   };
 
   const handlePeopleInput = (e) => {
-    const digits = e.target.value.replace(/\D/g, "").slice(0, 3);
-    const nextVal = digits === "" ? "" : parseInt(digits, 10);
-    const neededBoats = nextVal ? Math.min(3, Math.max(boatCount, Math.ceil(nextVal / 18))) : boatCount;
+    const digits = e.target.value.replace(/\D/g, "").slice(0, 2);
+    if (digits === "") {
+      setForm((prev) => ({ ...prev, people: "" }));
+      return;
+    }
+    const parsed = parseInt(digits, 10);
+    const clamped = Math.min(maxCapacity, parsed);
     setForm((prev) => ({
       ...prev,
-      people: nextVal,
-      boats: neededBoats,
+      people: clamped,
     }));
+    if (errors.people) setErrors((prev) => ({ ...prev, people: "" }));
   };
 
   const handlePeopleBlur = () => {
-    if (!peopleNum) setField("people", 1);
+    if (!peopleNum || peopleNum < 1) {
+      setField("people", 1);
+    } else if (peopleNum > maxCapacity) {
+      setField("people", maxCapacity);
+    }
   };
 
   const handleDigits = (field, maxLength) => (e) => {
@@ -690,21 +772,31 @@ const BookingModal = ({ tour, pkg, onClose }) => {
 
   const validate = () => {
     const next = {};
-    if (form.name.trim().length < 2) next.name = "Please enter your full name.";
+    if (form.name.trim().length < 2)
+      next.name = "Please enter your full name.";
     if (peopleNum < 1 || peopleNum > maxCapacity)
-      next.people = `Enter 1 to ${maxCapacity} people for ${boatCount} ${boatCount > 1 ? "boats" : "boat"}.`;
+      next.people = `Max ${maxCapacity} people allowed for ${boatCount} ${
+        boatCount > 1 ? "boats" : "boat"
+      } (18 seater per boat).`;
     if (!form.date) next.date = "Please choose a date.";
-    else if (form.date < todayString()) next.date = "Date cannot be in the past.";
+    else if (form.date < todayString())
+      next.date = "Date cannot be in the past.";
     if (!form.time) next.time = "Please choose a time slot.";
     if (!/^[6-9]\d{9}$/.test(form.phone))
       next.phone = "Enter a valid 10-digit mobile number.";
-    if (form.aadhar) {
-      const isAadhar = /^\d{12}$/.test(form.aadhar);
-      const isPassport = /^[A-Z0-9]{6,16}$/i.test(form.aadhar);
+
+    const idVal = form.aadhar.trim();
+    if (!idVal) {
+      next.aadhar = "Aadhaar or Passport number is required.";
+    } else {
+      const isAadhar = /^\d{12}$/.test(idVal);
+      const isPassport = /^[A-Z0-9]{6,16}$/i.test(idVal);
       if (!isAadhar && !isPassport) {
-        next.aadhar = "Enter valid 12-digit Aadhaar or Passport number (or leave empty).";
+        next.aadhar =
+          "Enter a valid 12-digit Aadhaar or 6–16 character Passport number.";
       }
     }
+
     if (!EMAIL_REGEX.test(form.email.trim()))
       next.email = "Enter a valid email address.";
     if (!form.address || form.address.trim().length < 2)
@@ -730,6 +822,7 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       boats: boatCount,
       people: peopleNum,
       name: form.name.trim(),
+      aadhar: form.aadhar.trim(),
       email: form.email.trim(),
       address: form.address.trim(),
       bill,
@@ -753,7 +846,9 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       email: data.email,
       phone: data.phone,
       packageName: data.tourTitle || "Bhitarkanika Boat Package",
-      packageType: `${data.from ? data.from + " to " + data.to : "Boat Safari"} · ${data.duration || "1 DAY"}`,
+      packageType: `${
+        data.from ? data.from + " to " + data.to : "Boat Safari"
+      } · ${data.duration || "3.5 HRS"}`,
       image: tour.image || "",
       travelDate: data.date,
       date: data.date,
@@ -783,7 +878,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       paymentMethod: "Razorpay / UPI",
     };
 
-    // Preserve booking details in session storage
     try {
       sessionStorage.setItem("pending_booking", JSON.stringify(bookingPayload));
     } catch (err) {
@@ -792,11 +886,8 @@ const BookingModal = ({ tour, pkg, onClose }) => {
 
     try {
       setIsPaying(true);
-
-      // 1. Ensure Razorpay Checkout script is loaded
       await loadRazorpayScript();
 
-      // 2. Create Razorpay order from Backend with server-side price validation
       const orderRes = await fetch(`${API_BASE}/payment/create-order`, {
         method: "POST",
         headers: {
@@ -830,7 +921,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
         return;
       }
 
-      // 3. If in dev mode test order, verify seamlessly
       if (orderData.isDevMode || orderData.order?.isMock || !window.Razorpay) {
         try {
           const verifyRes = await fetch(`${API_BASE}/payment/verify-payment`, {
@@ -880,7 +970,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
         return;
       }
 
-      // 4. Configure Razorpay checkout options
       const options = {
         key: orderData.keyId || "rzp_test_TppGgVggUkbJv4",
         amount: orderData.order.amount,
@@ -891,7 +980,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
         order_id: orderData.order.id,
         handler: async function (response) {
           try {
-            // Verify payment cryptographic signature & store confirmed booking in MongoDB
             const verifyRes = await fetch(`${API_BASE}/payment/verify-payment`, {
               method: "POST",
               headers: {
@@ -935,7 +1023,9 @@ const BookingModal = ({ tour, pkg, onClose }) => {
             }
           } catch (verifyErr) {
             console.error("Verification error:", verifyErr);
-            setPayError("Server error verifying your payment. Please contact support.");
+            setPayError(
+              "Server error verifying your payment. Please contact support."
+            );
           } finally {
             setIsPaying(false);
           }
@@ -956,7 +1046,9 @@ const BookingModal = ({ tour, pkg, onClose }) => {
         modal: {
           ondismiss: function () {
             setIsPaying(false);
-            setPayError("Payment was cancelled before completion. No amount was charged.");
+            setPayError(
+              "Payment was cancelled before completion. No amount was charged."
+            );
           },
         },
       };
@@ -967,10 +1059,13 @@ const BookingModal = ({ tour, pkg, onClose }) => {
           failRes.error?.description ||
           failRes.error?.reason ||
           "Payment transaction was declined or failed.";
-        setPayError(`Payment Failed: ${errorDesc} (Code: ${failRes.error?.code || "PAYMENT_FAILED"})`);
+        setPayError(
+          `Payment Failed: ${errorDesc} (Code: ${
+            failRes.error?.code || "PAYMENT_FAILED"
+          })`
+        );
         setIsPaying(false);
 
-        // Record failure in backend audit log
         try {
           await fetch(`${API_BASE}/payment/payment-failed`, {
             method: "POST",
@@ -1000,7 +1095,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
     }
   };
 
-  // Convert image to clean Base64 dataURL for jsPDF embedding
   const loadLogoDataUrl = (src) => {
     return new Promise((resolve) => {
       const img = new Image();
@@ -1022,9 +1116,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
     });
   };
 
-  // ------------------------------------------
-  // PDF DOWNLOAD (jsPDF: npm install jspdf)
-  // ------------------------------------------
   const handleDownload = async () => {
     if (!booking) return;
     setDownloading(true);
@@ -1038,7 +1129,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       const rs = (n) => `Rs. ${Number(n).toLocaleString("en-IN")}`;
       const b = booking.bill;
 
-      // 1. Fetch & attach official logo
       let logoData = null;
       try {
         logoData = await loadLogoDataUrl(siteLogo);
@@ -1046,13 +1136,11 @@ const BookingModal = ({ tour, pkg, onClose }) => {
         console.warn("Could not load logo for PDF ticket:", err);
       }
 
-      // Header band
       doc.setFillColor(...green);
       doc.rect(0, 0, W, 56, "F");
       doc.setFillColor(...gold);
       doc.rect(0, 56, W, 3, "F");
 
-      // Attach Official Logo on Top Left
       if (logoData) {
         doc.setFillColor(255, 255, 255);
         doc.roundedRect(14, 8, 38, 38, 4, 4, "F");
@@ -1083,19 +1171,19 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       if (booking.paymentId) {
         doc.setFontSize(8.5);
         doc.setTextColor(225, 200, 140);
-        doc.text(`Razorpay ID: ${booking.paymentId}`, W - 14, 36, { align: "right" });
+        doc.text(`Razorpay ID: ${booking.paymentId}`, W - 14, 36, {
+          align: "right",
+        });
       }
       doc.setTextColor(220, 230, 225);
       doc.setFontSize(8.5);
       doc.text(`Issued: ${booking.issuedOn}`, W - 14, 44, { align: "right" });
 
-      // Title
       doc.setTextColor(...green);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(17);
-      doc.text(booking.tourTitle, 14, 72);
+      doc.text(booking.tourTitle.replace("→", "to"), 14, 72);
 
-      // Pill (package name, or category when there is no package)
       const pillText = booking.pkgName
         ? `${booking.pkgName.toUpperCase()} PACKAGE`
         : booking.category;
@@ -1115,7 +1203,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
         82
       );
 
-      // Route strip
       doc.setFillColor(...green);
       doc.roundedRect(14, 90, W - 28, 20, 3, 3, "F");
       doc.setFont("helvetica", "bold");
@@ -1132,7 +1219,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       doc.line(W / 2 - 14, 102, W / 2 + 14, 102);
       doc.setLineDashPattern([], 0);
 
-      // Details grid
       const drawField = (label, value, x, y) => {
         doc.setFont("helvetica", "bold");
         doc.setFontSize(8);
@@ -1159,35 +1245,59 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       drawField("Aadhar / Passport", maskAadhar(booking.aadhar), col2, y);
       y += rowGap;
       drawField("Time slot", booking.timePdf, col1, y);
-      drawField("Total guests & boats", `${booking.people} Guests (${booking.boats || 1} ${(booking.boats || 1) > 1 ? "Boats" : "Boat"})`, col2, y);
+      drawField(
+        "Total guests & boats",
+        `${booking.people} Guests (${booking.boats || 1} ${
+          (booking.boats || 1) > 1 ? "Boats" : "Boat"
+        })`,
+        col2,
+        y
+      );
       y += rowGap + 1;
 
-      // Fare breakdown box
       const lines = booking.govtTax
         ? [
             [
-              `${booking.fareLabel} (${booking.boats || 1} ${(booking.boats || 1) > 1 ? "boats" : "boat"})`,
+              `${booking.fareLabel} (${booking.boats || 1} ${
+                (booking.boats || 1) > 1 ? "boats" : "boat"
+              })`,
               rs(b.fare),
             ],
             [
-              `Govt forest permit: Rs. ${b.perPerson} x ${booking.people} ${personWord(booking.people)}`,
+              `Govt forest permit: Rs. ${b.perPerson} x ${
+                booking.people
+              } ${personWord(booking.people)}`,
               rs(b.personTax),
             ],
             [
-              `Govt boat tax (${booking.boats || 1} ${(booking.boats || 1) > 1 ? "boats" : "boat"})`,
+              `Govt boat tax (${booking.boats || 1} ${
+                (booking.boats || 1) > 1 ? "boats" : "boat"
+              })`,
               rs(b.boatTax),
             ],
             ...(b.sunsetPointCharge > 0
-              ? [["Sunset Point Add-on (Afternoon slot)", rs(b.sunsetPointCharge)]]
+              ? [
+                  [
+                    "Sunset Point Add-on (Afternoon slot)",
+                    rs(b.sunsetPointCharge),
+                  ],
+                ]
               : []),
           ]
         : [
             [
-              `${booking.fareLabel} (${booking.boats || 1} ${(booking.boats || 1) > 1 ? "boats" : "boat"})`,
+              `${booking.fareLabel} (${booking.boats || 1} ${
+                (booking.boats || 1) > 1 ? "boats" : "boat"
+              })`,
               rs(b.fare),
             ],
             ...(b.sunsetPointCharge > 0
-              ? [["Sunset Point Add-on (Afternoon slot)", rs(b.sunsetPointCharge)]]
+              ? [
+                  [
+                    "Sunset Point Add-on (Afternoon slot)",
+                    rs(b.sunsetPointCharge),
+                  ],
+                ]
               : []),
           ];
 
@@ -1220,7 +1330,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       doc.text(rs(booking.total), W - 20, ly + 6, { align: "right" });
       y += boxH + 10;
 
-      // Notes
       doc.setFont("helvetica", "bold");
       doc.setFontSize(10);
       doc.setTextColor(...green);
@@ -1235,7 +1344,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       ];
       notes.forEach((n, i) => doc.text(`-  ${n}`, 14, y + 7 + i * 6));
 
-      // Page 1 Footer
       doc.setFillColor(...green);
       doc.rect(0, 280, W, 17, "F");
       doc.setFillColor(...gold);
@@ -1243,16 +1351,15 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
-      doc.text(`Page 1 of 2 · ${BRAND_NAME} · See Page 2 for official Terms & Conditions & Policies`, W / 2, 290, {
-        align: "center",
-      });
+      doc.text(
+        `Page 1 of 2 · ${BRAND_NAME} · See Page 2 for official Terms & Conditions & Policies`,
+        W / 2,
+        290,
+        { align: "center" }
+      );
 
-      // ==========================================
-      // PAGE 2: OFFICIAL TERMS & CONDITIONS & POLICIES
-      // ==========================================
+      // PAGE 2
       doc.addPage();
-
-      // Page 2 Header Band
       doc.setFillColor(...green);
       doc.rect(0, 0, W, 26, "F");
       doc.setFillColor(...gold);
@@ -1265,11 +1372,14 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8);
       doc.setTextColor(225, 200, 140);
-      doc.text("Bhitarkanika Wildlife Sanctuary & National Park · Forest & Environment Dept., Govt. of Odisha", 14, 20);
+      doc.text(
+        "Bhitarkanika Wildlife Sanctuary & National Park · Forest & Environment Dept., Govt. of Odisha",
+        14,
+        20
+      );
 
       let p2Y = 34;
 
-      // Section 1: Approved Cancellation & Date Change Policy Box
       doc.setFillColor(248, 250, 248);
       doc.setDrawColor(200, 220, 210);
       doc.roundedRect(14, p2Y, W - 28, 44, 3, 3, "FD");
@@ -1296,7 +1406,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
 
       p2Y += 50;
 
-      // Section 2: Standard Terms & Conditions
       doc.setFont("helvetica", "bold");
       doc.setFontSize(10);
       doc.setTextColor(...green);
@@ -1361,7 +1470,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
         p2Y += 3.8 + splitText.length * 3.4 + 1.6;
       });
 
-      // Page 2 Footer
       doc.setFillColor(...green);
       doc.rect(0, 280, W, 17, "F");
       doc.setFillColor(...gold);
@@ -1369,7 +1477,12 @@ const BookingModal = ({ tour, pkg, onClose }) => {
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
-      doc.text("Page 2 of 2 · EcoTour Odisha · Forest & Environment Dept., Govt. of Odisha", W / 2, 290, { align: "center" });
+      doc.text(
+        "Page 2 of 2 · EcoTour Odisha · Forest & Environment Dept., Govt. of Odisha",
+        W / 2,
+        290,
+        { align: "center" }
+      );
 
       doc.save(`Booking-${booking.id}.pdf`);
     } catch (err) {
@@ -1380,31 +1493,41 @@ const BookingModal = ({ tour, pkg, onClose }) => {
     }
   };
 
-  const fieldClass = (name) => (errors[name] ? "bk-field has-error" : "bk-field");
+  const fieldClass = (name) =>
+    errors[name] ? "bk-field has-error" : "bk-field";
 
   return (
     <ModalShell
-      kicker={step === "form" ? "Reserve your boat" : "Confirmed Safari Reservation"}
+      kicker={
+        step === "form" ? "Reserve your boat" : "Confirmed Safari Reservation"
+      }
       title={step === "form" ? "Book Your Boat Trip" : "Booking Confirmed"}
       onClose={onClose}
       className={step === "form" ? "bk-modal-booking" : "bk-modal-voucher"}
     >
       {(close) =>
         step === "form" ? (
-          <form className="bk-body bk-body-split" onSubmit={handleSubmit} noValidate>
+          <form
+            className="bk-body bk-body-split"
+            onSubmit={handleSubmit}
+            noValidate
+          >
             {/* LEFT COLUMN: Tour Summary & Live Fare Card */}
             <div className="bk-summary-side">
-              {/* Tour preview card */}
               <div className="bk-tour-summary-card">
                 <div className="bk-tour-meta">
                   <div className="bk-tour-meta-top">
                     <span className="bk-tour-gate-chip">
                       {tour.gate ? tour.gate : `Departure: ${tour.from}`}
                     </span>
-                    <span className="bk-tour-duration-badge-inline">⏱ {tour.duration}</span>
+                    <span className="bk-tour-duration-badge-inline">
+                      ⏱ {tour.duration}
+                    </span>
                   </div>
                   <h3 className="bk-tour-title">{tour.title}</h3>
-                  {pkg && <span className="bk-pkg-pill">{pkg.name} Package</span>}
+                  {pkg && (
+                    <span className="bk-pkg-pill">{pkg.name} Package</span>
+                  )}
                   <div className="bk-route-pill">
                     <span>{tour.from}</span>
                     <span className="bk-route-arrow">➔</span>
@@ -1443,10 +1566,14 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                       <span className="bk-fare-name">
                         Govt Forest Permit
                         <small className="bk-tax-calc">
-                          ({formatPrice(bill.perPerson)} × {peopleNum} {personWord(peopleNum)})
+                          ({formatPrice(bill.perPerson)} × {peopleNum}{" "}
+                          {personWord(peopleNum)})
                         </small>
                       </span>
-                      <strong className="bk-fare-val bk-pop" key={bill.personTax}>
+                      <strong
+                        className="bk-fare-val bk-pop"
+                        key={bill.personTax}
+                      >
                         {formatPrice(bill.personTax)}
                       </strong>
                     </div>
@@ -1455,7 +1582,8 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                       <span className="bk-fare-name">
                         Govt Boat Tax
                         <small className="bk-tax-calc">
-                          ({formatPrice(BOAT_TAX)} × {boatCount} {boatCount === 1 ? "boat" : "boats"})
+                          ({formatPrice(BOAT_TAX)} × {boatCount}{" "}
+                          {boatCount === 1 ? "boat" : "boats"})
                         </small>
                       </span>
                       <strong className="bk-fare-val bk-pop" key={bill.boatTax}>
@@ -1469,9 +1597,14 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                   <div className="bk-fare-line">
                     <span className="bk-fare-name">
                       Sunset Point Add-on
-                      <small className="bk-tax-calc">(Afternoon slot extra)</small>
+                      <small className="bk-tax-calc">
+                        (Afternoon slot extra)
+                      </small>
                     </span>
-                    <strong className="bk-fare-val bk-pop" key={bill.sunsetPointCharge}>
+                    <strong
+                      className="bk-fare-val bk-pop"
+                      key={bill.sunsetPointCharge}
+                    >
                       {formatPrice(bill.sunsetPointCharge)}
                     </strong>
                   </div>
@@ -1482,7 +1615,9 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                 <div className="bk-fare-total-row">
                   <div>
                     <span className="bk-total-title">Total Payable Amount</span>
-                    <span className="bk-total-note">Includes all permits & taxes</span>
+                    <span className="bk-total-note">
+                      Includes all permits & taxes
+                    </span>
                   </div>
                   <strong className="bk-total-amount bk-pop" key={bill.total}>
                     {formatPrice(bill.total)}
@@ -1495,7 +1630,10 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                 <div className="bk-notice-badge">🎟️</div>
                 <div className="bk-notice-content">
                   <h5>Children aged 3+ need ticket</h5>
-                  <p>Please include all children aged 3 or older in total guest count.</p>
+                  <p>
+                    Please include all children aged 3 or older in total guest
+                    count.
+                  </p>
                 </div>
                 <span className="bk-notice-chip">3+ YRS</span>
               </div>
@@ -1508,7 +1646,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
               </div>
 
               <div className="bk-inputs-grid">
-                {/* Full Name */}
                 <div className={`${fieldClass("name")} bk-col-full`}>
                   <label htmlFor="bk-name">
                     Primary Guest Name <span className="bk-req-star">*</span>
@@ -1528,7 +1665,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                   {errors.name && <em className="bk-err-txt">{errors.name}</em>}
                 </div>
 
-                {/* Travel Date */}
                 <div className={fieldClass("date")}>
                   <label htmlFor="bk-date">
                     Travel Date <span className="bk-req-star">*</span>
@@ -1546,7 +1682,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                   {errors.date && <em className="bk-err-txt">{errors.date}</em>}
                 </div>
 
-                {/* Time Slot */}
                 <div className={fieldClass("time")}>
                   <label htmlFor="bk-time">
                     Departure Slot <span className="bk-req-star">*</span>
@@ -1574,50 +1709,69 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                   </div>
                   {selectedSlot && (
                     <small className="bk-hint-txt">
-                      {selectedSlot.period === "afternoon" ? "🌅 Afternoon Slot" : selectedSlot.period === "morning" ? "☀️ Morning Slot" : "⏱️ Full Day"} · Start: {selectedSlot.start} · Return: {selectedSlot.end}
+                      {selectedSlot.period === "afternoon"
+                        ? "🌅 Afternoon Slot"
+                        : selectedSlot.period === "morning"
+                        ? "☀️ Morning Slot"
+                        : "⏱️ Full Day"}{" "}
+                      · Start: {selectedSlot.start} · Return: {selectedSlot.end}
                     </small>
                   )}
                   {errors.time && <em className="bk-err-txt">{errors.time}</em>}
                 </div>
 
-                {/* Sunset Point Add-on (shown only when an Afternoon Slot is selected) */}
                 {isAfternoonSlot && (
-                  <div className="bk-field bk-field-full">
+                  <div className="bk-field bk-col-full">
                     <label htmlFor="bk-sunset-point">
-                      Sunset Point Add-on <span className="bk-opt-label">(Afternoon Slot Extra)</span>
+                      Sunset Point Add-on{" "}
+                      <span className="bk-opt-tag">(Afternoon Slot Extra)</span>
                     </label>
                     <label
                       htmlFor="bk-sunset-point"
-                      className={`bk-sunset-addon-card ${activeSunsetPoint ? "is-selected" : ""}`}
+                      className={`bk-sunset-addon-card ${
+                        activeSunsetPoint ? "is-selected" : ""
+                      }`}
                     >
                       <div className="bk-sunset-left">
                         <input
                           id="bk-sunset-point"
                           type="checkbox"
                           checked={activeSunsetPoint}
-                          onChange={(e) => setField("sunsetPoint", e.target.checked)}
+                          onChange={(e) =>
+                            setField("sunsetPoint", e.target.checked)
+                          }
                         />
                         <div className="bk-sunset-text">
                           <strong>🌅 Include Sunset Point Visit</strong>
-                          <small>Enjoy an evening sunset viewpoint stop on your afternoon creek safari</small>
+                          <small>
+                            Enjoy an evening sunset viewpoint stop on your
+                            afternoon creek safari
+                          </small>
                         </div>
                       </div>
-                      <span className="bk-sunset-price-pill">+ {formatPrice(SUNSET_POINT_PRICE)}</span>
+                      <span className="bk-sunset-price-pill">
+                        + {formatPrice(SUNSET_POINT_PRICE)}
+                      </span>
                     </label>
                   </div>
                 )}
 
-                {/* Boat Stepper */}
+                {/* Boat Stepper (Max 2 Boats with highlighted badge) */}
                 <div className={fieldClass("boats")}>
-                  <label htmlFor="bk-boats">
-                    Number of Boats <span className="bk-req-star">*</span>
-                  </label>
-                  <div className="bk-stepper-box">
+                  <div className="bk-label-highlight-row">
+                    <label htmlFor="bk-boats">
+                      Number of Boats <span className="bk-req-star">*</span>
+                    </label>
+                    <span className="bk-boat-highlight-badge">
+                      ⛵ Max 2 Boats
+                    </span>
+                  </div>
+                  <div className="bk-stepper-box bk-stepper-highlighted">
                     <button
                       type="button"
                       className="bk-step-btn"
                       onClick={() => changeBoats(-1)}
-                      disabled={boatCount <= 1 || boatCount <= Math.ceil(peopleNum / 18)}
+                      disabled={boatCount <= 1}
                       aria-label="Decrease boats"
                     >
                       −
@@ -1632,7 +1786,7 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                         readOnly
                         aria-label="Number of boats"
                       />
-                      <span className="bk-people-sub">
+                      <span className="bk-people-sub bk-boat-word-highlight">
                         {boatCount === 1 ? "Boat" : "Boats"}
                       </span>
                     </div>
@@ -1640,20 +1794,31 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                       type="button"
                       className="bk-step-btn"
                       onClick={() => changeBoats(1)}
-                      disabled={boatCount >= 3}
+                      disabled={boatCount >= MAX_BOATS}
                       aria-label="Increase boats"
                     >
                       +
                     </button>
                   </div>
-                  <small className="bk-hint-txt">Capacity: up to {boatCount * 18} passengers</small>
+                  <small className="bk-hint-txt">
+                    Capacity: up to{" "}
+                    <strong className="bk-seater-strong">
+                      {maxCapacity} passengers
+                    </strong>{" "}
+                    (18 Seater / Boat)
+                  </small>
                 </div>
 
-                {/* People Stepper */}
+                {/* People Stepper (Strictly capped at 18 per boat, cannot go to 19 on 1 boat) */}
                 <div className={fieldClass("people")}>
-                  <label htmlFor="bk-people">
-                    Number of People <span className="bk-req-star">*</span>
-                  </label>
+                  <div className="bk-label-highlight-row">
+                    <label htmlFor="bk-people">
+                      Number of People <span className="bk-req-star">*</span>
+                    </label>
+                    <span className="bk-seater-highlight-badge">
+                      Max {maxCapacity}
+                    </span>
+                  </div>
                   <div className="bk-stepper-box">
                     <button
                       type="button"
@@ -1683,21 +1848,21 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                       type="button"
                       className="bk-step-btn"
                       onClick={() => changePeople(1)}
-                      disabled={peopleNum >= 54}
+                      disabled={peopleNum >= maxCapacity}
                       aria-label="Increase people"
                     >
                       +
                     </button>
                   </div>
                   <small className="bk-hint-txt">
-                    {peopleNum > 18
-                      ? `${boatCount} boats allocated (cap: ${boatCount * 18})`
-                      : `Max 18 passengers per boat`}
+                    Strict 18-seater boat (Max {maxCapacity} for {boatCount}{" "}
+                    {boatCount === 1 ? "boat" : "boats"})
                   </small>
-                  {errors.people && <em className="bk-err-txt">{errors.people}</em>}
+                  {errors.people && (
+                    <em className="bk-err-txt">{errors.people}</em>
+                  )}
                 </div>
 
-                {/* Govt Forest Tax Rate Info Pill */}
                 {tour.govtTax ? (
                   <div className="bk-tax-info-field">
                     <label>Forest Permit Rate</label>
@@ -1707,11 +1872,14 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                         <span>/ person</span>
                       </div>
                       <div className="bk-tax-tier-tag">
-                        {peopleNum <= 9 ? "Tier: Up to 9 (₹40)" : "Tier: 10+ Group (₹25)"}
+                        {peopleNum <= 9
+                          ? "Tier: Up to 9 (₹40)"
+                          : "Tier: 10+ Group (₹25)"}
                       </div>
                     </div>
                     <small className="bk-hint-txt">
-                      {formatPrice(TAX_UP_TO_9)} up to 9 · {formatPrice(TAX_10_PLUS)} for 10+
+                      {formatPrice(TAX_UP_TO_9)} up to 9 ·{" "}
+                      {formatPrice(TAX_10_PLUS)} for 10+
                     </small>
                   </div>
                 ) : (
@@ -1723,11 +1891,12 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                       </div>
                       <span className="bk-tax-tier-tag">{tour.priceUnit}</span>
                     </div>
-                    <small className="bk-hint-txt">Included for full boat</small>
+                    <small className="bk-hint-txt">
+                      Included for full boat
+                    </small>
                   </div>
                 )}
 
-                {/* Phone */}
                 <div className={fieldClass("phone")}>
                   <label htmlFor="bk-phone">
                     Mobile Number <span className="bk-req-star">*</span>
@@ -1744,28 +1913,41 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                       autoComplete="tel-national"
                     />
                   </div>
-                  {errors.phone && <em className="bk-err-txt">{errors.phone}</em>}
+                  {errors.phone && (
+                    <em className="bk-err-txt">{errors.phone}</em>
+                  )}
                 </div>
 
-                {/* Aadhar / Passport */}
                 <div className={fieldClass("aadhar")}>
                   <label htmlFor="bk-aadhar">
-                    Aadhaar / Passport Number <span className="bk-opt-tag">(Optional)</span>
+                    Aadhaar / Passport Number{" "}
+                    <span className="bk-req-star">*</span>
                   </label>
                   <div className="bk-input-control">
                     <span className="bk-icon-lead">🪪</span>
                     <input
                       id="bk-aadhar"
                       type="text"
-                      placeholder="12-digit Aadhaar or Passport number"
+                      required
+                      aria-required="true"
+                      placeholder="12-digit Aadhaar or Passport no."
                       value={form.aadhar}
-                      onChange={(e) => setField("aadhar", e.target.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 16))}
+                      onChange={(e) =>
+                        setField(
+                          "aadhar",
+                          e.target.value
+                            .replace(/[^a-zA-Z0-9]/g, "")
+                            .toUpperCase()
+                            .slice(0, 16)
+                        )
+                      }
                     />
                   </div>
-                  {errors.aadhar && <em className="bk-err-txt">{errors.aadhar}</em>}
+                  {errors.aadhar && (
+                    <em className="bk-err-txt">{errors.aadhar}</em>
+                  )}
                 </div>
 
-                {/* Email */}
                 <div className={fieldClass("email")}>
                   <label htmlFor="bk-email">
                     Email Address <span className="bk-req-star">*</span>
@@ -1781,11 +1963,12 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                       autoComplete="email"
                     />
                   </div>
-                  {errors.email && <em className="bk-err-txt">{errors.email}</em>}
+                  {errors.email && (
+                    <em className="bk-err-txt">{errors.email}</em>
+                  )}
                 </div>
 
-                {/* Home Town */}
-                <div className={fieldClass("address")}>
+                <div className={`${fieldClass("address")} bk-col-full`}>
                   <label htmlFor="bk-address">
                     Home Town / City <span className="bk-req-star">*</span>
                   </label>
@@ -1800,22 +1983,33 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                       autoComplete="address-level2"
                     />
                   </div>
-                  {errors.address && <em className="bk-err-txt">{errors.address}</em>}
+                  {errors.address && (
+                    <em className="bk-err-txt">{errors.address}</em>
+                  )}
                 </div>
               </div>
 
-              {/* Form Action Buttons */}
               {payError && (
-                <div style={{ color: "#d9534f", fontSize: "13px", margin: "8px 0 12px", fontWeight: "600", display: "flex", alignItems: "center", gap: "6px" }}>
+                <div className="bk-pay-error-banner" role="alert">
                   <span>⚠️</span>
                   <span>{payError}</span>
                 </div>
               )}
+
               <div className="bk-submit-row">
-                <button type="button" className="bk-btn-ghost-modern" onClick={close} disabled={isPaying}>
+                <button
+                  type="button"
+                  className="bk-btn-ghost-modern"
+                  onClick={close}
+                  disabled={isPaying}
+                >
                   Cancel
                 </button>
-                <button type="submit" className="bk-btn-primary-luxury" disabled={isPaying}>
+                <button
+                  type="submit"
+                  className="bk-btn-primary-luxury"
+                  disabled={isPaying}
+                >
                   {isPaying ? (
                     <span>Opening Gateway...</span>
                   ) : (
@@ -1830,9 +2024,7 @@ const BookingModal = ({ tour, pkg, onClose }) => {
           </form>
         ) : (
           <div className="bk-body bk-success-wrap">
-            {/* VALUE-ONLY CONFIRMATION TICKET */}
             <div className="bk-doc">
-              {/* Header: Package Name, Route & Paid Badge */}
               <div className="bk-doc-head">
                 <div>
                   <small>Bhitarkanika Boat Service</small>
@@ -1847,7 +2039,6 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                 </div>
               </div>
 
-              {/* Core Value Details Grid */}
               <div className="bk-voucher-grid-value">
                 <div className="bk-voucher-metric">
                   <span className="bk-metric-lbl">📅 Travel Date &amp; Slot</span>
@@ -1859,7 +2050,9 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                 <div className="bk-voucher-metric">
                   <span className="bk-metric-lbl">👥 Guests &amp; Boat</span>
                   <strong className="bk-metric-val">
-                    {booking.people} {personWord(booking.people)} · 1 Boat
+                    {booking.people} {personWord(booking.people)} ·{" "}
+                    {booking.boats || 1}{" "}
+                    {(booking.boats || 1) === 1 ? "Boat" : "Boats"}
                   </strong>
                 </div>
 
@@ -1878,17 +2071,19 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                 </div>
               </div>
 
-              {/* Total Paid Strip */}
               <div className="bk-doc-total-strip">
                 <div>
                   <span className="bk-total-lbl">Total Amount Paid</span>
-                  <small className="bk-total-sub">Includes Boat Fare, Forest Permit &amp; Taxes</small>
+                  <small className="bk-total-sub">
+                    Includes Boat Fare, Forest Permit &amp; Taxes
+                  </small>
                 </div>
-                <strong className="bk-total-price">{formatPrice(booking.total)}</strong>
+                <strong className="bk-total-price">
+                  {formatPrice(booking.total)}
+                </strong>
               </div>
             </div>
 
-            {/* Direct Action Buttons */}
             <div className="bk-actions bk-actions-end">
               <button
                 type="button"
@@ -1906,7 +2101,9 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                 onClick={handleDownload}
                 disabled={downloading}
               >
-                <span>{downloading ? "Preparing PDF..." : "Download PDF Voucher"}</span>
+                <span>
+                  {downloading ? "Preparing PDF..." : "Download PDF Voucher"}
+                </span>
                 <span className="bk-btn-icon">↓</span>
               </button>
             </div>
@@ -1918,16 +2115,16 @@ const BookingModal = ({ tour, pkg, onClose }) => {
 };
 
 // ============================================
-// EXPERIENCE COMPONENT  (Boat Service only)
+// EXPERIENCE COMPONENT (Boat Service only)
 // ============================================
 
 const Experience = () => {
   const location = useLocation();
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedPkg, setSelectedPkg] = useState({ 3: "standard" }); // default card 3 to standard
-  const [pkgHint, setPkgHint] = useState(null); // tour id that still needs a package
-  const [bookingTour, setBookingTour] = useState(null); // { tour, pkg }
-  const [mapTour, setMapTour] = useState(null); // tour whose route map is open
+  const [selectedPkg, setSelectedPkg] = useState({ 3: "standard" });
+  const [pkgHint, setPkgHint] = useState(null);
+  const [bookingTour, setBookingTour] = useState(null);
+  const [mapTour, setMapTour] = useState(null);
   const [isMobile, setIsMobile] = useState(
     typeof window !== "undefined" ? window.innerWidth <= 650 : false
   );
@@ -1939,7 +2136,6 @@ const Experience = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Smooth scroll to "Book Trip" boat packages section if targeted by route hash or query
   useEffect(() => {
     const scrollToBookTrip = () => {
       const hash = location.hash || window.location.hash;
@@ -1973,7 +2169,6 @@ const Experience = () => {
   };
 
   const handleBookTrip = (tour) => {
-    // Cards without packages (1 and 2) book directly at the fixed fare.
     if (!tour.packages) {
       setBookingTour({ tour, pkg: null });
       return;
@@ -1990,6 +2185,257 @@ const Experience = () => {
     event.currentTarget.style.display = "none";
   };
 
+  const renderBoatCard = (item) => {
+    const hasPackages = Boolean(item.packages);
+    const chosen = hasPackages
+      ? item.packages.find((p) => p.key === selectedPkg[item.id])
+      : null;
+    const needsPkg = pkgHint === item.id;
+
+    return (
+      <article className="exp-tour-card" key={item.id}>
+        <div
+          className={`exp-card-image-wrap ${
+            item.map ? "exp-card-map-wrap" : ""
+          }`}
+          onClick={() => item.map && setMapTour(item)}
+          role={item.map ? "button" : undefined}
+          tabIndex={item.map ? 0 : undefined}
+          onKeyDown={(e) => {
+            if (item.map && (e.key === "Enter" || e.key === " ")) {
+              e.preventDefault();
+              setMapTour(item);
+            }
+          }}
+          aria-label={
+            item.map ? `View full route map for ${item.title}` : undefined
+          }
+        >
+          <img
+            src={item.image}
+            alt={item.title}
+            className="exp-card-image"
+            loading="lazy"
+            onError={handleImageError}
+          />
+          <div className="exp-image-overlay" />
+          <span className="exp-location">{item.category}</span>
+          <span className="exp-brand-badge">
+            <i aria-hidden="true" />
+            {BRAND_NAME}
+          </span>
+          {item.map && (
+            <div className="exp-map-view-pill">
+              <span>🗺️ View Route Map</span>
+            </div>
+          )}
+          <div className="exp-image-shine" />
+        </div>
+
+        <div className="exp-card-content">
+          {/* Title & Duration Row */}
+          <div className="exp-card-title-row">
+            <h2>
+              <span>{item.titleFrom}</span>
+              <span className="exp-title-arrow" aria-hidden="true">
+                →
+              </span>
+              <span>{item.titleTo}</span>
+            </h2>
+            <span className="exp-duration-pill">⏱️ {item.duration}</span>
+          </div>
+
+          <p className="exp-tagline">{item.tagline}</p>
+
+          {/* Starting Route Corridor (Red Lollipop Theme + Red Arrows) */}
+          {item.routeStops && item.routeStops.length > 0 && (
+            <div className="exp-route-note">
+              <div className="exp-route-note-head">
+                <LollipopPinIcon />
+                <span>Starting Route Corridor</span>
+              </div>
+              <div className="exp-route-stops">
+                {item.routeStops.map((stop, idx) => {
+                  const isLast = idx === item.routeStops.length - 1;
+                  return (
+                    <span className="exp-route-step" key={stop}>
+                      <span
+                        className={`exp-route-stop ${
+                          isLast ? "is-jetty" : ""
+                        }`}
+                      >
+                        {stop}
+                      </span>
+                      {!isLast && (
+                        <span className="exp-route-arrow" aria-hidden="true">
+                          →
+                        </span>
+                      )}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Small Premium Map Button in the Middle Gap */}
+          {item.map && (
+            <div className="exp-mid-map-row">
+              <button
+                type="button"
+                className="exp-mid-map-btn"
+                onClick={() => setMapTour(item)}
+              >
+                <span className="exp-mid-map-icon" aria-hidden="true">
+                  🗺️
+                </span>
+                <span>View Route Map</span>
+                <span className="exp-mid-map-arrow" aria-hidden="true">
+                  →
+                </span>
+              </button>
+            </div>
+          )}
+
+          {/* Package selector OR What's Included */}
+          {hasPackages ? (
+            <div className="exp-pkg exp-pkg-has">
+              <span className="exp-pkg-label">Select package</span>
+
+              <div
+                className="exp-pkg-options"
+                role="radiogroup"
+                aria-label={`Package for ${item.title}`}
+              >
+                {item.packages.map((p) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={chosen?.key === p.key}
+                    key={p.key}
+                    className={
+                      chosen?.key === p.key
+                        ? "exp-pkg-pill active"
+                        : "exp-pkg-pill"
+                    }
+                    onClick={() => handleSelectPackage(item.id, p.key)}
+                  >
+                    <span className="exp-pkg-pill-name">{p.name}</span>
+                    <span className="exp-pkg-pill-price">
+                      {formatPrice(p.price)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div
+                key={chosen ? chosen.key : needsPkg ? "warn" : "empty"}
+                className={`exp-pkg-panel ${
+                  chosen ? `is-${chosen.key}` : "is-empty"
+                } ${needsPkg && !chosen ? "is-warning" : ""}`}
+                aria-live="polite"
+              >
+                {chosen ? (
+                  <>
+                    <div className="exp-pkg-panel-head">
+                      <span className="exp-pkg-panel-icon" aria-hidden="true">
+                        {chosen.icon}
+                      </span>
+                      <div className="exp-pkg-panel-title">
+                        <small>You selected</small>
+                        <strong>{chosen.name} Package</strong>
+                      </div>
+                      {chosen.tag && (
+                        <span className="exp-pkg-tag">{chosen.tag}</span>
+                      )}
+                    </div>
+
+                    <ul className="exp-pkg-features">
+                      {chosen.features.map((f, i) => (
+                        <li key={f} style={{ animationDelay: `${i * 0.08}s` }}>
+                          <ShieldCheckIcon />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <div className="exp-pkg-empty">
+                    <span className="exp-pkg-empty-icon" aria-hidden="true">
+                      📸
+                    </span>
+                    <strong>
+                      {needsPkg
+                        ? "Please select a package to continue"
+                        : "Choose your package"}
+                    </strong>
+                    <p>
+                      Tap Standard, Medium or Premium to see what is included.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="exp-highlights-box">
+              <span className="exp-highlights-label">What's Included</span>
+              <ul className="exp-highlights-list">
+                {item.highlights?.map((h) => (
+                  <li key={h}>
+                    <ShieldCheckIcon />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Footer / Price & CTA */}
+          <div className="exp-card-bottom">
+            <div className="exp-card-footer">
+              <div className="exp-price-box">
+                <span className="exp-price-label">
+                  {chosen
+                    ? `${chosen.name} package`
+                    : hasPackages
+                    ? "Starting from"
+                    : "Boat fare"}
+                </span>
+                <div
+                  className="exp-price-row"
+                  key={chosen ? chosen.key : "start"}
+                >
+                  <strong>
+                    {formatPrice(
+                      chosen
+                        ? chosen.price
+                        : hasPackages
+                        ? item.startingFrom
+                        : item.fare
+                    )}
+                  </strong>
+                  <small>
+                    {item.govtTax
+                      ? `${item.priceUnit} + govt tax`
+                      : item.priceUnit}
+                  </small>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className="exp-primary-btn"
+                onClick={() => handleBookTrip(item)}
+              >
+                Book Trip <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  };
+
   return (
     <section className="exp-section" id="book-trip">
       <div className="exp-container">
@@ -2000,435 +2446,62 @@ const Experience = () => {
               <span className="exp-eyebrow-icon">⛵</span>
               <span className="exp-eyebrow-text">{BRAND_NAME}</span>
               <span className="exp-eyebrow-divider">•</span>
-              <span className="exp-eyebrow-tag">Official Safari Expeditions</span>
+              <span className="exp-eyebrow-tag">
+                Official Safari Expeditions
+              </span>
             </div>
 
             <h1 className="exp-main-title">
-              Cruise through the Mangroves of <span className="exp-title-gradient">Bhitarkanika</span>
+              Cruise through the Mangroves of{" "}
+              <span className="exp-title-gradient">Bhitarkanika</span>
             </h1>
           </div>
         </div>
 
         {/* BOAT CARDS */}
-        {isMobile ? (
-          <div className="exp-cards-grid">
-            {boatData.map((item, index) => {
-              if (index !== currentIndex) return null;
+        <div className="exp-cards-grid">
+          {isMobile
+            ? boatData
+                .filter((_, index) => index === currentIndex)
+                .map((item) => renderBoatCard(item))
+            : boatData.map((item) => renderBoatCard(item))}
+        </div>
 
-              const hasPackages = Boolean(item.packages);
-              const chosen = hasPackages
-                ? item.packages.find((p) => p.key === selectedPkg[item.id])
-                : null;
-              const needsPkg = pkgHint === item.id;
-
-              return (
-                <article className="exp-tour-card" key={item.id}>
-                  <div
-                    className={`exp-card-image-wrap ${item.map ? "exp-card-map-wrap" : ""}`}
-                    onClick={() => item.map && setMapTour(item)}
-                    role={item.map ? "button" : undefined}
-                    tabIndex={item.map ? 0 : undefined}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="exp-card-image"
-                      loading="lazy"
-                      onError={handleImageError}
-                    />
-                    <div className="exp-image-overlay" />
-                    <span className="exp-location">{item.category}</span>
-                    <span className="exp-brand-badge">
-                      <i aria-hidden="true" />
-                      {BRAND_NAME}
-                    </span>
-                    <div className="exp-image-shine" />
-                  </div>
-
-                  <div className="exp-card-content">
-                    <div className="exp-card-eyebrow-row">
-                      <span className="exp-card-eyebrow">{item.eyebrow}</span>
-                      <span className="exp-duration-pill">⏱️ {item.duration}</span>
-                    </div>
-                    <h2>{item.title}</h2>
-                    <p className="exp-tagline">{item.tagline}</p>
-                    {item.routeStops && item.routeStops.length > 0 && (
-                      <div className="exp-route-note">
-                        <div className="exp-route-note-head">
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                            <circle cx="12" cy="10" r="3" />
-                          </svg>
-                          <span>Starting Route Corridor</span>
-                        </div>
-                        <div className="exp-route-stops">
-                          {item.routeStops.map((stop, idx) => {
-                            const isLast = idx === item.routeStops.length - 1;
-                            return (
-                              <React.Fragment key={stop}>
-                                <span className={`exp-route-stop ${isLast ? "is-jetty" : ""}`}>
-                                  {stop}
-                                </span>
-                                {!isLast && <span className="exp-route-arrow" aria-hidden="true">→</span>}
-                              </React.Fragment>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-
-                    {hasPackages ? (
-                      <div className="exp-pkg exp-pkg-has">
-                        <span className="exp-pkg-label">Select package</span>
-
-                        <div
-                          className="exp-pkg-options"
-                          role="radiogroup"
-                          aria-label={`Package for ${item.title}`}
-                        >
-                          {item.packages.map((p) => (
-                            <button
-                              type="button"
-                              role="radio"
-                              aria-checked={chosen?.key === p.key}
-                              key={p.key}
-                              className={
-                                chosen?.key === p.key
-                                  ? "exp-pkg-pill active"
-                                  : "exp-pkg-pill"
-                              }
-                              onClick={() => handleSelectPackage(item.id, p.key)}
-                            >
-                              <span className="exp-pkg-pill-name">{p.name}</span>
-                              <span className="exp-pkg-pill-price">
-                                {formatPrice(p.price)}
-                              </span>
-                            </button>
-                          ))}
-                        </div>
-
-                        <div
-                          key={chosen ? chosen.key : needsPkg ? "warn" : "empty"}
-                          className={`exp-pkg-panel ${
-                            chosen ? `is-${chosen.key}` : "is-empty"
-                          } ${needsPkg && !chosen ? "is-warning" : ""}`}
-                          aria-live="polite"
-                        >
-                          {chosen ? (
-                            <>
-                              <div className="exp-pkg-panel-head">
-                                <span className="exp-pkg-panel-icon" aria-hidden="true">
-                                  {chosen.icon}
-                                </span>
-                                <div className="exp-pkg-panel-title">
-                                  <small>You selected</small>
-                                  <strong>{chosen.name} Package</strong>
-                                </div>
-                                {chosen.tag && (
-                                  <span className="exp-pkg-tag">{chosen.tag}</span>
-                                )}
-                              </div>
-
-                              <ul className="exp-pkg-features">
-                                {chosen.features.map((f, i) => (
-                                 <li key={f} style={{ animationDelay: `${i * 0.08}s` }}>
-                                   <i aria-hidden="true">✓</i>
-                                   <span>{f}</span>
-                                 </li>
-                                ))}
-                              </ul>
-                            </>
-                          ) : (
-                            <div className="exp-pkg-empty">
-                              <span className="exp-pkg-empty-icon" aria-hidden="true">
-                                📸
-                              </span>
-                              <strong>
-                                {needsPkg
-                                  ? "Please select a package to continue"
-                                  : "Choose your package"}
-                              </strong>
-                              <p>
-                                Tap Standard, Medium or Premium to see what is included.
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="exp-highlights-box">
-                        <span className="exp-highlights-label">What's included</span>
-                        <ul className="exp-highlights-list">
-                          {item.highlights?.map((h) => (
-                            <li key={h}>
-                              <i aria-hidden="true">✓</i>
-                              <span>{h}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    <div className="exp-card-bottom">
-                      <div className="exp-card-footer">
-                        <div className="exp-price-box">
-                          <span className="exp-price-label">
-                            {chosen
-                              ? `${chosen.name} package`
-                              : hasPackages
-                              ? "Starting from"
-                              : "Boat fare"}
-                          </span>
-                          <div className="exp-price-row" key={chosen ? chosen.key : "start"}>
-                            <strong>
-                              {formatPrice(
-                                chosen ? chosen.price : hasPackages ? item.startingFrom : item.fare
-                              )}
-                            </strong>
-                            <small>
-                              {hasPackages ? item.priceUnit : `${item.priceUnit} + govt tax`}
-                            </small>
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          className="exp-primary-btn"
-                          onClick={() => handleBookTrip(item)}
-                        >
-                          Book Trip <span>→</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="exp-cards-grid">
-            {boatData.map((item) => {
-              const hasPackages = Boolean(item.packages);
-              const chosen = hasPackages
-                ? item.packages.find((p) => p.key === selectedPkg[item.id])
-                : null;
-              const needsPkg = pkgHint === item.id;
-
-              return (
-                <article className="exp-tour-card" key={item.id}>
-                  <div
-                    className={`exp-card-image-wrap ${item.map ? "exp-card-map-wrap" : ""}`}
-                    onClick={() => item.map && setMapTour(item)}
-                    role={item.map ? "button" : undefined}
-                    tabIndex={item.map ? 0 : undefined}
-                    aria-label={item.map ? `View full route map for ${item.title}` : undefined}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="exp-card-image"
-                      loading="lazy"
-                      onError={handleImageError}
-                    />
-                    <div className="exp-image-overlay" />
-                    <span className="exp-location">{item.category}</span>
-                    <span className="exp-brand-badge">
-                      <i aria-hidden="true" />
-                      {BRAND_NAME}
-                    </span>
-                    {item.map && (
-                      <div className="exp-map-view-pill">
-                        <span>🗺️ View Route Map</span>
-                      </div>
-                    )}
-                    <div className="exp-image-shine" />
-                  </div>
-
-                  <div className="exp-card-content">
-                    <div className="exp-card-eyebrow-row">
-                      <span className="exp-card-eyebrow">{item.eyebrow}</span>
-                      <span className="exp-duration-pill">⏱️ {item.duration}</span>
-                    </div>
-                    <h2>{item.title}</h2>
-                    <p className="exp-tagline">{item.tagline}</p>
-                    {item.routeStops && item.routeStops.length > 0 && (
-                      <div className="exp-route-note">
-                        <div className="exp-route-note-head">
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                            <circle cx="12" cy="10" r="3" />
-                          </svg>
-                          <span>Starting Route Corridor</span>
-                        </div>
-                        <div className="exp-route-stops">
-                          {item.routeStops.map((stop, idx) => {
-                            const isLast = idx === item.routeStops.length - 1;
-                            return (
-                              <React.Fragment key={stop}>
-                                <span className={`exp-route-stop ${isLast ? "is-jetty" : ""}`}>
-                                  {stop}
-                                </span>
-                                {!isLast && <span className="exp-route-arrow" aria-hidden="true">→</span>}
-                              </React.Fragment>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-
-                    {hasPackages ? (
-                      <div className="exp-pkg exp-pkg-has">
-                        <span className="exp-pkg-label">Select package</span>
-
-                        <div
-                          className="exp-pkg-options"
-                          role="radiogroup"
-                          aria-label={`Package for ${item.title}`}
-                        >
-                          {item.packages.map((p) => (
-                            <button
-                              type="button"
-                              role="radio"
-                              aria-checked={chosen?.key === p.key}
-                              key={p.key}
-                              className={
-                                chosen?.key === p.key
-                                  ? "exp-pkg-pill active"
-                                  : "exp-pkg-pill"
-                              }
-                              onClick={() => handleSelectPackage(item.id, p.key)}
-                            >
-                              <span className="exp-pkg-pill-name">{p.name}</span>
-                              <span className="exp-pkg-pill-price">
-                                {formatPrice(p.price)}
-                              </span>
-                            </button>
-                          ))}
-                        </div>
-
-                        <div
-                          key={chosen ? chosen.key : needsPkg ? "warn" : "empty"}
-                          className={`exp-pkg-panel ${
-                            chosen ? `is-${chosen.key}` : "is-empty"
-                          } ${needsPkg && !chosen ? "is-warning" : ""}`}
-                          aria-live="polite"
-                        >
-                          {chosen ? (
-                            <>
-                              <div className="exp-pkg-panel-head">
-                                <span className="exp-pkg-panel-icon" aria-hidden="true">
-                                  {chosen.icon}
-                                </span>
-                                <div className="exp-pkg-panel-title">
-                                  <small>You selected</small>
-                                  <strong>{chosen.name} Package</strong>
-                                </div>
-                                {chosen.tag && (
-                                  <span className="exp-pkg-tag">{chosen.tag}</span>
-                                )}
-                              </div>
-
-                              <ul className="exp-pkg-features">
-                                {chosen.features.map((f, i) => (
-                                  <li key={f} style={{ animationDelay: `${i * 0.08}s` }}>
-                                    <i aria-hidden="true">✓</i>
-                                    <span>{f}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </>
-                          ) : (
-                            <div className="exp-pkg-empty">
-                              <span className="exp-pkg-empty-icon" aria-hidden="true">
-                                📸
-                              </span>
-                              <strong>
-                                {needsPkg
-                                  ? "Please select a package to continue"
-                                  : "Choose your package"}
-                              </strong>
-                              <p>
-                                Tap Standard, Medium or Premium to see what is included.
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="exp-highlights-box">
-                        <span className="exp-highlights-label">What's included</span>
-                        <ul className="exp-highlights-list">
-                          {item.highlights?.map((h) => (
-                            <li key={h}>
-                              <i aria-hidden="true">✓</i>
-                              <span>{h}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    <div className="exp-card-bottom">
-                      <div className="exp-card-footer">
-                        <div className="exp-price-box">
-                          <span className="exp-price-label">
-                            {chosen
-                              ? `${chosen.name} package`
-                              : hasPackages
-                              ? "Starting from"
-                              : "Boat fare"}
-                          </span>
-                          <div className="exp-price-row" key={chosen ? chosen.key : "start"}>
-                            <strong>
-                              {formatPrice(
-                                chosen ? chosen.price : hasPackages ? item.startingFrom : item.fare
-                              )}
-                            </strong>
-                            <small>
-                              {hasPackages ? item.priceUnit : `${item.priceUnit} + govt tax`}
-                            </small>
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          className="exp-primary-btn"
-                          onClick={() => handleBookTrip(item)}
-                        >
-                          Book Trip <span>→</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-
-        {/* MOBILE SLIDER CONTROLS */}
+        {/* MOBILE SLIDER CONTROLS (Centered, Highlighted Horizontal Pill) */}
         {isMobile && boatData.length > 1 && (
           <div className="exp-mobile-controls">
-            <button type="button" onClick={handlePrev} aria-label="Previous item">
-              ←
-            </button>
+            <div className="exp-mobile-controls-pill">
+              <button
+                type="button"
+                className="exp-mobile-nav-btn"
+                onClick={handlePrev}
+                aria-label="Previous boat package"
+              >
+                ←
+              </button>
 
-            <div className="exp-dots">
-              {boatData.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.id}
-                  className={index === currentIndex ? "active" : ""}
-                  onClick={() => setCurrentIndex(index)}
-                  aria-label={`Go to item ${index + 1}`}
-                  aria-current={index === currentIndex ? "true" : undefined}
-                />
-              ))}
+              <div className="exp-dots">
+                {boatData.map((item, index) => (
+                  <button
+                    type="button"
+                    key={item.id}
+                    className={index === currentIndex ? "active" : ""}
+                    onClick={() => setCurrentIndex(index)}
+                    aria-label={`Go to ${item.title}`}
+                    aria-current={index === currentIndex ? "true" : undefined}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="exp-mobile-nav-btn"
+                onClick={handleNext}
+                aria-label="Next boat package"
+              >
+                →
+              </button>
             </div>
-
-            <button type="button" onClick={handleNext} aria-label="Next item">
-              →
-            </button>
           </div>
         )}
       </div>

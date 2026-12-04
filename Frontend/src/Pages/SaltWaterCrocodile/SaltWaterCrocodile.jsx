@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import "./SaltWaterCrocodile.css";
 import EnquireNow from "../../Components/EnquireNow/EnquireNow";
@@ -11,12 +10,42 @@ import crocImgFive from "../../assets/crocodile-5.jpeg";
 import crocImgSix from "../../assets/crocodile-6.jpeg";
 
 const galleryImages = [
-  { src: crocImgOne, title: "Estuarine Apex Predator Basking", location: "Dangmal Mudflat Riverbank", category: "Giant Croc Sighting" },
-  { src: crocImgTwo, title: "Crocodylus Porosus Hatchling Center", location: "Dangmal Breeding Research Facility", category: "Conservation Hub" },
-  { src: crocImgThree, title: "Suajore Tidal Creek Giant", location: "Suajore Mangrove Channels", category: "Creek Cruiser" },
-  { src: crocImgFour, title: "Territorial Delta Bull", location: "Baitarani Confluence Banks", category: "Deep Delta" },
-  { src: crocImgFive, title: "Camouflaged in Mangrove Roots", location: "Khola Creek Channel", category: "Mangrove Ambush" },
-  { src: crocImgSix, title: "20-Foot Delta Giant on Mudflats", location: "Bhitarkanika Core Riverbed", category: "Mega Fauna" },
+  {
+    src: crocImgOne,
+    title: "Estuarine Apex Predator Basking",
+    location: "Dangmal Mudflat Riverbank",
+    category: "Giant Croc Sighting",
+  },
+  {
+    src: crocImgTwo,
+    title: "Crocodylus Porosus Hatchling Center",
+    location: "Dangmal Breeding Research Facility",
+    category: "Conservation Hub",
+  },
+  {
+    src: crocImgThree,
+    title: "Suajore Tidal Creek Giant",
+    location: "Suajore Mangrove Channels",
+    category: "Creek Cruiser",
+  },
+  {
+    src: crocImgFour,
+    title: "Territorial Delta Bull",
+    location: "Baitarani Confluence Banks",
+    category: "Deep Delta",
+  },
+  {
+    src: crocImgFive,
+    title: "Camouflaged in Mangrove Roots",
+    location: "Khola Creek Channel",
+    category: "Mangrove Ambush",
+  },
+  {
+    src: crocImgSix,
+    title: "20-Foot Delta Giant on Mudflats",
+    location: "Bhitarkanika Core Riverbed",
+    category: "Mega Fauna",
+  },
 ];
 
 const navTabs = [
@@ -31,25 +60,30 @@ const safariPackages = [
     tag: "HIGHEST SIGHTING RATE",
     title: "Low-Tide Mudflat Creek Safari",
     route: "Khola Jetty → Dangmal Riverbed → Suajore Creeks → Return",
-    duration: "3.5 to 4 Hours (Tide Synchronized)",
-    highlights: "Basking saltwater crocodiles along mudflats, 16–20+ foot apex delta bulls, mangrove monitor lizards, and mudskippers.",
-    capacity: "Forest-Authorized Motor Vessels (Up to 8 / 14 / 20 Seats)",
+    duration: "3 to 3.5 Hours (Tide Synchronized)",
+    highlights:
+      "Basking saltwater crocodiles along mudflats, 16–20+ foot apex delta bulls, mangrove monitor lizards, and mudskippers.",
+    capacity: "18 Seater Authorized Boat",
   },
   {
     tag: "CONSERVATION & HERITAGE",
     title: "Dangmal Breeding & Museum Expedition",
-    route: "Khola Ghat → Dangmal Island Jetty → Captive Breeding Center → Core Delta",
-    duration: "4 to 5 Hours",
-    highlights: "Guided walk through the captive breeding & research center, white crocodile enclosures, museum, and river creek cruise.",
-    capacity: "Eco-Cruiser Vessel with Forest Certified Naturalist",
+    route:
+      "Khola Ghat → Dangmal Island Jetty → Captive Breeding Center → Core Delta",
+    duration: "3 to 3.5 Hours",
+    highlights:
+      "Guided walk through the captive breeding & research center, white crocodile enclosures, museum, and river creek cruise.",
+    capacity: "18 Seater Eco-Cruiser with Forest Naturalist",
   },
   {
     tag: "DEEP ESTUARY EXPEDITION",
-    title: "Gupti Estuary & Delta Confluence Tour",
-    route: "Gupti Gate → Brahmani & Baitarani Estuary → Habalikhati Edge",
+    title: "Jaynagar Estuary & Delta Confluence Tour",
+    route:
+      "Jaynagar Jetty → Brahmani & Baitarani Estuary → Habalikhati Edge",
     duration: "Full Day / 6–7 Hours (High Tide Dependent)",
-    highlights: "Open saltwater delta cruise, estuarine crocodile river runs, coastal creeks, and mudflat marine biodiversity.",
-    capacity: "High-Stability Marine Safari Cruiser (Up to 12 Pax)",
+    highlights:
+      "Open saltwater delta cruise, estuarine crocodile river runs, coastal creeks, and mudflat marine biodiversity.",
+    capacity: "18 Seater High-Stability Marine Cruiser",
   },
 ];
 
@@ -64,7 +98,7 @@ const crocPlanningFAQs = [
   },
   {
     q: "Is boat safari travel safe around giant saltwater crocodiles?",
-    a: "All vessels operated by Bhitarkanika Boat Service are strictly forest-authorized with high-walled rigid safety gunwales, licensed helmsmen trained in low-wake maneuvering, forest eco-guides, and lifejackets mandatory for every passenger.",
+    a: "All 18-seater vessels operated by Bhitarkanika Boat Service are strictly forest-authorized with high-walled rigid safety gunwales, licensed helmsmen trained in low-wake maneuvering, forest eco-guides, fire extinguishers, first-aid kits, and lifejackets mandatory for every passenger.",
   },
   {
     q: "When is the park closed for crocodile breeding and nesting?",
@@ -80,16 +114,12 @@ const SaltWaterCrocodile = () => {
   const [activeTab, setActiveTab] = useState("croc-safari");
   const [activeImage, setActiveImage] = useState(null);
   const [faqIndex, setFaqIndex] = useState(0);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [selectedPassengers, setSelectedPassengers] = useState(2);
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
 
-    if (tabId === "species-guide") setFaqIndex(0);
-
-    if (tabId === "book-safari") {
-      setFormSubmitted(false);
+    if (tabId === "species-guide") {
+      setFaqIndex(0);
     }
 
     document.getElementById("saltwater-crocodile")?.scrollIntoView({
@@ -110,7 +140,8 @@ const SaltWaterCrocodile = () => {
 
       if (event.key === "ArrowLeft") {
         setActiveImage(
-          (current) => (current - 1 + galleryImages.length) % galleryImages.length
+          (current) =>
+            (current - 1 + galleryImages.length) % galleryImages.length
         );
       }
     };
@@ -128,12 +159,12 @@ const SaltWaterCrocodile = () => {
     <section className="SaltWaterCrocodile" id="saltwater-crocodile">
       <div className="SaltWaterCrocodile__layout">
         <main className="SaltWaterCrocodile__main" key={activeTab}>
-          {/* CROCODILE SAFARI PAGE */}
+          {/* 1. CROCODILE SAFARI PAGE */}
           {activeTab === "croc-safari" && (
             <div className="SaltWaterCrocodile__viewPane">
               <div className="SaltWaterCrocodile__eyebrow">
                 <span className="SaltWaterCrocodile__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • ESTUARINE EXPEDITION</span>
+                <span>BHITARKANIKA BOAT BOOKING • ESTUARINE EXPEDITION</span>
               </div>
 
               <h1 className="SaltWaterCrocodile__pageTitle">
@@ -141,11 +172,12 @@ const SaltWaterCrocodile = () => {
               </h1>
 
               <p className="SaltWaterCrocodile__lead">
-                Journey through the brackish tidal labyrinth of Bhitarkanika National Park
-                aboard forest-authorized cruisers. Witness the world's largest living
-                reptiles—the estuarine crocodile (<em>Crocodylus porosus</em>)—basking along
-                exposed mudflats where the Brahmani, Baitarani, and Dhamra rivers merge with
-                the sea.
+                Journey through the brackish tidal labyrinth of Bhitarkanika
+                National Park aboard forest-authorized 18-seater cruisers.
+                Witness the world's largest living reptiles—the estuarine
+                crocodile (<em>Crocodylus porosus</em>)—basking along exposed
+                mudflats where the Brahmani, Baitarani, and Dhamra rivers merge
+                with the sea.
               </p>
 
               <figure className="SaltWaterCrocodile__heroFigure">
@@ -157,7 +189,8 @@ const SaltWaterCrocodile = () => {
                 <figcaption className="SaltWaterCrocodile__heroCaption">
                   <span className="SaltWaterCrocodile__heroCaptionDot" />
                   <span>
-                    Bhitarkanika Boat Service • Certified Helmsmen & Forest Department Naturalists
+                    Bhitarkanika Boat Service • Certified Helmsmen &amp; Forest
+                    Department Naturalists
                   </span>
                 </figcaption>
               </figure>
@@ -167,8 +200,9 @@ const SaltWaterCrocodile = () => {
                   <span className="SaltWaterCrocodile__specNum">01</span>
                   <h3>Peak Basking Hours</h3>
                   <p>
-                    Departures synchronized with daily low-tide cycles (6:30 AM – 10:30 AM
-                    and 1:30 PM – 4:30 PM) for clear sightings along exposed mudbanks.
+                    Departures synchronized with daily low-tide cycles (3 to 3.5
+                    hrs morning and afternoon slots) for clear sightings along
+                    exposed mudbanks.
                   </p>
                 </div>
 
@@ -176,8 +210,9 @@ const SaltWaterCrocodile = () => {
                   <span className="SaltWaterCrocodile__specNum">02</span>
                   <h3>Giant Delta Specimens</h3>
                   <p>
-                    Encounter world-record estuarine crocodiles exceeding 18 to 20 feet,
-                    including albino variants at the Dangmal Research Enclosure.
+                    Encounter world-record estuarine crocodiles exceeding 18 to
+                    20 feet, including albino variants at the Dangmal Research
+                    Enclosure.
                   </p>
                 </div>
 
@@ -185,22 +220,28 @@ const SaltWaterCrocodile = () => {
                   <span className="SaltWaterCrocodile__specNum">03</span>
                   <h3>Authorized Fleet Safety</h3>
                   <p>
-                    Heavy-duty, high-freeboard vessels fitted with approved lifejackets,
-                    safety railings, first-aid equipment, and low-RPM stealth propulsion.
+                    Heavy-duty 18-seater FRP vessels fitted with approved
+                    lifejackets, safety railings, fire extinguisher, first-aid
+                    equipment, and low-RPM propulsion.
                   </p>
                 </div>
               </div>
 
               <div className="SaltWaterCrocodile__packageSection">
                 <div className="SaltWaterCrocodile__subHeader">
-                  <span>EXPEDITIONS BY Bhitarkanika Boat Booking</span>
+                  <span>EXPEDITIONS BY BHITARKANIKA BOAT BOOKING</span>
                   <h2>Popular Estuarine Crocodile Cruises</h2>
                 </div>
 
                 <div className="SaltWaterCrocodile__packageGrid">
                   {safariPackages.map((pkg) => (
-                    <div key={pkg.title} className="SaltWaterCrocodile__packageCard">
-                      <span className="SaltWaterCrocodile__packageTag">{pkg.tag}</span>
+                    <div
+                      key={pkg.title}
+                      className="SaltWaterCrocodile__packageCard"
+                    >
+                      <span className="SaltWaterCrocodile__packageTag">
+                        {pkg.tag}
+                      </span>
                       <h3>{pkg.title}</h3>
                       <p className="SaltWaterCrocodile__packageRoute">
                         <strong>Route:</strong> {pkg.route}
@@ -209,7 +250,9 @@ const SaltWaterCrocodile = () => {
                         <span>⏱ {pkg.duration}</span>
                         <span>👥 {pkg.capacity}</span>
                       </div>
-                      <p className="SaltWaterCrocodile__packageDesc">{pkg.highlights}</p>
+                      <p className="SaltWaterCrocodile__packageDesc">
+                        {pkg.highlights}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -217,10 +260,14 @@ const SaltWaterCrocodile = () => {
 
               <div className="SaltWaterCrocodile__actionBanner">
                 <div>
-                  <h3>Ready to Spot Giant Crocodiles with Bhitarkanika Boat Booking?</h3>
+                  <h3>
+                    Ready to Spot Giant Crocodiles with Bhitarkanika Boat
+                    Booking?
+                  </h3>
                   <p>
-                    Pre-reserve private or shared safari boats to secure preferred gate
-                    clearance and certified naturalist allocation during prime basking windows.
+                    Pre-reserve an 18-seater safari boat to secure preferred
+                    gate clearance and certified naturalist allocation during
+                    prime basking windows (Oct – Feb).
                   </p>
                 </div>
                 <button
@@ -234,12 +281,12 @@ const SaltWaterCrocodile = () => {
             </div>
           )}
 
-          {/* SPECIES AND SIGHTING GUIDE */}
+          {/* 2. SPECIES AND SIGHTING GUIDE */}
           {activeTab === "species-guide" && (
             <div className="SaltWaterCrocodile__viewPane">
               <div className="SaltWaterCrocodile__eyebrow">
                 <span className="SaltWaterCrocodile__eyebrowLine" />
-                <span>FIELD ECOLOGY & TIDE LOGISTICS</span>
+                <span>FIELD ECOLOGY &amp; TIDE LOGISTICS</span>
               </div>
 
               <h1 className="SaltWaterCrocodile__pageTitle">
@@ -247,8 +294,9 @@ const SaltWaterCrocodile = () => {
               </h1>
 
               <p className="SaltWaterCrocodile__lead">
-                Learn how tidal fluctuations, solar hours, and estuary salinity shape the
-                behavior of India’s largest estuarine predators across Bhitarkanika.
+                Learn how tidal fluctuations, solar hours, and estuary salinity
+                shape the behavior of India’s largest estuarine predators across
+                Bhitarkanika.
               </p>
 
               <div className="SaltWaterCrocodile__planAccordion">
@@ -258,7 +306,9 @@ const SaltWaterCrocodile = () => {
                   return (
                     <div
                       key={item.q}
-                      className={`SaltWaterCrocodile__planItem ${isOpen ? "is-open" : ""}`}
+                      className={`SaltWaterCrocodile__planItem ${
+                        isOpen ? "is-open" : ""
+                      }`}
                     >
                       <button
                         type="button"
@@ -266,8 +316,11 @@ const SaltWaterCrocodile = () => {
                         className="SaltWaterCrocodile__planTrigger"
                         onClick={() => setFaqIndex(isOpen ? -1 : index)}
                       >
-                        <span>
-                          {String(index + 1).padStart(2, "0")}. {item.q}
+                        <span className="SaltWaterCrocodile__planIndex">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="SaltWaterCrocodile__planQuestion">
+                          {item.q}
                         </span>
                         <span className="SaltWaterCrocodile__planToggle">
                           {isOpen ? "−" : "+"}
@@ -275,7 +328,9 @@ const SaltWaterCrocodile = () => {
                       </button>
 
                       {isOpen && (
-                        <p className="SaltWaterCrocodile__planAnswer">{item.a}</p>
+                        <p className="SaltWaterCrocodile__planAnswer">
+                          {item.a}
+                        </p>
                       )}
                     </div>
                   );
@@ -286,25 +341,27 @@ const SaltWaterCrocodile = () => {
                 <h3>Prime Sighting Hotspots Across the Estuary</h3>
                 <ul>
                   <li>
-                    <strong>Khola to Dangmal Creek Channel:</strong> The primary river
-                    artery with shallow silt mudflats, providing the highest density of
-                    basking crocodiles during the midday sun.
+                    <strong>Khola to Dangmal Creek Channel:</strong> The primary
+                    river artery with shallow silt mudflats, providing the
+                    highest density of basking crocodiles during the midday sun.
                   </li>
                   <li>
-                    <strong>Suajore & Bhitarkanika Core Creek:</strong> Narrow mangrove
-                    passages offering close, calm views of territorial males and juveniles
-                    resting near root systems.
+                    <strong>Suajore &amp; Bhitarkanika Core Creek:</strong>{" "}
+                    Narrow mangrove passages offering close, calm views of
+                    territorial males and juveniles resting near root systems.
                   </li>
                   <li>
-                    <strong>Dangmal Crocodile Breeding Center:</strong> Forest Department
-                    research station featuring captive rearing tanks, white crocodile pools,
-                    and the skeletal remains of record-sized specimens.
+                    <strong>Dangmal Crocodile Breeding Center:</strong> Forest
+                    Department research station featuring captive rearing tanks,
+                    white crocodile pools, and the skeletal remains of
+                    record-sized specimens.
                   </li>
                 </ul>
                 <p className="SaltWaterCrocodile__routeNote">
-                  <strong>Annual Breeding Closure Advisory:</strong> Bhitarkanika National
-                  Park is strictly closed to visitors every year from{" "}
-                  <strong>May 1 to July 31</strong> during the peak crocodile nesting season.
+                  <strong>Annual Breeding Closure Advisory:</strong>{" "}
+                  Bhitarkanika National Park is strictly closed to visitors
+                  every year from <strong>May 1 to July 31</strong> during the
+                  peak crocodile nesting season.
                 </p>
               </div>
 
@@ -312,8 +369,9 @@ const SaltWaterCrocodile = () => {
                 <div>
                   <h3>Have Specific Group or Timing Inquiries?</h3>
                   <p>
-                    Speak with our dock managers at Bhitarkanika Boat Booking for updated
-                    daily tide charts, water levels, and private naturalist hire.
+                    Speak with our dock managers at Bhitarkanika Boat Booking
+                    for updated daily tide charts, water levels, and private
+                    naturalist hire.
                   </p>
                 </div>
                 <button
@@ -327,12 +385,12 @@ const SaltWaterCrocodile = () => {
             </div>
           )}
 
-          {/* BOOKING PAGE */}
+          {/* 3. BOOKING PAGE */}
           {activeTab === "book-safari" && (
             <div className="SaltWaterCrocodile__viewPane">
               <div className="SaltWaterCrocodile__eyebrow">
                 <span className="SaltWaterCrocodile__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • EXPEDITION DESK</span>
+                <span>BHITARKANIKA BOAT BOOKING • EXPEDITION DESK</span>
               </div>
 
               <h1 className="SaltWaterCrocodile__pageTitle">
@@ -340,21 +398,21 @@ const SaltWaterCrocodile = () => {
               </h1>
 
               <p className="SaltWaterCrocodile__lead">
-                Submit your planned travel dates and group size. Bhitarkanika Boat Booking
-                will verify tidal schedules, organize Forest Department clearances, and reserve
-                your boat.
+                Submit your planned travel dates and group size. Bhitarkanika
+                Boat Booking will verify tidal schedules, organize Forest
+                Department clearances, and reserve your boat.
               </p>
 
               <EnquireNow isInline={true} />
             </div>
           )}
 
-          {/* CROCODILE GALLERY */}
+          {/* 4. CROCODILE GALLERY */}
           {activeTab === "croc-gallery" && (
             <div className="SaltWaterCrocodile__viewPane">
               <div className="SaltWaterCrocodile__eyebrow">
                 <span className="SaltWaterCrocodile__eyebrowLine" />
-                <span>Bhitarkanika Boat Booking • FIELD GALLERY</span>
+                <span>BHITARKANIKA BOAT BOOKING • FIELD GALLERY</span>
               </div>
 
               <h1 className="SaltWaterCrocodile__pageTitle">
@@ -362,8 +420,9 @@ const SaltWaterCrocodile = () => {
               </h1>
 
               <p className="SaltWaterCrocodile__lead">
-                Explore photographs of saltwater crocodiles captured during Bhitarakanika Boat
-                Service expeditions along the mudflats, river bends, and breeding facilities.
+                Explore photographs of saltwater crocodiles captured during
+                Bhitarkanika Boat Service expeditions along the mudflats, river
+                bends, and breeding facilities.
               </p>
 
               <div className="SaltWaterCrocodile__galleryPageGrid">
@@ -424,7 +483,10 @@ const SaltWaterCrocodile = () => {
           </div>
 
           <div className="SaltWaterCrocodile__supportCard">
-            <div className="SaltWaterCrocodile__supportIcon" aria-hidden="true">
+            <div
+              className="SaltWaterCrocodile__supportIcon"
+              aria-hidden="true"
+            >
               <svg viewBox="0 0 24 24" fill="none">
                 <path
                   d="M5 13v-2a7 7 0 0 1 14 0v2"
@@ -432,23 +494,42 @@ const SaltWaterCrocodile = () => {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                 />
-                <rect x="3.5" y="11" width="4" height="7" rx="1.5"
-                  stroke="currentColor" strokeWidth="1.8" />
-                <rect x="16.5" y="11" width="4" height="7" rx="1.5"
-                  stroke="currentColor" strokeWidth="1.8" />
-                <path d="M18 18c0 2-2 3-5 3h-1"
-                  stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <rect
+                  x="3.5"
+                  y="11"
+                  width="4"
+                  height="7"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <rect
+                  x="16.5"
+                  y="11"
+                  width="4"
+                  height="7"
+                  rx="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="M18 18c0 2-2 3-5 3h-1"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
               </svg>
             </div>
 
             <div className="SaltWaterCrocodile__supportHeading">
-              <span>Bhitarkanika Boat Booking</span>
+              <span>BHITARKANIKA BOAT BOOKING</span>
               <h3>Need Tide Guidance?</h3>
             </div>
 
             <p>
-              Tidal levels dictate daily crocodile basking quality. Speak directly with our
-              dock operators for today's tide charts and departure schedules.
+              Tidal levels dictate daily crocodile basking quality. Speak
+              directly with our dock operators for today's tide charts and
+              departure schedules.
             </p>
 
             <button
@@ -497,23 +578,30 @@ const SaltWaterCrocodile = () => {
             </div>
 
             <div className="SaltWaterCrocodile__contactInfo">
-              <span className="SaltWaterCrocodile__contactInfoIcon" aria-hidden="true">
+              <span
+                className="SaltWaterCrocodile__contactInfoIcon"
+                aria-hidden="true"
+              >
                 📍
               </span>
               <div>
                 <strong>Primary Jetty Location</strong>
                 <p>
-                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha 754225
+                  Khola Entry Ghat, Rajnagar Block, Kendrapara District, Odisha
+                  754225
                 </p>
               </div>
             </div>
 
             <div className="SaltWaterCrocodile__contactInfo">
-              <span className="SaltWaterCrocodile__contactInfoIcon" aria-hidden="true">
+              <span
+                className="SaltWaterCrocodile__contactInfoIcon"
+                aria-hidden="true"
+              >
                 ✉
               </span>
               <div>
-                <strong>Official Bookings & Inquiries</strong>
+                <strong>Official Bookings &amp; Inquiries</strong>
                 <a href="mailto:safari@bhitarakanikaboatservice.com">
                   safari@bhitarakanikaboatservice.com
                 </a>
@@ -521,7 +609,10 @@ const SaltWaterCrocodile = () => {
             </div>
 
             <div className="SaltWaterCrocodile__contactInfo">
-              <span className="SaltWaterCrocodile__contactInfoIcon" aria-hidden="true">
+              <span
+                className="SaltWaterCrocodile__contactInfoIcon"
+                aria-hidden="true"
+              >
                 🕒
               </span>
               <div>
@@ -578,7 +669,8 @@ const SaltWaterCrocodile = () => {
                 type="button"
                 onClick={() =>
                   setActiveImage(
-                    (activeImage - 1 + galleryImages.length) % galleryImages.length
+                    (activeImage - 1 + galleryImages.length) %
+                      galleryImages.length
                   )
                 }
                 aria-label="Previous photograph"

@@ -9,7 +9,8 @@
   --nb-green: #07854b;
   --nb-green-hover: #056639;
   --nb-green-soft: #ecfdf5;
-  --nb-green-border: #c2e6d4;
+  --nb-green-mid: #d1fae5;
+  --nb-green-border: #a7f3d0;
   --nb-text: #0f172a;
   --nb-text-sub: #475569;
   --nb-text-muted: #64748b;
@@ -53,6 +54,7 @@
    ========================================================= */
 
 .navbar-container {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -101,7 +103,7 @@
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .navbar-link {
@@ -111,7 +113,7 @@
   justify-content: center;
   gap: 6px;
   height: 76px;
-  padding: 0 16px;
+  padding: 0 15px;
   color: var(--nb-text);
   background: transparent;
   border: none;
@@ -124,7 +126,6 @@
   transition: color 0.2s ease;
 }
 
-/* Bottom Active/Hover indicator line */
 .navbar-link::after {
   content: "";
   position: absolute;
@@ -157,31 +158,72 @@
 }
 
 /* =========================================================
-   SERVICES DROPDOWN ("Boat Booking")
+   HIGHLIGHTED "EXPLORE BHITARKANIKA" TRIGGER & DROPDOWN
    ========================================================= */
 
 .navbar-services {
   position: relative;
+  margin: 0 4px;
 }
 
 .navbar-services-trigger {
-  height: 76px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  margin: 0 4px;
+  border-radius: 999px;
+  border: 1px solid var(--nb-green-border);
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  color: var(--nb-green-hover);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(7, 133, 75, 0.1);
+  transition: var(--nb-transition);
+}
+
+.navbar-explore-icon {
+  color: var(--nb-green);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.navbar-services-trigger:hover,
+.navbar-services-trigger.is-active,
+.navbar-services-open .navbar-services-trigger {
+  background: linear-gradient(135deg, #07854b 0%, #056639 100%);
+  border-color: var(--nb-green);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(7, 133, 75, 0.25);
+}
+
+.navbar-services-trigger:hover .navbar-explore-icon,
+.navbar-services-trigger.is-active .navbar-explore-icon,
+.navbar-services-open .navbar-explore-icon {
+  color: #ffffff;
+  transform: rotate(25deg);
 }
 
 .navbar-chevron {
-  color: var(--nb-text-muted);
+  color: var(--nb-green);
   transition: transform 0.25s ease, color 0.2s ease;
 }
 
 .navbar-services-trigger:hover .navbar-chevron,
+.navbar-services-trigger.is-active .navbar-chevron,
 .navbar-services-open .navbar-chevron {
-  color: var(--nb-green);
+  color: #ffffff;
   transform: rotate(180deg);
 }
 
 .navbar-services-dropdown {
   position: absolute;
-  top: calc(100% - 2px);
+  top: calc(100% + 14px);
   left: 50%;
   transform: translateX(-50%) translateY(10px);
   z-index: 1000;
@@ -191,12 +233,22 @@
   background: #ffffff;
   border: 1px solid var(--nb-border);
   border-top: 3px solid var(--nb-green);
-  border-radius: 0 0 16px 16px;
+  border-radius: 16px;
   box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(0, 0, 0, 0.05);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+/* Invisible hover bridge so moving pointer from pill to dropdown never closes it */
+.navbar-services-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
 }
 
 @media (min-width: 993px) {
@@ -300,7 +352,6 @@
   flex-shrink: 0;
 }
 
-/* 24/7 Hotline Widget */
 .navbar-support {
   display: flex;
   align-items: center;
@@ -355,7 +406,6 @@
   white-space: nowrap;
 }
 
-/* "Book Your Boat" CTA Button */
 .navbar-book-button {
   display: inline-flex;
   align-items: center;
@@ -413,19 +463,27 @@
   justify-content: center;
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   padding: 0;
   border: 1px solid var(--nb-border);
   border-radius: 10px;
   background: #ffffff;
   color: var(--nb-text);
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: var(--nb-transition);
 }
 
 .navbar-mobile-toggle:hover {
   background: var(--nb-green-soft);
   color: var(--nb-green);
   border-color: var(--nb-green-border);
+}
+
+.navbar-mobile-toggle.is-open {
+  background: var(--nb-green);
+  color: #ffffff;
+  border-color: var(--nb-green);
+  box-shadow: 0 4px 12px rgba(7, 133, 75, 0.25);
 }
 
 /* =========================================================
@@ -441,6 +499,11 @@
   .navbar-link {
     padding: 0 11px;
     font-size: 13.5px;
+  }
+
+  .navbar-services-trigger {
+    padding: 0 12px;
+    font-size: 13px;
   }
 
   .navbar-right {
@@ -466,7 +529,6 @@
     display: none;
   }
 
-  /* Full screen or overlay drawer */
   .navbar-navigation {
     position: fixed;
     top: 76px;
@@ -476,21 +538,23 @@
     z-index: 9998;
     display: flex;
     flex-direction: column;
-    padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: 20px 18px calc(28px + env(safe-area-inset-bottom, 0px));
     background: #ffffff;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     border-top: 1px solid var(--nb-border);
-    transform: translateY(-100%);
+    transform: translateX(100%);
     opacity: 0;
     visibility: hidden;
-    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, visibility 0.28s ease;
+    pointer-events: none;
+    transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease, visibility 0.22s ease;
   }
 
   .navbar-navigation.navbar-navigation-open {
-    transform: translateY(0);
+    transform: translateX(0);
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
   }
 
   .navbar-links {
@@ -498,18 +562,19 @@
     flex-direction: column;
     align-items: stretch;
     width: 100%;
-    gap: 0;
+    gap: 4px;
   }
 
   .navbar-link {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     width: 100%;
-    height: 52px;
-    padding: 0 12px;
-    border-bottom: 1px solid var(--nb-line);
-    font-size: 16px;
+    height: 50px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border-bottom: none;
+    font-size: 15.5px;
     font-weight: 600;
   }
 
@@ -519,18 +584,30 @@
 
   .navbar-link-active {
     background: var(--nb-green-soft);
-    border-radius: 8px;
-    border-bottom-color: transparent;
+    color: var(--nb-green) !important;
   }
 
-  /* Services Dropdown on Mobile (Accordion) */
+  /* Highlighted Explore Bhitarkanika inside Mobile Menu */
   .navbar-services {
     width: 100%;
+    margin: 6px 0;
   }
 
   .navbar-services-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
-    height: 52px;
+    height: 50px;
+    margin: 0;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+
+  .navbar-services-trigger > span {
+    margin-right: auto;
+    margin-left: 4px;
   }
 
   .navbar-services-dropdown {
@@ -538,16 +615,19 @@
     transform: none;
     width: 100%;
     max-width: 100%;
-    padding: 12px 6px;
-    border: none;
-    border-radius: 0;
+    padding: 10px;
+    margin: 8px 0 6px;
+    border: 1px solid var(--nb-green-border);
+    border-radius: 12px;
     box-shadow: none;
-    background: #f8fafc;
-    border-radius: 10px;
-    margin: 4px 0 10px;
+    background: var(--nb-green-soft);
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    display: none;
+  }
+
+  .navbar-services-dropdown::before {
     display: none;
   }
 
@@ -568,6 +648,7 @@
     padding: 10px 12px;
     background: #ffffff;
     border: 1px solid var(--nb-line);
+    border-radius: 8px;
   }
 
   .navbar-service-title {
@@ -583,8 +664,8 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    margin-top: 24px;
-    padding-top: 20px;
+    margin-top: 20px;
+    padding-top: 18px;
     border-top: 1px solid var(--nb-border);
   }
 

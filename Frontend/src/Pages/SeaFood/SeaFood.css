@@ -1,18 +1,16 @@
-
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
-
-/* =========================================
-   MAIN COMPONENT
-========================================= */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 .SeaFood {
   --SeaFood-green: #158b58;
   --SeaFood-green-hover: #0f6f46;
   --SeaFood-forest: #08281e;
-  --SeaFood-ink: #142820;
-  --SeaFood-muted: #597164;
-  --SeaFood-line: #e1ede5;
-  --SeaFood-soft: #f4f8f5;
+  --SeaFood-ink: #132820;
+  --SeaFood-muted: #425a4e;
+  --SeaFood-line: #dcebe1;
+  --SeaFood-soft: #f4f9f6;
+  --SeaFood-mint: #79e3aa;
+  --SeaFood-wa: #25d366;
+  --SeaFood-wa-hover: #3be07b;
   --SeaFood-radius: 16px;
   --SeaFood-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -20,9 +18,10 @@
   margin: 0;
   color: var(--SeaFood-ink);
   background: #fff;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   overflow: hidden;
   overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
 }
 
 .SeaFood *,
@@ -38,19 +37,34 @@
   font: inherit;
 }
 
-.SeaFood button {
+.SeaFood button,
+.SeaFood a {
   -webkit-tap-highlight-color: transparent;
 }
 
 .SeaFood button:focus-visible,
+.SeaFood a:focus-visible,
 .SeaFood input:focus-visible,
-.SeaFood select:focus-visible {
-  outline: 3px solid rgba(21, 139, 88, 0.3);
+.SeaFood select:focus-visible,
+.SeaFood textarea:focus-visible {
+  outline: 3px solid rgba(21, 139, 88, 0.35);
   outline-offset: 3px;
 }
 
 .SeaFood img {
   max-width: 100%;
+}
+
+.SeaFood__icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+}
+
+.SeaFood__waIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 /* =========================================
@@ -59,7 +73,7 @@
 
 .SeaFood__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 0.95fr);
+  grid-template-columns: minmax(0, 1.85fr) minmax(310px, 0.95fr);
   align-items: stretch;
   width: 100%;
   max-width: 1540px;
@@ -79,7 +93,7 @@
   gap: 26px;
   align-self: stretch;
   padding: 65px clamp(20px, 3vw, 44px) 80px;
-  background: #f7faf8;
+  background: radial-gradient(circle at 100% 0, rgba(21, 139, 88, 0.06), transparent 40%), #f7faf8;
   border-left: 1px solid var(--SeaFood-line);
 }
 
@@ -96,7 +110,6 @@
     opacity: 0;
     transform: translateY(14px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -113,15 +126,15 @@
   gap: 12px;
   margin-bottom: 16px;
   color: var(--SeaFood-green);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  line-height: 1.7;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  line-height: 1.6;
 }
 
 .SeaFood__eyebrowLine {
-  width: 28px;
-  height: 2px;
+  width: 32px;
+  height: 2.5px;
   flex-shrink: 0;
   border-radius: 2px;
   background: var(--SeaFood-green);
@@ -131,26 +144,27 @@
   margin: 0;
   color: var(--SeaFood-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(32px, 3.8vw, 50px);
-  font-weight: 700;
-  line-height: 1.16;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.8px;
 }
 
 .SeaFood__pageTitle > span {
   display: block;
-  margin-top: 5px;
+  margin-top: 6px;
   color: var(--SeaFood-green);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .SeaFood__lead {
-  max-width: 760px;
-  margin: 18px 0 32px;
+  max-width: 780px;
+  margin: 20px 0 34px;
   color: var(--SeaFood-muted);
-  font-size: 14px;
-  line-height: 1.9;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.85;
 }
 
 /* =========================================
@@ -159,11 +173,19 @@
 
 .SeaFood__heroFigure {
   position: relative;
-  margin: 0 0 38px;
+  margin: 0 0 24px;
   overflow: hidden;
-  border-radius: var(--SeaFood-radius);
+  border-radius: 20px;
   background: #e6eee8;
-  box-shadow: 0 16px 38px -12px rgba(10, 45, 34, 0.15);
+  box-shadow: 0 22px 46px -16px rgba(10, 45, 34, 0.28);
+}
+
+.SeaFood__heroFigure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4, 24, 17, 0.58), transparent 48%);
+  pointer-events: none;
 }
 
 .SeaFood__heroImage {
@@ -178,31 +200,100 @@
   transform: scale(1.035);
 }
 
+.SeaFood__heroChip {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--SeaFood-forest);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  box-shadow: 0 6px 18px rgba(8, 40, 30, 0.16);
+}
+
+.SeaFood__heroChip .SeaFood__icon {
+  color: var(--SeaFood-green);
+}
+
 .SeaFood__heroCaption {
   position: absolute;
+  z-index: 2;
   right: 16px;
   bottom: 16px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   max-width: calc(100% - 32px);
-  padding: 11px 16px;
+  padding: 11px 18px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 30px;
-  background: rgba(7, 35, 26, 0.86);
+  background: rgba(7, 35, 26, 0.88);
   color: #fff;
-  font-size: 11px;
-  line-height: 1.6;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .SeaFood__heroCaptionDot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #73e6a8;
-  box-shadow: 0 0 0 4px rgba(115, 230, 168, 0.2);
+  background: var(--SeaFood-mint);
+  box-shadow: 0 0 0 4px rgba(115, 230, 168, 0.25);
+}
+
+/* =========================================
+   STATS STRIP (HIGHLIGHTED)
+========================================= */
+
+.SeaFood__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 34px;
+  border: 1.5px solid #cde4d5;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
+  box-shadow: 0 12px 30px -14px rgba(10, 45, 34, 0.18);
+  overflow: hidden;
+}
+
+.SeaFood__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 14px;
+  text-align: center;
+}
+
+.SeaFood__stat + .SeaFood__stat {
+  border-left: 1px solid var(--SeaFood-line);
+}
+
+.SeaFood__stat strong {
+  color: var(--SeaFood-green);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+.SeaFood__stat span {
+  color: var(--SeaFood-forest);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
 /* =========================================
@@ -212,26 +303,23 @@
 .SeaFood__featureGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
   margin-bottom: 42px;
 }
 
 .SeaFood__specBox {
   min-width: 0;
-  padding: 24px 19px;
+  padding: 26px 22px;
   border: 1px solid var(--SeaFood-line);
-  border-radius: 13px;
+  border-radius: 16px;
   background: var(--SeaFood-soft);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .SeaFood__specBox:hover {
   transform: translateY(-4px);
-  border-color: #b7ddc5;
-  box-shadow: 0 12px 28px rgba(10, 45, 34, 0.07);
+  border-color: #a9d9bc;
+  box-shadow: 0 14px 30px rgba(10, 45, 34, 0.08);
 }
 
 .SeaFood__specNum {
@@ -239,92 +327,99 @@
   margin-bottom: 12px;
   color: var(--SeaFood-green);
   font-family: "Cinzel", serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .SeaFood__specBox h3 {
-  margin: 0 0 9px;
+  margin: 0 0 10px;
   color: var(--SeaFood-forest);
-  font-size: 15px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18.5px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .SeaFood__specBox p {
   margin: 0;
   color: var(--SeaFood-muted);
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.75;
 }
 
 /* =========================================
-   SECTION HEADINGS
+   SECTION HEADINGS & PACKAGE CARDS
 ========================================= */
 
 .SeaFood__subHeader {
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .SeaFood__subHeader > span {
   color: var(--SeaFood-green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
 }
 
 .SeaFood__subHeader h2 {
   margin: 7px 0 0;
   color: var(--SeaFood-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(21px, 2.5vw, 27px);
-  line-height: 1.35;
+  font-size: 30px;
+  font-weight: 800;
 }
 
 .SeaFood__packageSection {
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
-
-/* =========================================
-   PACKAGE CARDS
-========================================= */
 
 .SeaFood__packageGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 17px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .SeaFood__packageCard {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
-  padding: 23px 20px;
-  border: 1px solid var(--SeaFood-line);
-  border-radius: 13px;
+  padding: 26px 20px 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--SeaFood-line);
+  border-radius: 18px;
   background: #fff;
-  transition:
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: transform 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.SeaFood__packageCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--SeaFood-green), var(--SeaFood-mint));
 }
 
 .SeaFood__packageCard:hover {
-  transform: translateY(-3px);
-  border-color: #a4d7b7;
-  box-shadow: 0 10px 24px rgba(10, 45, 34, 0.06);
+  transform: translateY(-5px);
+  border-color: #96d1ad;
+  box-shadow: 0 18px 36px -10px rgba(10, 45, 34, 0.16);
 }
 
 .SeaFood__packageTag {
   display: inline-block;
   align-self: flex-start;
   margin-bottom: 12px;
-  padding: 5px 10px;
-  border-radius: 4px;
-  background: #e7f5ed;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: #e5f6ec;
   color: var(--SeaFood-green);
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 800;
   letter-spacing: 1px;
 }
 
@@ -332,19 +427,22 @@
   margin: 0 0 10px;
   color: var(--SeaFood-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 17px;
-  line-height: 1.5;
-}
-
-.SeaFood__packageCard > p {
-  margin: 0;
-  color: var(--SeaFood-muted);
-  font-size: 11.5px;
-  line-height: 1.8;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
 .SeaFood__packageRoute {
-  margin: 0 0 12px !important;
+  margin: 0 0 14px;
+  color: var(--SeaFood-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.SeaFood__packageRoute strong {
+  color: var(--SeaFood-forest);
+  font-weight: 800;
 }
 
 .SeaFood__packageMeta {
@@ -352,223 +450,135 @@
   flex-direction: column;
   gap: 8px;
   padding: 12px 0;
-  margin: 4px 0 13px;
-  border-top: 1px dashed var(--SeaFood-line);
-  border-bottom: 1px dashed var(--SeaFood-line);
+  margin-bottom: 12px;
+  border-top: 1px dashed #c8dfd0;
+  border-bottom: 1px dashed #c8dfd0;
   color: var(--SeaFood-forest);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.7;
-}
-
-.SeaFood__textLink {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 9px;
-  margin-top: 18px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--SeaFood-green);
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: gap 0.25s ease;
-}
-
-.SeaFood__textLink:hover {
-  gap: 15px;
-}
-
-/* =========================================
-   GUIDE SECTION
-========================================= */
-
-.SeaFood__guideGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 35px 0;
-}
-
-.SeaFood__guideCard {
-  min-width: 0;
-  padding: 23px 19px;
-  border: 1px solid var(--SeaFood-line);
-  border-radius: 13px;
-  background: var(--SeaFood-soft);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.SeaFood__guideCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(10, 45, 34, 0.07);
-}
-
-.SeaFood__guideNumber {
-  display: inline-block;
-  margin-bottom: 14px;
-  color: var(--SeaFood-green);
-  font-family: "Cinzel", serif;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
 }
 
-.SeaFood__guideCard h3 {
-  margin: 0 0 10px;
-  color: var(--SeaFood-forest);
-  font-size: 14px;
-  line-height: 1.6;
+.SeaFood__packageMeta > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.5;
 }
 
-.SeaFood__guideCard p {
-  margin: 0;
+.SeaFood__packageMeta .SeaFood__icon {
+  color: var(--SeaFood-green);
+}
+
+.SeaFood__packageDesc {
+  margin: 0 0 20px;
   color: var(--SeaFood-muted);
-  font-size: 12px;
-  line-height: 1.85;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
 }
 
-/* =========================================
-   FAQ SECTION
-========================================= */
-
-.SeaFood__faqSection {
-  margin: 42px 0;
-}
-
-.SeaFood__faqList {
+.SeaFood__packageActions {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 9px;
+  margin-top: auto;
 }
 
-.SeaFood__faqItem {
-  overflow: hidden;
-  border: 1px solid var(--SeaFood-line);
-  border-radius: 11px;
-  background: #fff;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.SeaFood__faqItem.is-open {
-  border-color: #a4d7b7;
-  box-shadow: 0 8px 20px rgba(10, 45, 34, 0.05);
-}
-
-.SeaFood__faqQuestion {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 17px 19px;
-  border: 0;
-  background: #fff;
-  color: var(--SeaFood-forest);
-  text-align: left;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.7;
-  cursor: pointer;
-  transition: background 0.25s ease;
-}
-
-.SeaFood__faqQuestion:hover {
-  background: #f8fbf9;
-}
-
-.SeaFood__faqQuestion > span:last-child {
-  display: flex;
-  width: 27px;
-  height: 27px;
-  flex-shrink: 0;
+.SeaFood__pkgBtn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: #e7f5ed;
-  color: var(--SeaFood-green);
-  font-size: 18px;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--SeaFood-forest);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.SeaFood__faqAnswer {
-  padding: 0 19px 19px;
+.SeaFood__pkgBtn:hover {
+  transform: translateY(-2px);
+  background: var(--SeaFood-green);
+  box-shadow: 0 8px 18px rgba(21, 139, 88, 0.28);
 }
 
-.SeaFood__faqAnswer p {
-  margin: 0;
-  color: var(--SeaFood-muted);
-  font-size: 12px;
-  line-height: 1.9;
+.SeaFood__pkgBtn--wa {
+  border-color: #b4e8c7;
+  background: #effaf3;
+  color: #0b5a34;
+}
+
+.SeaFood__pkgBtn--wa:hover {
+  border-color: var(--SeaFood-wa);
+  background: var(--SeaFood-wa);
+  color: #052e1c;
+  box-shadow: 0 8px 18px rgba(37, 211, 102, 0.3);
 }
 
 /* =========================================
-   GUIDE CTA
+   ACTION BANNER & BUTTONS
 ========================================= */
 
-.SeaFood__guideCTA {
+.SeaFood__actionBanner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
-  margin-top: 35px;
-  padding: 28px;
-  border-radius: var(--SeaFood-radius);
-  background: linear-gradient(135deg, #0e3d2e, #061c14);
+  gap: 24px;
+  margin-top: 20px;
+  padding: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background: radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.2), transparent 45%),
+    linear-gradient(135deg, #0e3d2e, #061c14);
   color: #fff;
+  box-shadow: 0 22px 44px -18px rgba(6, 28, 20, 0.5);
 }
 
-.SeaFood__guideCTA > div {
-  min-width: 0;
-}
-
-.SeaFood__guideCTA > div > span {
-  display: block;
-  margin-bottom: 10px;
-  color: #a8d5b5;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-.SeaFood__guideCTA h3 {
-  margin: 0 0 9px;
+.SeaFood__actionBanner h3 {
+  margin: 0 0 8px;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 21px;
-  line-height: 1.4;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-.SeaFood__guideCTA p {
+.SeaFood__actionBanner p {
   margin: 0;
-  color: #b7d6c6;
-  font-size: 12px;
-  line-height: 1.8;
+  color: #c4e0d1;
+  font-size: 13.5px;
+  line-height: 1.75;
 }
 
-/* =========================================
-   PRIMARY BUTTON
-========================================= */
+.SeaFood__bannerActions {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 10px;
+}
 
 .SeaFood__btnPrimary {
   display: inline-flex;
-  min-height: 45px;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 12px 22px;
+  padding: 13px 24px;
   border: 1px solid transparent;
   border-radius: 30px;
   background: var(--SeaFood-green);
   color: #fff;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .SeaFood__btnPrimary:hover {
@@ -577,237 +587,118 @@
   box-shadow: 0 8px 22px rgba(21, 139, 88, 0.3);
 }
 
-/* =========================================
-   BOOKING FORM
-========================================= */
-
-.SeaFood__form {
-  width: 100%;
-  padding: 30px;
-  border: 1px solid var(--SeaFood-line);
-  border-radius: var(--SeaFood-radius);
-  background: var(--SeaFood-soft);
-  box-shadow: 0 12px 35px rgba(10, 45, 34, 0.04);
-}
-
-.SeaFood__formHeading {
-  margin-bottom: 27px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--SeaFood-line);
-}
-
-.SeaFood__formHeading > span {
-  color: var(--SeaFood-green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.SeaFood__formHeading h3 {
-  margin: 8px 0;
-  color: var(--SeaFood-forest);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 25px;
-  line-height: 1.4;
-}
-
-.SeaFood__formHeading p {
-  margin: 0;
-  color: var(--SeaFood-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.SeaFood__formGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 18px;
-}
-
-.SeaFood__inputGroup {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.SeaFood__inputGroup--full {
-  grid-column: 1 / -1;
-}
-
-.SeaFood__inputGroup label {
-  color: var(--SeaFood-forest);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
-
-.SeaFood__inputGroup label span {
-  color: #84948a;
-  font-size: 10px;
-  font-weight: 500;
-}
-
-.SeaFood__inputGroup input,
-.SeaFood__inputGroup select {
-  width: 100%;
-  min-width: 0;
-  min-height: 47px;
-  padding: 12px 14px;
-  border: 1px solid #d4e2d8;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--SeaFood-ink);
-  font-size: 12px;
-  line-height: 1.6;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.SeaFood__inputGroup input::placeholder {
-  color: #98a99e;
-  opacity: 1;
-}
-
-.SeaFood__inputGroup input:focus,
-.SeaFood__inputGroup select:focus {
-  border-color: var(--SeaFood-green);
-  box-shadow: 0 0 0 3px rgba(21, 139, 88, 0.12);
-  outline: none;
-}
-
-.SeaFood__inputGroup select {
-  cursor: pointer;
-}
-
-.SeaFood__inputGroup input[type="date"] {
-  color-scheme: light;
-}
-
-/* =========================================
-   DINER SELECTION
-========================================= */
-
-.SeaFood__passengerGrid {
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+.SeaFood__btnWhatsApp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   gap: 9px;
-  width: 100%;
+  padding: 13px 24px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background: var(--SeaFood-wa);
+  color: #052e1c;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.SeaFood__passengerBtn {
+.SeaFood__btnWhatsApp:hover {
+  transform: translateY(-2px);
+  background: var(--SeaFood-wa-hover);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+}
+
+/* =========================================
+   FAQ ACCORDION
+========================================= */
+
+.SeaFood__faqSection {
+  margin: 42px 0;
+}
+
+.SeaFood__planAccordion {
   display: flex;
-  min-width: 0;
-  min-height: 42px;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.SeaFood__planItem {
+  overflow: hidden;
+  border: 1px solid var(--SeaFood-line);
+  border-radius: 14px;
+  background: #fff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.SeaFood__planItem.is-open {
+  border-color: #a4d7b7;
+  box-shadow: 0 10px 24px rgba(10, 45, 34, 0.07);
+}
+
+.SeaFood__planTrigger {
+  display: flex;
+  width: 100%;
   align-items: center;
-  justify-content: center;
-  padding: 7px;
-  border: 1px solid #d5e4da;
-  border-radius: 8px;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 0;
   background: #fff;
   color: var(--SeaFood-forest);
-  font-size: 12px;
+  text-align: left;
+  font-size: 14.5px;
   font-weight: 700;
+  line-height: 1.6;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: background 0.25s ease;
 }
 
-.SeaFood__passengerBtn:hover {
-  transform: translateY(-2px);
-  border-color: var(--SeaFood-green);
+.SeaFood__planTrigger:hover {
+  background: #f8fbf9;
+}
+
+.SeaFood__planIndex {
+  flex-shrink: 0;
   color: var(--SeaFood-green);
-}
-
-.SeaFood__passengerBtn.is-active {
-  border-color: var(--SeaFood-green);
-  background: var(--SeaFood-green);
-  color: #fff;
-  box-shadow: 0 5px 13px rgba(21, 139, 88, 0.2);
-}
-
-.SeaFood__passengerHint {
-  display: block;
-  margin-top: 10px;
-  color: var(--SeaFood-muted);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-/* =========================================
-   FORM SUBMIT
-========================================= */
-
-.SeaFood__submitBtn {
-  display: inline-flex;
-  width: 100%;
-  min-height: 50px;
-  align-items: center;
-  justify-content: center;
-  margin-top: 8px;
-  padding: 14px 24px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--SeaFood-green);
-  color: #fff;
-  font-size: 12px;
+  font-family: "Cinzel", serif;
+  font-size: 14px;
   font-weight: 700;
-  cursor: pointer;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
 }
 
-.SeaFood__submitBtn:hover {
-  transform: translateY(-2px);
-  background: var(--SeaFood-green-hover);
-  box-shadow: 0 10px 24px rgba(21, 139, 88, 0.22);
+.SeaFood__planQuestion {
+  flex: 1;
+  min-width: 0;
 }
 
-/* =========================================
-   FORM SUCCESS
-========================================= */
-
-.SeaFood__formSuccess {
-  padding: 45px 28px;
-  border: 1px solid #bce2cb;
-  border-radius: var(--SeaFood-radius);
-  background: var(--SeaFood-soft);
-  text-align: center;
-}
-
-.SeaFood__checkIcon {
+.SeaFood__planToggle {
   display: inline-flex;
-  width: 58px;
-  height: 58px;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  margin-bottom: 17px;
   border-radius: 50%;
+  background: #edf7f0;
+  color: var(--SeaFood-green);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.SeaFood__planItem.is-open .SeaFood__planToggle {
   background: var(--SeaFood-green);
   color: #fff;
-  font-size: 27px;
-  font-weight: 700;
 }
 
-.SeaFood__formSuccess h3 {
-  margin: 0 0 12px;
-  color: var(--SeaFood-forest);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 25px;
-}
-
-.SeaFood__formSuccess p {
-  max-width: 550px;
-  margin: 0 auto 23px;
+.SeaFood__planAnswer {
+  margin: 0;
+  padding: 0 20px 22px 54px;
   color: var(--SeaFood-muted);
-  font-size: 12px;
-  line-height: 1.9;
+  font-size: 14px;
+  line-height: 1.85;
 }
 
 /* =========================================
@@ -830,11 +721,17 @@
   overflow: hidden;
   aspect-ratio: 4 / 4.5;
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #0d2a1f;
   text-align: left;
   cursor: pointer;
   isolation: isolate;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.SeaFood__galleryPageCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 36px -14px rgba(6, 28, 20, 0.5);
 }
 
 .SeaFood__galleryPageCard > img {
@@ -858,7 +755,7 @@
   justify-content: flex-end;
   align-items: flex-start;
   gap: 6px;
-  padding: 15px;
+  padding: 16px;
   background: linear-gradient(
     180deg,
     transparent 20%,
@@ -869,155 +766,28 @@
 }
 
 .SeaFood__galleryCardOverlay > span:first-child {
-  color: #79e3aa;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
+  color: var(--SeaFood-mint);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
 }
 
 .SeaFood__galleryCardTitle {
   color: #fff;
-  font-size: 13px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .SeaFood__galleryLocation {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: #d4e6dc;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-/* =========================================
-   LIGHTBOX
-========================================= */
-
-.SeaFood__lightbox {
-  position: fixed;
-  z-index: 99999;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  background: rgba(3, 16, 11, 0.94);
-  backdrop-filter: blur(9px);
-  animation: SeaFood-lightboxFade 0.25s ease both;
-}
-
-@keyframes SeaFood-lightboxFade {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-.SeaFood__lightboxBox {
-  position: relative;
-  width: min(950px, 100%);
-  max-height: 90vh;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 15px;
-  background: #102b20;
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
-}
-
-.SeaFood__lightboxBox > img {
-  display: block;
-  width: 100%;
-  max-height: 65vh;
-  object-fit: contain;
-  background: #061b12;
-}
-
-.SeaFood__lightboxClose {
-  position: absolute;
-  z-index: 3;
-  top: 15px;
-  right: 15px;
-  display: flex;
-  width: 39px;
-  height: 39px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.65);
-  color: #fff;
-  font-size: 17px;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.SeaFood__lightboxClose:hover {
-  transform: rotate(90deg);
-  background: var(--SeaFood-green);
-}
-
-.SeaFood__lightboxCaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 19px 22px;
-  color: #fff;
-}
-
-.SeaFood__lightboxCaption > div > span {
-  color: #8bdca8;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.SeaFood__lightboxCaption h3 {
-  margin: 6px 0;
-  color: #fff;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 19px;
-  line-height: 1.4;
-}
-
-.SeaFood__lightboxCaption small {
-  color: #c0d3c7;
   font-size: 11px;
-}
-
-.SeaFood__lightboxCount {
-  flex-shrink: 0;
-  color: #a8c878;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.SeaFood__lightboxControls {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 0 22px 20px;
-}
-
-.SeaFood__lightboxControls button {
-  padding: 10px 17px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 25px;
-  background: transparent;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.SeaFood__lightboxControls button:hover {
-  border-color: var(--SeaFood-green);
-  background: var(--SeaFood-green);
+  line-height: 1.5;
 }
 
 /* =========================================
@@ -1026,25 +796,25 @@
 
 .SeaFood__sideBox {
   min-width: 0;
-  padding: 27px 23px;
+  padding: 24px;
   border: 1px solid var(--SeaFood-line);
-  border-radius: var(--SeaFood-radius);
+  border-radius: 16px;
   background: #fff;
-  box-shadow: 0 6px 20px rgba(10, 45, 34, 0.035);
+  box-shadow: 0 12px 28px -20px rgba(10, 45, 34, 0.2);
 }
 
 .SeaFood__sideTitle {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 21px;
+  gap: 10px;
+  margin-bottom: 19px;
 }
 
 .SeaFood__sideTitle > span {
   width: 4px;
-  height: 26px;
+  height: 22px;
   flex-shrink: 0;
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--SeaFood-green);
 }
 
@@ -1052,9 +822,9 @@
   margin: 0;
   color: var(--SeaFood-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 /* =========================================
@@ -1072,35 +842,37 @@
   width: 100%;
   min-height: 49px;
   align-items: center;
-  gap: 13px;
-  padding: 13px 15px;
+  gap: 12px;
+  padding: 13px 14px;
   border: 1px solid transparent;
-  border-radius: 9px;
-  background: #f3f7f4;
-  color: #2b4035;
+  border-radius: 10px;
+  background: #f7faf8;
+  color: var(--SeaFood-ink);
   text-align: left;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.6;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
   cursor: pointer;
-  transition:
-    background 0.25s var(--SeaFood-ease),
-    color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .SeaFood__navArrow {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
   color: var(--SeaFood-green);
-  font-size: 15px;
-  transition: transform 0.25s ease;
 }
 
 .SeaFood__serviceNav button:hover {
   transform: translateX(3px);
-  background: #e7f3ec;
-  color: var(--SeaFood-forest);
+  border-color: #cce7d5;
+  background: #edf8f1;
+  color: var(--SeaFood-green);
 }
 
 .SeaFood__serviceNav button.is-highlighted {
@@ -1112,41 +884,36 @@
 }
 
 .SeaFood__serviceNav button.is-highlighted .SeaFood__navArrow {
-  transform: translate(2px, -2px);
+  background: rgba(255, 255, 255, 0.2);
   color: #fff;
 }
 
 /* =========================================
-   SUPPORT CARD
+   SUPPORT CARD (→ WhatsApp)
 ========================================= */
 
 .SeaFood__supportCard {
   position: relative;
   overflow: hidden;
-  padding: 29px 24px;
+  padding: 28px 24px 24px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--SeaFood-radius);
-  background:
-    radial-gradient(
-      circle at 100% 0,
-      rgba(33, 181, 115, 0.17),
-      transparent 45%
-    ),
-    linear-gradient(135deg, #0e3d2e, #061c14);
+  border-radius: 18px;
+  background: radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.26), transparent 50%),
+    linear-gradient(155deg, #0d3829, #061c14);
   color: #fff;
+  box-shadow: 0 20px 40px -14px rgba(6, 28, 20, 0.36);
 }
 
 .SeaFood__supportIcon {
   display: flex;
-  width: 47px;
-  height: 47px;
+  width: 48px;
+  height: 48px;
   align-items: center;
   justify-content: center;
-  margin-bottom: 19px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.09);
-  color: #a8e3b8;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--SeaFood-mint);
 }
 
 .SeaFood__supportIcon svg {
@@ -1154,110 +921,170 @@
   height: 24px;
 }
 
+.SeaFood__supportHeading {
+  margin-top: 18px;
+}
+
 .SeaFood__supportHeading > span {
-  color: #9ad5ad;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
+  color: var(--SeaFood-mint);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
 }
 
 .SeaFood__supportHeading h3 {
-  margin: 8px 0 12px;
+  margin: 6px 0 0;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 22px;
-  line-height: 1.4;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .SeaFood__supportCard > p {
-  margin: 0 0 22px;
-  color: #c1d8c8;
-  font-size: 11.5px;
-  line-height: 1.9;
+  margin: 12px 0 0;
+  color: #c2ded0;
+  font-size: 13px;
+  line-height: 1.75;
 }
 
-.SeaFood__supportLink {
+.SeaFood__supportWa {
   display: flex;
-  width: 100%;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 13px;
+  margin-top: 22px;
   padding: 13px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease;
+  border-radius: 14px;
+  background: var(--SeaFood-wa);
+  color: #052e1c;
+  text-decoration: none;
+  box-shadow: 0 12px 26px -8px rgba(37, 211, 102, 0.55);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
-.SeaFood__supportLink:hover {
-  border-color: #8bdca8;
-  background: var(--SeaFood-green);
+.SeaFood__supportWa:hover {
+  transform: translateY(-3px);
+  background: var(--SeaFood-wa-hover);
+  box-shadow: 0 16px 30px -8px rgba(37, 211, 102, 0.7);
+}
+
+.SeaFood__waBadge {
+  position: relative;
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #052e1c;
+  color: var(--SeaFood-wa);
+}
+
+.SeaFood__waBadge .SeaFood__waIcon {
+  width: 22px;
+  height: 22px;
+}
+
+.SeaFood__waBadge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #052e1c;
+  animation: SeaFood-waPulse 2.2s ease-out infinite;
+}
+
+@keyframes SeaFood-waPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.SeaFood__waText {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.SeaFood__waText strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.SeaFood__waText small {
+  color: rgba(5, 46, 28, 0.8);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.SeaFood__waArrow {
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 0.25s ease;
+}
+
+.SeaFood__supportWa:hover .SeaFood__waArrow {
+  transform: translate(2px, -2px);
 }
 
 /* =========================================
-   DOWNLOAD / QUICK LINKS
+   QUICK LINKS
 ========================================= */
 
 .SeaFood__downloadGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 11px;
+  gap: 10px;
 }
 
 .SeaFood__downloadGrid button {
   display: flex;
   min-width: 0;
-  min-height: 125px;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  gap: 8px;
-  padding: 15px;
+  gap: 7px;
+  padding: 14px;
   border: 1px solid var(--SeaFood-line);
-  border-radius: 10px;
-  background: #f7faf8;
+  border-radius: 11px;
+  background: #f8fbf9;
   color: var(--SeaFood-forest);
   text-align: left;
   cursor: pointer;
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    transform 0.25s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.SeaFood__downloadGrid button:hover,
-.SeaFood__downloadGrid button.is-active-btn {
-  transform: translateY(-3px);
-  border-color: #a4d7b7;
-  background: #eaf6ee;
+.SeaFood__downloadGrid button.is-active-btn,
+.SeaFood__downloadGrid button:hover {
+  transform: translateY(-2px);
+  border-color: #a8d8ba;
+  background: #edf8f1;
 }
 
 .SeaFood__downloadIcon {
-  display: flex;
-  width: 30px;
-  height: 30px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 7px;
-  background: #dff0e5;
   color: var(--SeaFood-green);
   font-family: "Cinzel", serif;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .SeaFood__downloadGrid strong {
-  font-size: 11px;
-  line-height: 1.4;
+  font-size: 12px;
 }
 
 .SeaFood__downloadGrid small {
   color: var(--SeaFood-muted);
-  font-size: 10px;
+  font-size: 10.5px;
 }
 
 /* =========================================
@@ -1269,36 +1096,36 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--SeaFood-line);
+  border-bottom: 1px solid #edf2ee;
 }
 
 .SeaFood__contactInfo:last-child {
-  padding-bottom: 0;
   border-bottom: 0;
 }
 
 .SeaFood__contactInfoIcon {
   display: flex;
-  width: 35px;
-  height: 35px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 9px;
-  background: #eaf5ee;
-  font-size: 15px;
+  border-radius: 10px;
+  background: #edf7f0;
+  color: var(--SeaFood-green);
 }
 
-.SeaFood__contactInfo > div {
-  min-width: 0;
+.SeaFood__contactInfoIcon--wa {
+  background: #e2f9e9;
+  color: #0a6938;
 }
 
 .SeaFood__contactInfo strong {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   color: var(--SeaFood-forest);
-  font-size: 11px;
-  font-weight: 800;
+  font-size: 12.5px;
+  font-weight: 700;
 }
 
 .SeaFood__contactInfo p,
@@ -1306,23 +1133,175 @@
   display: block;
   margin: 0;
   color: var(--SeaFood-muted);
-  font-size: 10.5px;
-  line-height: 1.8;
-  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.65;
   overflow-wrap: anywhere;
 }
 
-.SeaFood__contactInfo a:hover {
+.SeaFood__contactInfo a {
   color: var(--SeaFood-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.SeaFood__contactInfo a:hover {
+  text-decoration: underline;
 }
 
 /* =========================================
-   TABLET RESPONSIVE
+   LIGHTBOX
+========================================= */
+
+.SeaFood__lightbox {
+  position: fixed;
+  z-index: 999999;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 18px;
+  background: rgba(3, 18, 12, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.SeaFood__lightboxBox {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  max-height: 95vh;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  background: #082218;
+  scrollbar-width: thin;
+}
+
+.SeaFood__lightboxClose {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.SeaFood__lightboxClose:hover {
+  transform: rotate(90deg);
+  background: var(--SeaFood-green);
+}
+
+.SeaFood__lightboxBox > img {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  background: #020e09;
+}
+
+.SeaFood__lightboxCaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 25px;
+  color: #fff;
+}
+
+.SeaFood__lightboxCaption > div > span {
+  color: var(--SeaFood-mint);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.SeaFood__lightboxCaption h3 {
+  margin: 5px 0;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.SeaFood__lightboxCaption small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #c9e3d4;
+  font-size: 12px;
+}
+
+.SeaFood__lightboxCount {
+  flex-shrink: 0;
+  color: var(--SeaFood-mint);
+  font-family: "Cinzel", serif;
+  font-size: 13.5px;
+}
+
+.SeaFood__lightboxControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 25px 22px;
+}
+
+.SeaFood__lightboxControls button {
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.SeaFood__lightboxControls button:hover {
+  border-color: var(--SeaFood-mint);
+  background: rgba(21, 139, 88, 0.4);
+}
+
+.SeaFood__lightboxWa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 25px;
+  background: var(--SeaFood-wa);
+  color: #052e1c;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.SeaFood__lightboxWa:hover {
+  transform: translateY(-2px);
+  background: var(--SeaFood-wa-hover);
+}
+
+/* =========================================
+   TABLET & MOBILE RESPONSIVE
 ========================================= */
 
 @media (max-width: 1150px) {
   .SeaFood__layout {
-    grid-template-columns: minmax(0, 1fr) 310px;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.9fr);
   }
 
   .SeaFood__main {
@@ -1330,263 +1309,199 @@
   }
 
   .SeaFood__sidebar {
-    padding: 50px 20px 60px;
+    gap: 20px;
+    padding: 50px 22px 65px;
   }
 
   .SeaFood__featureGrid,
-  .SeaFood__guideGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .SeaFood__packageGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .SeaFood__galleryPageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .SeaFood__passengerGrid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
 }
 
-/* =========================================
-   TABLET / SMALL LAPTOP
-========================================= */
-
-@media (max-width: 850px) {
+@media (max-width: 900px) {
   .SeaFood__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .SeaFood__main {
-    padding: 45px 5% 55px;
+    padding: 45px 30px 55px;
   }
 
   .SeaFood__sidebar {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    padding: 35px 5%;
+    gap: 18px;
+    padding: 35px 30px 45px;
     border-top: 1px solid var(--SeaFood-line);
     border-left: 0;
-  }
-
-  .SeaFood__sideBox,
-  .SeaFood__supportCard {
-    height: 100%;
   }
 
   .SeaFood__contactBox {
     grid-column: 1 / -1;
   }
-}
 
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
+  .SeaFood__heroImage {
+    height: 400px;
+  }
+}
 
 @media (max-width: 600px) {
   .SeaFood__main {
-    padding: 35px 18px 45px;
+    padding: 35px 17px 45px;
   }
 
   .SeaFood__sidebar {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 28px 18px 40px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+    padding: 25px 17px 38px;
   }
 
   .SeaFood__contactBox {
     grid-column: auto;
   }
 
+  .SeaFood__pageTitle {
+    font-size: clamp(29px, 8vw, 39px);
+    letter-spacing: -0.5px;
+  }
+
   .SeaFood__eyebrow {
-    gap: 8px;
-    font-size: 9px;
-    letter-spacing: 1px;
+    gap: 9px;
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
   }
 
   .SeaFood__eyebrowLine {
-    width: 20px;
-  }
-
-  .SeaFood__pageTitle {
-    font-size: clamp(29px, 8vw, 38px);
-    line-height: 1.2;
+    width: 22px;
   }
 
   .SeaFood__lead {
     margin: 15px 0 25px;
-    font-size: 12.5px;
-    line-height: 1.8;
+    font-size: 14px;
+    line-height: 1.75;
   }
 
   .SeaFood__heroImage {
-    height: 270px;
+    height: 265px;
+  }
+
+  .SeaFood__heroChip {
+    top: 10px;
+    left: 10px;
+    padding: 7px 12px;
+    font-size: 11px;
   }
 
   .SeaFood__heroCaption {
     right: 10px;
     bottom: 10px;
     max-width: calc(100% - 20px);
-    padding: 8px 11px;
-    font-size: 9px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .SeaFood__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .SeaFood__stat {
+    padding: 16px 10px;
+  }
+
+  .SeaFood__stat strong {
+    font-size: 21px;
+  }
+
+  .SeaFood__stat span {
+    font-size: 11px;
+  }
+
+  .SeaFood__stat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .SeaFood__stat:nth-child(n + 3) {
+    border-top: 1px solid var(--SeaFood-line);
   }
 
   .SeaFood__featureGrid,
-  .SeaFood__guideGrid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .SeaFood__packageGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
   }
 
   .SeaFood__specBox,
-  .SeaFood__guideCard {
-    padding: 20px;
-  }
-
-  .SeaFood__packageGrid {
-    grid-template-columns: 1fr;
-  }
-
   .SeaFood__packageCard {
-    padding: 20px;
+    padding: 22px 18px;
+  }
+
+  .SeaFood__actionBanner {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 19px;
+  }
+
+  .SeaFood__actionBanner h3 {
+    font-size: 22px;
+  }
+
+  .SeaFood__bannerActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .SeaFood__btnPrimary,
+  .SeaFood__btnWhatsApp {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .SeaFood__planTrigger {
+    gap: 10px;
+    padding: 15px 14px;
+    font-size: 13.5px;
+  }
+
+  .SeaFood__planAnswer {
+    padding: 0 14px 18px 42px;
+    font-size: 13px;
   }
 
   .SeaFood__galleryPageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
-  }
-
-  .SeaFood__galleryCardOverlay {
-    padding: 11px;
-  }
-
-  .SeaFood__galleryCardTitle {
-    font-size: 11px;
-  }
-
-  .SeaFood__galleryLocation {
-    font-size: 9px;
-  }
-
-  .SeaFood__guideCTA {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 23px;
-  }
-
-  .SeaFood__guideCTA .SeaFood__btnPrimary {
-    width: 100%;
-  }
-
-  .SeaFood__form {
-    padding: 20px 16px;
-  }
-
-  .SeaFood__formHeading h3 {
-    font-size: 22px;
-  }
-
-  .SeaFood__formGrid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .SeaFood__inputGroup--full {
-    grid-column: auto;
-  }
-
-  .SeaFood__passengerGrid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .SeaFood__passengerBtn {
-    min-height: 39px;
-    font-size: 11px;
-  }
-
-  .SeaFood__formSuccess {
-    padding: 35px 18px;
-  }
-
-  .SeaFood__sideBox {
-    padding: 23px 18px;
-  }
-
-  .SeaFood__lightbox {
-    padding: 12px;
-  }
-
-  .SeaFood__lightboxBox {
-    max-height: 95vh;
-  }
-
-  .SeaFood__lightboxBox > img {
-    max-height: 55vh;
+    gap: 10px;
   }
 
   .SeaFood__lightboxCaption {
-    align-items: flex-start;
-    padding: 15px;
+    padding: 16px 18px;
   }
 
   .SeaFood__lightboxCaption h3 {
-    font-size: 15px;
+    font-size: 18px;
   }
 
   .SeaFood__lightboxControls {
-    padding: 0 15px 15px;
+    flex-wrap: wrap;
+    padding: 0 18px 18px;
+  }
+
+  .SeaFood__lightboxWa {
+    order: -1;
+    width: 100%;
+  }
+
+  .SeaFood__lightboxControls button {
+    flex: 1;
   }
 }
-
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media (max-width: 380px) {
-  .SeaFood__main {
-    padding-right: 14px;
-    padding-left: 14px;
-  }
-
-  .SeaFood__sidebar {
-    padding-right: 14px;
-    padding-left: 14px;
-  }
-
-  .SeaFood__galleryPageGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .SeaFood__galleryPageCard {
-    aspect-ratio: 4 / 3.5;
-  }
-
-  .SeaFood__passengerGrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .SeaFood__downloadGrid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .SeaFood__faqQuestion {
-    padding: 14px;
-    font-size: 11px;
-  }
-
-  .SeaFood__lightboxCaption {
-    flex-direction: column;
-    gap: 8px;
-  }
-}
-
-/* =========================================
-   REDUCED MOTION ACCESSIBILITY
-========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .SeaFood *,

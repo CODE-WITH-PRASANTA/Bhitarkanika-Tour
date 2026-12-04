@@ -1,13 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 .MangroveForest {
   --MangroveForest-green: #158b58;
   --MangroveForest-green-hover: #0f6f46;
   --MangroveForest-forest: #08281e;
-  --MangroveForest-ink: #142820;
-  --MangroveForest-muted: #597164;
-  --MangroveForest-line: #e1ede5;
-  --MangroveForest-soft: #f4f8f5;
+  --MangroveForest-ink: #132820;
+  --MangroveForest-muted: #425a4e;
+  --MangroveForest-line: #dcebe1;
+  --MangroveForest-soft: #f4f9f6;
   --MangroveForest-mint: #79e3aa;
   --MangroveForest-wa: #25d366;
   --MangroveForest-wa-hover: #3be07b;
@@ -20,6 +20,7 @@
   background: #fff;
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
 }
 
 .MangroveForest *,
@@ -49,10 +50,9 @@
   outline-offset: 3px;
 }
 
-/* shared icons */
 .MangroveForest__icon {
-  width: 1.15em;
-  height: 1.15em;
+  width: 1.2em;
+  height: 1.2em;
   flex-shrink: 0;
 }
 
@@ -87,9 +87,7 @@
   flex-direction: column;
   gap: 26px;
   padding: 65px clamp(20px, 3vw, 44px) 80px;
-  background:
-    radial-gradient(circle at 100% 0, rgba(21, 139, 88, 0.06), transparent 40%),
-    #f7faf8;
+  background: radial-gradient(circle at 100% 0, rgba(21, 139, 88, 0.06), transparent 40%), #f7faf8;
   border-left: 1px solid var(--MangroveForest-line);
   align-self: stretch;
 }
@@ -123,14 +121,14 @@
   gap: 12px;
   margin-bottom: 16px;
   color: var(--MangroveForest-green);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
 }
 
 .MangroveForest__eyebrowLine {
-  width: 28px;
-  height: 2px;
+  width: 32px;
+  height: 2.5px;
   flex-shrink: 0;
   border-radius: 2px;
   background: var(--MangroveForest-green);
@@ -140,25 +138,26 @@
   margin: 0;
   color: var(--MangroveForest-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(32px, 3.8vw, 50px);
-  font-weight: 700;
-  line-height: 1.16;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.8px;
 }
 
 .MangroveForest__pageTitle > span {
   display: block;
-  margin-top: 5px;
+  margin-top: 6px;
   color: var(--MangroveForest-green);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .MangroveForest__lead {
-  max-width: 760px;
-  margin: 18px 0 32px;
+  max-width: 780px;
+  margin: 20px 0 34px;
   color: var(--MangroveForest-muted);
-  font-size: 14.5px;
+  font-size: 15.5px;
+  font-weight: 500;
   line-height: 1.85;
 }
 
@@ -168,7 +167,7 @@
 
 .MangroveForest__heroFigure {
   position: relative;
-  margin: 0 0 22px;
+  margin: 0 0 24px;
   overflow: hidden;
   border-radius: 20px;
   background: #e6eee8;
@@ -179,7 +178,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(4, 24, 17, 0.55), transparent 48%);
+  background: linear-gradient(to top, rgba(4, 24, 17, 0.58), transparent 48%);
   pointer-events: none;
 }
 
@@ -202,15 +201,16 @@
   left: 16px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 30px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.95);
   color: var(--MangroveForest-forest);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 800;
   letter-spacing: 0.4px;
+  box-shadow: 0 6px 18px rgba(8, 40, 30, 0.16);
 }
 
 .MangroveForest__heroChip .MangroveForest__icon {
@@ -226,45 +226,47 @@
   align-items: center;
   gap: 10px;
   max-width: calc(100% - 32px);
-  padding: 11px 16px;
+  padding: 11px 18px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 30px;
-  background: rgba(7, 35, 26, 0.86);
+  background: rgba(7, 35, 26, 0.88);
   color: #fff;
-  font-size: 11.5px;
-  line-height: 1.6;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .MangroveForest__heroCaptionDot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--MangroveForest-mint);
-  box-shadow: 0 0 0 4px rgba(115, 230, 168, 0.2);
+  box-shadow: 0 0 0 4px rgba(115, 230, 168, 0.25);
 }
 
 /* ==============================
-   STATS STRIP
+   STATS STRIP (HIGHLIGHTED)
 ============================== */
 
 .MangroveForest__stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-bottom: 30px;
-  border: 1px solid var(--MangroveForest-line);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 10px 28px -14px rgba(10, 45, 34, 0.18);
+  margin-bottom: 34px;
+  border: 1.5px solid #cde4d5;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
+  box-shadow: 0 12px 30px -14px rgba(10, 45, 34, 0.18);
+  overflow: hidden;
 }
 
 .MangroveForest__stat {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 18px 16px;
+  gap: 6px;
+  padding: 22px 14px;
   text-align: center;
 }
 
@@ -275,16 +277,17 @@
 .MangroveForest__stat strong {
   color: var(--MangroveForest-green);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
 }
 
 .MangroveForest__stat span {
-  color: var(--MangroveForest-muted);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
+  color: var(--MangroveForest-forest);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
 /* ==============================
@@ -294,26 +297,23 @@
 .MangroveForest__featureGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 38px;
+  gap: 18px;
+  margin-bottom: 42px;
 }
 
 .MangroveForest__specBox {
   min-width: 0;
-  padding: 24px 19px;
+  padding: 26px 22px;
   border: 1px solid var(--MangroveForest-line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--MangroveForest-soft);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .MangroveForest__specBox:hover {
   transform: translateY(-4px);
-  border-color: #b7ddc5;
-  box-shadow: 0 12px 28px rgba(10, 45, 34, 0.07);
+  border-color: #a9d9bc;
+  box-shadow: 0 14px 30px rgba(10, 45, 34, 0.08);
 }
 
 .MangroveForest__specNum {
@@ -321,23 +321,25 @@
   margin-bottom: 12px;
   color: var(--MangroveForest-green);
   font-family: "Cinzel", serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .MangroveForest__specBox h3 {
-  margin: 0 0 9px;
+  margin: 0 0 10px;
   color: var(--MangroveForest-forest);
-  font-size: 15px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18.5px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .MangroveForest__specBox p {
   margin: 0;
   color: var(--MangroveForest-muted);
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.75;
 }
 
 /* ==============================
@@ -345,46 +347,44 @@
 ============================== */
 
 .MangroveForest__packageSection {
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 
 .MangroveForest__subHeader {
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .MangroveForest__subHeader span {
   color: var(--MangroveForest-green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
 }
 
 .MangroveForest__subHeader h2 {
-  margin: 6px 0 0;
+  margin: 7px 0 0;
   color: var(--MangroveForest-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 26px;
+  font-size: 30px;
+  font-weight: 800;
 }
 
 .MangroveForest__packageGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .MangroveForest__packageCard {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 24px 18px 18px;
+  padding: 26px 20px 20px;
   overflow: hidden;
-  border: 1px solid var(--MangroveForest-line);
-  border-radius: 16px;
+  border: 1.5px solid var(--MangroveForest-line);
+  border-radius: 18px;
   background: #fff;
-  transition:
-    transform 0.3s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: transform 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .MangroveForest__packageCard::before {
@@ -398,80 +398,82 @@
 }
 
 .MangroveForest__packageCard:hover {
-  transform: translateY(-4px);
-  border-color: #a4d7b7;
-  box-shadow: 0 16px 32px -10px rgba(10, 45, 34, 0.14);
+  transform: translateY(-5px);
+  border-color: #96d1ad;
+  box-shadow: 0 18px 36px -10px rgba(10, 45, 34, 0.16);
 }
 
 .MangroveForest__packageTag {
   display: inline-block;
   align-self: flex-start;
-  margin-bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 5px;
-  background: #e7f5ed;
+  margin-bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: #e5f6ec;
   color: var(--MangroveForest-green);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 1px;
 }
 
 .MangroveForest__packageCard h3 {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--MangroveForest-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
 .MangroveForest__packageRoute {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: var(--MangroveForest-muted);
-  font-size: 11.5px;
-  line-height: 1.7;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.65;
 }
 
 .MangroveForest__packageRoute strong {
   color: var(--MangroveForest-forest);
+  font-weight: 800;
 }
 
 .MangroveForest__packageMeta {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 11px 0;
-  margin-bottom: 10px;
-  border-top: 1px dashed var(--MangroveForest-line);
-  border-bottom: 1px dashed var(--MangroveForest-line);
+  gap: 8px;
+  padding: 12px 0;
+  margin-bottom: 12px;
+  border-top: 1px dashed #c8dfd0;
+  border-bottom: 1px dashed #c8dfd0;
   color: var(--MangroveForest-forest);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .MangroveForest__packageMeta > span {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .MangroveForest__packageMeta .MangroveForest__icon {
-  margin-top: 1px;
   color: var(--MangroveForest-green);
 }
 
 .MangroveForest__packageDesc {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   color: var(--MangroveForest-muted);
-  font-size: 11.5px;
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.7;
 }
 
 .MangroveForest__packageActions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   margin-top: auto;
 }
 
@@ -481,30 +483,27 @@
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 42px;
-  padding: 10px 14px;
+  min-height: 44px;
+  padding: 10px 16px;
   border: 1px solid transparent;
   border-radius: 10px;
   background: var(--MangroveForest-forest);
   color: #fff;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .MangroveForest__pkgBtn:hover {
   transform: translateY(-2px);
   background: var(--MangroveForest-green);
-  box-shadow: 0 8px 18px rgba(21, 139, 88, 0.25);
+  box-shadow: 0 8px 18px rgba(21, 139, 88, 0.28);
 }
 
 .MangroveForest__pkgBtn--wa {
-  border-color: #bfeccf;
+  border-color: #b4e8c7;
   background: #effaf3;
   color: #0b5a34;
 }
@@ -526,11 +525,10 @@
   justify-content: space-between;
   gap: 24px;
   margin-top: 20px;
-  padding: 32px;
+  padding: 34px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
-  background:
-    radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.2), transparent 45%),
+  background: radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.2), transparent 45%),
     linear-gradient(135deg, #0e3d2e, #061c14);
   color: #fff;
   box-shadow: 0 22px 44px -18px rgba(6, 28, 20, 0.5);
@@ -540,15 +538,16 @@
   margin: 0 0 8px;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 23px;
-  line-height: 1.4;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .MangroveForest__actionBanner p {
   margin: 0;
-  color: #b7d6c6;
-  font-size: 12px;
-  line-height: 1.8;
+  color: #c4e0d1;
+  font-size: 13.5px;
+  line-height: 1.75;
 }
 
 .MangroveForest__bannerActions {
@@ -563,19 +562,16 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 13px 23px;
+  padding: 13px 24px;
   border: 1px solid transparent;
   border-radius: 30px;
   background: var(--MangroveForest-green);
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .MangroveForest__btnPrimary:hover {
@@ -584,64 +580,29 @@
   box-shadow: 0 8px 22px rgba(21, 139, 88, 0.3);
 }
 
-/* WhatsApp buttons */
 .MangroveForest__btnWhatsApp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   gap: 9px;
-  padding: 13px 23px;
+  padding: 13px 24px;
   border: 1px solid transparent;
   border-radius: 30px;
   background: var(--MangroveForest-wa);
   color: #052e1c;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .MangroveForest__btnWhatsApp:hover {
   transform: translateY(-2px);
   background: var(--MangroveForest-wa-hover);
   box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
-}
-
-.MangroveForest__btnWhatsApp--large {
-  min-height: 52px;
-  padding: 14px 28px;
-  font-size: 13px;
-}
-
-.MangroveForest__btnGhost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 14px 24px;
-  border: 1px solid #c9dfd1;
-  border-radius: 30px;
-  background: #fff;
-  color: var(--MangroveForest-forest);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    border-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.MangroveForest__btnGhost:hover {
-  transform: translateY(-2px);
-  border-color: var(--MangroveForest-green);
-  color: var(--MangroveForest-green);
 }
 
 /* ==============================
@@ -660,9 +621,7 @@
   border: 1px solid var(--MangroveForest-line);
   border-radius: 14px;
   background: #fff;
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .MangroveForest__planItem.is-open {
@@ -680,9 +639,9 @@
   background: #fff;
   color: var(--MangroveForest-forest);
   text-align: left;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 700;
-  line-height: 1.7;
+  line-height: 1.6;
   cursor: pointer;
   transition: background 0.25s ease;
 }
@@ -695,7 +654,7 @@
   flex-shrink: 0;
   color: var(--MangroveForest-green);
   font-family: "Cinzel", serif;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -706,8 +665,8 @@
 
 .MangroveForest__planToggle {
   display: inline-flex;
-  width: 29px;
-  height: 29px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -725,10 +684,10 @@
 
 .MangroveForest__planAnswer {
   margin: 0;
-  padding: 0 20px 22px 53px;
+  padding: 0 20px 22px 54px;
   color: var(--MangroveForest-muted);
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: 14px;
+  line-height: 1.85;
 }
 
 /* ==============================
@@ -746,7 +705,7 @@
   margin: 0 0 17px;
   color: var(--MangroveForest-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .MangroveForest__routeBox ul {
@@ -759,7 +718,7 @@
 
 .MangroveForest__routeBox li {
   color: var(--MangroveForest-muted);
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.8;
 }
 
@@ -778,215 +737,8 @@
   border-radius: 0 10px 10px 0;
   background: #fff8e8;
   color: #6b5421;
-  font-size: 11.5px;
-  line-height: 1.8;
-}
-
-/* ==============================
-   BOOKING FORM
-============================== */
-
-.MangroveForest__form {
-  padding: 32px;
-  border: 1px solid var(--MangroveForest-line);
-  border-radius: 20px;
-  background: var(--MangroveForest-soft);
-  box-shadow: 0 18px 40px -22px rgba(10, 45, 34, 0.25);
-}
-
-.MangroveForest__formHeading {
-  margin-bottom: 27px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--MangroveForest-line);
-}
-
-.MangroveForest__formHeading > span {
-  color: var(--MangroveForest-green);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.MangroveForest__formHeading h3 {
-  margin: 7px 0;
-  color: var(--MangroveForest-forest);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 25px;
-}
-
-.MangroveForest__formHeading p {
-  margin: 0;
-  color: var(--MangroveForest-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.MangroveForest__formGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 18px;
-}
-
-.MangroveForest__inputGroup {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 19px;
-}
-
-.MangroveForest__inputGroup--full {
-  grid-column: 1 / -1;
-}
-
-.MangroveForest__inputGroup label {
-  color: var(--MangroveForest-forest);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-}
-
-.MangroveForest__inputGroup input,
-.MangroveForest__inputGroup select,
-.MangroveForest__inputGroup textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  padding: 12px 14px;
-  border: 1px solid #d4e2d8;
-  border-radius: 10px;
-  background: #fff;
-  color: var(--MangroveForest-ink);
   font-size: 12.5px;
-  line-height: 1.6;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.MangroveForest__inputGroup input::placeholder,
-.MangroveForest__inputGroup textarea::placeholder {
-  color: #98a99e;
-}
-
-.MangroveForest__inputGroup input:focus,
-.MangroveForest__inputGroup select:focus,
-.MangroveForest__inputGroup textarea:focus {
-  border-color: var(--MangroveForest-green);
-  box-shadow: 0 0 0 3px rgba(21, 139, 88, 0.12);
-  outline: none;
-}
-
-.MangroveForest__inputGroup textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-.MangroveForest__submitBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 52px;
-  padding: 14px 24px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #1aa468, #0f6f46);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.MangroveForest__submitBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(21, 139, 88, 0.3);
-}
-
-/* FORM SUCCESS */
-
-.MangroveForest__formSuccess {
-  padding: 42px 28px;
-  border: 1px solid #bce2cb;
-  border-radius: 20px;
-  background: var(--MangroveForest-soft);
-  text-align: center;
-  box-shadow: 0 18px 40px -22px rgba(10, 45, 34, 0.25);
-}
-
-.MangroveForest__checkIcon {
-  display: inline-flex;
-  width: 58px;
-  height: 58px;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 17px;
-  border-radius: 50%;
-  background: var(--MangroveForest-green);
-  color: #fff;
-  font-size: 26px;
-  box-shadow: 0 0 0 8px rgba(21, 139, 88, 0.14);
-}
-
-.MangroveForest__formSuccess h3 {
-  margin: 0 0 12px;
-  color: var(--MangroveForest-forest);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 26px;
-}
-
-.MangroveForest__formSuccess > p {
-  max-width: 520px;
-  margin: 0 auto 24px;
-  color: var(--MangroveForest-muted);
-  font-size: 12.5px;
-  line-height: 1.9;
-}
-
-.MangroveForest__summary {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0 0 26px;
-  overflow: hidden;
-  border: 1px solid var(--MangroveForest-line);
-  border-radius: 14px;
-  background: var(--MangroveForest-line);
-  text-align: left;
-}
-
-.MangroveForest__summary > div {
-  min-width: 0;
-  padding: 14px 16px;
-  background: #fff;
-}
-
-.MangroveForest__summary dt {
-  margin-bottom: 4px;
-  color: var(--MangroveForest-green);
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-
-.MangroveForest__summary dd {
-  margin: 0;
-  color: var(--MangroveForest-forest);
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.MangroveForest__successActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+  line-height: 1.75;
 }
 
 /* ==============================
@@ -1013,9 +765,7 @@
   text-align: left;
   cursor: pointer;
   isolation: isolate;
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .MangroveForest__galleryPageCard:hover {
@@ -1043,8 +793,8 @@
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
-  gap: 5px;
-  padding: 15px;
+  gap: 6px;
+  padding: 16px;
   background: linear-gradient(
     180deg,
     transparent 20%,
@@ -1056,17 +806,18 @@
 
 .MangroveForest__galleryCardOverlay > span:first-child {
   color: var(--MangroveForest-mint);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
 }
 
 .MangroveForest__galleryCardTitle {
   color: #fff;
-  font-size: 13px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .MangroveForest__galleryLocation {
@@ -1074,8 +825,8 @@
   align-items: center;
   gap: 5px;
   color: #d4e6dc;
-  font-size: 10px;
-  line-height: 1.6;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 /* ==============================
@@ -1084,25 +835,25 @@
 
 .MangroveForest__sideBox {
   min-width: 0;
-  padding: 27px 23px;
+  padding: 24px;
   border: 1px solid var(--MangroveForest-line);
-  border-radius: var(--MangroveForest-radius);
+  border-radius: 16px;
   background: #fff;
-  box-shadow: 0 6px 20px rgba(10, 45, 34, 0.035);
+  box-shadow: 0 12px 28px -20px rgba(10, 45, 34, 0.2);
 }
 
 .MangroveForest__sideTitle {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 21px;
+  gap: 10px;
+  margin-bottom: 19px;
 }
 
 .MangroveForest__sideTitle > span {
   width: 4px;
-  height: 26px;
+  height: 22px;
   flex-shrink: 0;
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--MangroveForest-green);
 }
 
@@ -1110,9 +861,9 @@
   margin: 0;
   color: var(--MangroveForest-forest);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 /* ==============================
@@ -1130,35 +881,37 @@
   width: 100%;
   min-height: 49px;
   align-items: center;
-  gap: 13px;
-  padding: 13px 15px;
+  gap: 12px;
+  padding: 13px 14px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: #f3f7f4;
-  color: #2b4035;
+  background: #f7faf8;
+  color: var(--MangroveForest-ink);
   text-align: left;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.6;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
   cursor: pointer;
-  transition:
-    background 0.25s var(--MangroveForest-ease),
-    color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .MangroveForest__navArrow {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
   color: var(--MangroveForest-green);
-  font-size: 15px;
-  transition: transform 0.25s ease;
 }
 
 .MangroveForest__serviceNav button:hover {
   transform: translateX(3px);
-  background: #e7f3ec;
-  color: var(--MangroveForest-forest);
+  border-color: #cce7d5;
+  background: #edf8f1;
+  color: var(--MangroveForest-green);
 }
 
 .MangroveForest__serviceNav button.is-highlighted {
@@ -1170,7 +923,7 @@
 }
 
 .MangroveForest__serviceNav button.is-highlighted .MangroveForest__navArrow {
-  transform: translate(2px, -2px);
+  background: rgba(255, 255, 255, 0.2);
   color: #fff;
 }
 
@@ -1181,14 +934,13 @@
 .MangroveForest__supportCard {
   position: relative;
   overflow: hidden;
-  padding: 29px 24px 24px;
+  padding: 28px 24px 24px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  background:
-    radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.26), transparent 50%),
+  border-radius: 18px;
+  background: radial-gradient(circle at 100% 0, rgba(33, 181, 115, 0.26), transparent 50%),
     linear-gradient(155deg, #0d3829, #061c14);
   color: #fff;
-  box-shadow: 0 22px 44px -14px rgba(6, 28, 20, 0.4);
+  box-shadow: 0 20px 40px -14px rgba(6, 28, 20, 0.36);
 }
 
 .MangroveForest__supportIcon {
@@ -1209,30 +961,30 @@
 }
 
 .MangroveForest__supportHeading {
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .MangroveForest__supportHeading > span {
   color: var(--MangroveForest-mint);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
 }
 
 .MangroveForest__supportHeading h3 {
-  margin: 7px 0 0;
+  margin: 6px 0 0;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
   font-size: 24px;
-  font-weight: 600;
-  line-height: 1.35;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .MangroveForest__supportCard > p {
-  margin: 13px 0 0;
-  color: #b9d5c6;
-  font-size: 11.5px;
-  line-height: 1.9;
+  margin: 12px 0 0;
+  color: #c2ded0;
+  font-size: 13px;
+  line-height: 1.75;
 }
 
 .MangroveForest__supportWa {
@@ -1246,10 +998,7 @@
   color: #052e1c;
   text-decoration: none;
   box-shadow: 0 12px 26px -8px rgba(37, 211, 102, 0.55);
-  transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .MangroveForest__supportWa:hover {
@@ -1311,10 +1060,10 @@
 }
 
 .MangroveForest__waText small {
-  color: rgba(5, 46, 28, 0.78);
-  font-size: 10.5px;
+  color: rgba(5, 46, 28, 0.8);
+  font-size: 11px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .MangroveForest__waArrow {
@@ -1341,62 +1090,40 @@
 .MangroveForest__downloadGrid button {
   display: flex;
   min-width: 0;
-  min-height: 132px;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  padding: 13px 11px;
+  gap: 7px;
+  padding: 14px;
   border: 1px solid var(--MangroveForest-line);
-  border-radius: 12px;
-  background: var(--MangroveForest-soft);
+  border-radius: 11px;
+  background: #f8fbf9;
+  color: var(--MangroveForest-forest);
   text-align: left;
   cursor: pointer;
-  transition:
-    transform 0.25s var(--MangroveForest-ease),
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.MangroveForest__downloadGrid button.is-active-btn {
-  border-color: var(--MangroveForest-green);
-  background: #eef8f2;
-}
-
+.MangroveForest__downloadGrid button.is-active-btn,
 .MangroveForest__downloadGrid button:hover {
-  transform: translateY(-3px);
-  border-color: #a4d8b6;
-  background: #fff;
-  box-shadow: 0 8px 20px rgba(21, 139, 88, 0.08);
+  transform: translateY(-2px);
+  border-color: #a8d8ba;
+  background: #edf8f1;
 }
 
 .MangroveForest__downloadIcon {
-  display: flex;
-  width: 32px;
-  height: 32px;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-  border: 1px solid #c2e4ce;
-  border-radius: 50%;
-  background: #fff;
   color: var(--MangroveForest-green);
   font-family: "Cinzel", serif;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .MangroveForest__downloadGrid strong {
-  color: var(--MangroveForest-forest);
-  font-size: 11px;
-  line-height: 1.6;
+  font-size: 12px;
 }
 
 .MangroveForest__downloadGrid small {
-  margin-top: 5px;
   color: var(--MangroveForest-muted);
-  font-size: 9px;
-  line-height: 1.6;
+  font-size: 10.5px;
 }
 
 /* ==============================
@@ -1404,54 +1131,50 @@
 ============================== */
 
 .MangroveForest__contactInfo {
-  display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
-  align-items: start;
-  gap: 13px;
-  margin-top: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #edf2ee;
 }
 
-.MangroveForest__contactInfo:first-of-type {
-  margin-top: 0;
+.MangroveForest__contactInfo:last-child {
+  border-bottom: 0;
 }
 
 .MangroveForest__contactInfoIcon {
   display: flex;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background: #eaf6ef;
+  border-radius: 10px;
+  background: #edf7f0;
   color: var(--MangroveForest-green);
-  font-size: 18px;
 }
 
 .MangroveForest__contactInfoIcon--wa {
-  background: #e3f9ec;
-  color: #128c4a;
-}
-
-.MangroveForest__contactInfoIcon--wa .MangroveForest__waIcon {
-  width: 19px;
-  height: 19px;
+  background: #e2f9e9;
+  color: #0a6938;
 }
 
 .MangroveForest__contactInfo strong {
   display: block;
   margin-bottom: 4px;
   color: var(--MangroveForest-forest);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
 .MangroveForest__contactInfo p,
 .MangroveForest__contactInfo a {
-  display: inline-block;
+  display: block;
   margin: 0;
   color: var(--MangroveForest-muted);
-  font-size: 11px;
-  line-height: 1.8;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.65;
   overflow-wrap: anywhere;
 }
 
@@ -1510,9 +1233,7 @@
   color: #fff;
   font-size: 16px;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .MangroveForest__lightboxClose:hover {
@@ -1539,9 +1260,9 @@
 
 .MangroveForest__lightboxCaption > div > span {
   color: var(--MangroveForest-mint);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
@@ -1549,8 +1270,8 @@
   margin: 5px 0;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 22px;
-  line-height: 1.4;
+  font-size: 23px;
+  line-height: 1.35;
 }
 
 .MangroveForest__lightboxCaption small {
@@ -1558,14 +1279,14 @@
   align-items: center;
   gap: 5px;
   color: #c9e3d4;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .MangroveForest__lightboxCount {
   flex-shrink: 0;
   color: var(--MangroveForest-mint);
   font-family: "Cinzel", serif;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .MangroveForest__lightboxControls {
@@ -1577,17 +1298,15 @@
 }
 
 .MangroveForest__lightboxControls button {
-  padding: 10px 15px;
+  padding: 10px 16px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 25px;
   background: rgba(255, 255, 255, 0.07);
   color: #fff;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .MangroveForest__lightboxControls button:hover {
@@ -1600,16 +1319,14 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   border-radius: 25px;
   background: var(--MangroveForest-wa);
   color: #052e1c;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-decoration: none;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .MangroveForest__lightboxWa:hover {
@@ -1621,55 +1338,28 @@
    TABLET RESPONSIVE
 ============================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1150px) {
   .MangroveForest__layout {
-    grid-template-columns: minmax(0, 1.6fr) minmax(270px, 0.9fr);
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.9fr);
   }
 
   .MangroveForest__main {
-    padding: 48px 28px 65px;
+    padding: 50px 30px 70px;
   }
 
   .MangroveForest__sidebar {
     gap: 20px;
-    padding: 48px 20px 65px;
+    padding: 50px 22px 65px;
   }
 
   .MangroveForest__featureGrid,
   .MangroveForest__packageGrid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .MangroveForest__specBox {
-    padding: 21px;
-  }
-
-  .MangroveForest__stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .MangroveForest__stat:nth-child(3) {
-    border-left: 0;
-  }
-
-  .MangroveForest__stat:nth-child(n + 3) {
-    border-top: 1px solid var(--MangroveForest-line);
+    gap: 16px;
   }
 
   .MangroveForest__galleryPageGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .MangroveForest__actionBanner {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 26px;
-  }
-
-  .MangroveForest__bannerActions {
-    flex-direction: row;
-    flex-wrap: wrap;
   }
 }
 
@@ -1677,7 +1367,7 @@
    SMALL TABLET RESPONSIVE
 ============================== */
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .MangroveForest__layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1690,60 +1380,18 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 20px;
+    gap: 18px;
     padding: 35px 30px 45px;
     border-top: 1px solid var(--MangroveForest-line);
     border-left: 0;
   }
 
-  .MangroveForest__sideBox {
-    padding: 24px 20px;
+  .MangroveForest__contactBox {
+    grid-column: 1 / -1;
   }
 
-  .MangroveForest__stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .MangroveForest__stat:nth-child(3) {
-    border-left: 1px solid var(--MangroveForest-line);
-  }
-
-  .MangroveForest__stat:nth-child(n + 3) {
-    border-top: 0;
-  }
-
-  .MangroveForest__featureGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .MangroveForest__packageGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .MangroveForest__specBox {
-    padding: 18px 14px;
-  }
-
-  .MangroveForest__specBox h3 {
-    font-size: 13px;
-  }
-
-  .MangroveForest__specBox p {
-    font-size: 11px;
-  }
-
-  .MangroveForest__actionBanner {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .MangroveForest__bannerActions {
-    flex-direction: column;
-    flex-wrap: nowrap;
-  }
-
-  .MangroveForest__galleryPageGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .MangroveForest__heroImage {
+    height: 400px;
   }
 }
 
@@ -1753,52 +1401,57 @@
 
 @media (max-width: 600px) {
   .MangroveForest__main {
-    padding: 35px 17px 42px;
+    padding: 35px 17px 45px;
   }
 
   .MangroveForest__sidebar {
     grid-template-columns: minmax(0, 1fr);
     gap: 17px;
-    padding: 28px 17px 38px;
+    padding: 25px 17px 38px;
+  }
+
+  .MangroveForest__contactBox {
+    grid-column: auto;
   }
 
   .MangroveForest__pageTitle {
-    font-size: clamp(28px, 8vw, 38px);
+    font-size: clamp(29px, 8vw, 39px);
     letter-spacing: -0.5px;
   }
 
   .MangroveForest__eyebrow {
     gap: 9px;
-    font-size: 9px;
-    letter-spacing: 1.5px;
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
   }
 
   .MangroveForest__eyebrowLine {
-    width: 20px;
+    width: 22px;
   }
 
   .MangroveForest__lead {
     margin: 15px 0 25px;
-    font-size: 12.5px;
-    line-height: 1.8;
+    font-size: 14px;
+    line-height: 1.75;
   }
 
   .MangroveForest__heroImage {
-    height: 260px;
+    height: 265px;
   }
 
   .MangroveForest__heroChip {
     top: 10px;
     left: 10px;
-    padding: 7px 11px;
-    font-size: 10px;
+    padding: 7px 12px;
+    font-size: 11px;
   }
 
   .MangroveForest__heroCaption {
     right: 10px;
     bottom: 10px;
+    max-width: calc(100% - 20px);
     padding: 8px 12px;
-    font-size: 9.5px;
+    font-size: 11px;
   }
 
   .MangroveForest__stats {
@@ -1806,11 +1459,15 @@
   }
 
   .MangroveForest__stat {
-    padding: 14px 10px;
+    padding: 16px 10px;
   }
 
   .MangroveForest__stat strong {
-    font-size: 18px;
+    font-size: 21px;
+  }
+
+  .MangroveForest__stat span {
+    font-size: 11px;
   }
 
   .MangroveForest__stat:nth-child(3) {
@@ -1824,26 +1481,23 @@
   .MangroveForest__featureGrid,
   .MangroveForest__packageGrid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 13px;
   }
 
-  .MangroveForest__specBox {
-    padding: 20px;
-  }
-
-  .MangroveForest__subHeader h2 {
-    font-size: 22px;
+  .MangroveForest__specBox,
+  .MangroveForest__packageCard {
+    padding: 22px 18px;
   }
 
   .MangroveForest__actionBanner {
     align-items: stretch;
     flex-direction: column;
     gap: 18px;
-    padding: 24px 18px;
+    padding: 24px 19px;
   }
 
   .MangroveForest__actionBanner h3 {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .MangroveForest__bannerActions {
@@ -1858,46 +1512,18 @@
   }
 
   .MangroveForest__planTrigger {
-    gap: 11px;
-    padding: 16px;
-    font-size: 12.5px;
+    gap: 10px;
+    padding: 15px 14px;
+    font-size: 13.5px;
   }
 
   .MangroveForest__planAnswer {
-    padding: 0 16px 18px;
-    font-size: 12px;
+    padding: 0 14px 18px 42px;
+    font-size: 13px;
   }
 
   .MangroveForest__routeBox {
     padding: 22px 18px;
-  }
-
-  .MangroveForest__form {
-    padding: 22px 16px;
-  }
-
-  .MangroveForest__formGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .MangroveForest__inputGroup input,
-  .MangroveForest__inputGroup select,
-  .MangroveForest__inputGroup textarea {
-    font-size: 16px; /* stops iOS zoom on focus */
-  }
-
-  .MangroveForest__formSuccess {
-    padding: 32px 16px;
-  }
-
-  .MangroveForest__summary {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .MangroveForest__successActions {
-    flex-direction: column;
-    align-items: stretch;
   }
 
   .MangroveForest__galleryPageGrid {
