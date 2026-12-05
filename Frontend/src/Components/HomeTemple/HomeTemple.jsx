@@ -2,17 +2,17 @@ import React, { useState } from 'react'
 import './HomeTemple.css'
 
 // Temple images
-import temple1 from '../../assets/1.jpeg'
-import temple2 from '../../assets/2.jpg'
-import temple3 from '../../assets/3.jpeg'
+import temple1 from '../../assets/jagannath.jpeg'
+import temple2 from '../../assets/shiva.webp'
+import temple3 from '../../assets/thanapati.jpeg'
 
 // Round deity images
-import deity1 from '../../assets/a1.jpeg'
-import deity2 from '../../assets/a2.jpeg'
-import deity3 from '../../assets/a3.jpeg'
+import deity1 from '../../assets/jagannath-1.jpeg'
+import deity2 from '../../assets/shiva-1.webp'
+import deity3 from '../../assets/thanapati-2.jpeg'
 
 // Sea beach image
-import seaBeach from '../../assets/a5.jpeg'
+import seaBeach from '../../assets/pentha.jpeg'
 
 const temples = [
   {
