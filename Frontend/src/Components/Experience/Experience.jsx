@@ -39,6 +39,7 @@ const SLOT_OPTIONS = [
     start: "7:00 AM",
     end: "10:30 AM",
     label: "7:00 AM – 10:30 AM (End)",
+    durationText: "3.5 hrs safari",
   },
   {
     key: "07:30-11:00",
@@ -47,6 +48,7 @@ const SLOT_OPTIONS = [
     start: "7:30 AM",
     end: "11:00 AM",
     label: "7:30 AM – 11:00 AM (End)",
+    durationText: "3.5 hrs safari",
   },
   {
     key: "08:00-11:30",
@@ -55,6 +57,7 @@ const SLOT_OPTIONS = [
     start: "8:00 AM",
     end: "11:30 AM",
     label: "8:00 AM – 11:30 AM (End)",
+    durationText: "3.5 hrs safari",
   },
   {
     key: "13:00-16:30",
@@ -63,6 +66,7 @@ const SLOT_OPTIONS = [
     start: "1:00 PM",
     end: "4:30 PM",
     label: "1:00 PM – 4:30 PM (End)",
+    durationText: "3.5 hrs safari",
   },
   {
     key: "13:30-17:00",
@@ -71,6 +75,7 @@ const SLOT_OPTIONS = [
     start: "1:30 PM",
     end: "5:00 PM",
     label: "1:30 PM – 5:00 PM (End)",
+    durationText: "3.5 hrs safari",
   },
   {
     key: "14:00-17:30",
@@ -79,15 +84,27 @@ const SLOT_OPTIONS = [
     start: "2:00 PM",
     end: "5:30 PM",
     label: "2:00 PM – 5:30 PM (End)",
+    durationText: "3.5 hrs safari",
+  },
+  {
+    key: "07:00-16:00",
+    period: "fullday",
+    name: "7:00 AM",
+    start: "7:00 AM",
+    end: "4:00 PM",
+    label: "7:00 AM – 4:00 PM (End)",
+    durationText: "Full day safari",
   },
 ];
 
 const FULL_DAY_SLOT = {
   key: "fullday",
+  period: "fullday",
   name: "Full Day",
   start: "7:00 AM",
-  end: "5:00 PM",
-  label: "Full Day · 7:00 AM – 5:00 PM",
+  end: "4:00 PM",
+  label: "Full Day · 7:00 AM – 4:00 PM",
+  durationText: "Full day safari",
   icon: "⏱️",
 };
 
@@ -103,13 +120,11 @@ const slotPdf = (s) =>
 
 const STANDARD_HIGHLIGHTS = [
   "100% Safety Assurance",
-  "Authorised Forest Entry Permit",
-  "Provide Life Jacket and Life Buoy",
-  "Certified Crew Assistant",
-  "Certified Trained Guide",
-  "Fire Extinguisher 🧯",
-  "First Aid for Emergency",
+  "Life Jacket & Life Buoy",
+  "Certified Crew & Guide",
   "FRP Making Boat",
+  "Includes First Aid",
+  "Fire Extinguisher",
   "Toilet Attached",
 ];
 
@@ -127,14 +142,13 @@ const boatData = [
     tagline:
       "Direct departure from the Khola jetty to Bhitarkanika into the core mangrove creeks and sanctuary.",
     routeNote:
-      "Bhubaneswar → Cuttack → Salipur / Chandikhol → Kendrapara → Pattamundai → Aali → Rajnagar → Khola Jetty",
+      "Bhubaneswar → Cuttack → Salipur / Chandikhol → Kendrapara → Pattamundai → Rajnagar → Khola Jetty",
     routeStops: [
       "Bhubaneswar",
       "Cuttack",
       "Salipur / Chandikhol",
       "Kendrapara",
       "Pattamundai",
-      "Aali",
       "Rajnagar",
       "Khola Jetty",
     ],
@@ -171,6 +185,15 @@ const boatData = [
       "Kolkata",
       "Balasore",
       "Bhadrak",
+      "Rajkanika",
+      "Jaynagar Jetty",
+    ],
+    alternateRouteLabel: "Alternate Route",
+    alternateRouteStops: [
+      "Jajpur",
+      "Manpur",
+      "Singhpur",
+      "Aali",
       "Rajkanika",
       "Jaynagar Jetty",
     ],
@@ -211,7 +234,7 @@ const boatData = [
     priceUnit: "per boat",
     fare: 8000,
     govtTax: false,
-    fullDay: false,
+    fullDay: true,
     packages: null,
     highlights: STANDARD_HIGHLIGHTS,
     map: null,
@@ -290,50 +313,60 @@ const INITIAL_FORM = {
   address: "",
 };
 
-// Red Lollipop Location Pin SVG
-const LollipopPinIcon = () => (
+// Classic Google-Maps Style Crimson Teardrop Location Pin SVG
+const ClassicLocationPinIcon = ({ size = 18, variant = "crimson" }) => (
   <svg
-    className="exp-lollipop-icon"
-    width="16"
-    height="16"
+    className={`exp-classic-pin-icon exp-pin--${variant}`}
+    width={size}
+    height={size}
     viewBox="0 0 24 24"
     fill="none"
     aria-hidden="true"
   >
-    <circle cx="12" cy="8.5" r="6.5" fill="#dc2626" />
-    <circle cx="10" cy="6.8" r="2.1" fill="#ffffff" fillOpacity="0.88" />
     <path
-      d="M12 15V22"
-      stroke="#b91c1c"
-      strokeWidth="2.6"
-      strokeLinecap="round"
+      d="M12 1.75C7.44 1.75 3.75 5.44 3.75 10C3.75 15.85 11.12 21.65 11.44 21.89C11.77 22.14 12.23 22.14 12.56 21.89C12.88 21.65 20.25 15.85 20.25 10C20.25 5.44 16.56 1.75 12 1.75ZM12 13.25C10.21 13.25 8.75 11.79 8.75 10C8.75 8.21 10.21 6.75 12 6.75C13.79 6.75 15.25 8.21 15.25 10C15.25 11.79 13.79 13.25 12 13.25Z"
+      fill="currentColor"
     />
-    <ellipse cx="12" cy="22.2" rx="3.8" ry="1.1" fill="rgba(220, 38, 38, 0.25)" />
   </svg>
 );
 
-// Teal Shield Checkmark Icon (for "What's Included" list)
+// Deep Emerald Shield Checkmark Icon (for "What's Included" list)
 const ShieldCheckIcon = () => (
   <svg
     className="exp-shield-check-icon"
-    width="18"
-    height="18"
+    width="19"
+    height="19"
     viewBox="0 0 24 24"
     fill="none"
     aria-hidden="true"
   >
+    <defs>
+      <linearGradient
+        id="expDeepEmeraldShield"
+        x1="3"
+        y1="2"
+        x2="21"
+        y2="22"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop offset="0%" stopColor="#0f766e" />
+        <stop offset="55%" stopColor="#065f46" />
+        <stop offset="100%" stopColor="#064e3b" />
+      </linearGradient>
+    </defs>
     <path
-      d="M12 2.5L4.5 5.75V11.25C4.5 16.05 7.7 20.45 12 21.75C16.3 20.45 19.5 16.05 19.5 11.25V5.75L12 2.5Z"
-      stroke="#2bbbad"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      fill="rgba(43, 187, 173, 0.1)"
+      d="M12 2.2L4.2 5.55V11.2C4.2 16.25 7.55 20.85 12 22.2C16.45 20.85 19.8 16.25 19.8 11.2V5.55L12 2.2Z"
+      fill="url(#expDeepEmeraldShield)"
     />
     <path
-      d="M8.75 12.1L11 14.35L15.5 9.85"
-      stroke="#2bbbad"
-      strokeWidth="2.3"
+      d="M12 3.4L5.4 6.25V11.15C5.4 15.48 8.25 19.45 12 20.68C15.75 19.45 18.6 15.48 18.6 11.15V6.25L12 3.4Z"
+      stroke="rgba(255, 255, 255, 0.28)"
+      strokeWidth="0.9"
+    />
+    <path
+      d="M8.6 12.15L10.95 14.5L15.65 9.75"
+      stroke="#ffffff"
+      strokeWidth="2.4"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
@@ -585,6 +618,7 @@ const CustomSlotSelect = ({ value, onChange, options, hasError }) => {
           {[
             { id: "morning", label: "☀️ Morning Slot" },
             { id: "afternoon", label: "🌅 Afternoon Slot" },
+            { id: "fullday", label: "⏱️ Full Day Slot" },
           ].map((group) => {
             const groupOptions = options.filter((o) => o.period === group.id);
             if (!groupOptions.length) return null;
@@ -618,7 +652,9 @@ const CustomSlotSelect = ({ value, onChange, options, hasError }) => {
                         <strong>
                           {s.label || `${s.start} – ${s.end}`}
                         </strong>
-                        <small>3.5 hrs safari · Return by {s.end}</small>
+                        <small>
+                          {s.durationText || "3.5 hrs safari"} · Return by {s.end}
+                        </small>
                       </div>
                       {isSelected && <span className="bk-opt-check">✓</span>}
                     </div>
@@ -1713,7 +1749,7 @@ const BookingModal = ({ tour, pkg, onClose }) => {
                         ? "🌅 Afternoon Slot"
                         : selectedSlot.period === "morning"
                         ? "☀️ Morning Slot"
-                        : "⏱️ Full Day"}{" "}
+                        : "⏱️ Full Day Slot"}{" "}
                       · Start: {selectedSlot.start} · Return: {selectedSlot.end}
                     </small>
                   )}
@@ -2120,21 +2156,10 @@ const BookingModal = ({ tour, pkg, onClose }) => {
 
 const Experience = () => {
   const location = useLocation();
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedPkg, setSelectedPkg] = useState({ 3: "standard" });
   const [pkgHint, setPkgHint] = useState(null);
   const [bookingTour, setBookingTour] = useState(null);
   const [mapTour, setMapTour] = useState(null);
-  const [isMobile, setIsMobile] = useState(
-    typeof window !== "undefined" ? window.innerWidth <= 650 : false
-  );
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 650);
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   useEffect(() => {
     const scrollToBookTrip = () => {
@@ -2158,11 +2183,6 @@ const Experience = () => {
     return () => clearTimeout(t);
   }, [location]);
 
-  const handlePrev = () =>
-    setCurrentIndex((i) => (i === 0 ? boatData.length - 1 : i - 1));
-  const handleNext = () =>
-    setCurrentIndex((i) => (i === boatData.length - 1 ? 0 : i + 1));
-
   const handleSelectPackage = (tourId, key) => {
     setSelectedPkg((prev) => ({ ...prev, [tourId]: key }));
     if (pkgHint === tourId) setPkgHint(null);
@@ -2185,12 +2205,47 @@ const Experience = () => {
     event.currentTarget.style.display = "none";
   };
 
+  const renderRouteStops = (stops, isAlternate = false) => (
+    <div className="exp-route-stops">
+      {stops.map((stop, idx) => {
+        const isLast = idx === stops.length - 1;
+        return (
+          <span className="exp-route-step" key={`${stop}-${idx}`}>
+            <span
+              className={`exp-route-stop ${isLast ? "is-jetty" : ""} ${
+                isAlternate ? "is-alt-stop" : ""
+              }`}
+            >
+              {isLast && (
+                <span className="exp-jetty-pin-wrap" aria-hidden="true">
+                  <ClassicLocationPinIcon
+                    size={14}
+                    variant={isAlternate ? "white" : "crimson"}
+                  />
+                </span>
+              )}
+              {stop}
+            </span>
+            {!isLast && (
+              <span className="exp-route-arrow" aria-hidden="true">
+                →
+              </span>
+            )}
+          </span>
+        );
+      })}
+    </div>
+  );
+
   const renderBoatCard = (item) => {
     const hasPackages = Boolean(item.packages);
     const chosen = hasPackages
       ? item.packages.find((p) => p.key === selectedPkg[item.id])
       : null;
     const needsPkg = pkgHint === item.id;
+    const hasAlternateRoute =
+      Array.isArray(item.alternateRouteStops) &&
+      item.alternateRouteStops.length > 0;
 
     return (
       <article className="exp-tour-card" key={item.id}>
@@ -2226,7 +2281,8 @@ const Experience = () => {
           </span>
           {item.map && (
             <div className="exp-map-view-pill">
-              <span>🗺️ View Route Map</span>
+              <ClassicLocationPinIcon size={14} variant="white" />
+              <span>View Route Map</span>
             </div>
           )}
           <div className="exp-image-shine" />
@@ -2247,53 +2303,27 @@ const Experience = () => {
 
           <p className="exp-tagline">{item.tagline}</p>
 
-          {/* Starting Route Corridor (Red Lollipop Theme + Red Arrows) */}
+          {/* Starting Route Corridor + Alternate Route */}
           {item.routeStops && item.routeStops.length > 0 && (
             <div className="exp-route-note">
               <div className="exp-route-note-head">
-                <LollipopPinIcon />
+                <ClassicLocationPinIcon size={17} variant="crimson" />
                 <span>Starting Route Corridor</span>
               </div>
-              <div className="exp-route-stops">
-                {item.routeStops.map((stop, idx) => {
-                  const isLast = idx === item.routeStops.length - 1;
-                  return (
-                    <span className="exp-route-step" key={stop}>
-                      <span
-                        className={`exp-route-stop ${
-                          isLast ? "is-jetty" : ""
-                        }`}
-                      >
-                        {stop}
-                      </span>
-                      {!isLast && (
-                        <span className="exp-route-arrow" aria-hidden="true">
-                          →
-                        </span>
-                      )}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+              {renderRouteStops(item.routeStops, false)}
 
-          {/* Small Premium Map Button in the Middle Gap */}
-          {item.map && (
-            <div className="exp-mid-map-row">
-              <button
-                type="button"
-                className="exp-mid-map-btn"
-                onClick={() => setMapTour(item)}
-              >
-                <span className="exp-mid-map-icon" aria-hidden="true">
-                  🗺️
-                </span>
-                <span>View Route Map</span>
-                <span className="exp-mid-map-arrow" aria-hidden="true">
-                  →
-                </span>
-              </button>
+              {hasAlternateRoute && (
+                <div className="exp-alternate-block">
+                  <div className="exp-alternate-divider" />
+                  <div className="exp-alternate-head">
+                    <ClassicLocationPinIcon size={15} variant="crimson" />
+                    <span>
+                      {item.alternateRouteLabel || "Alternate Route"}
+                    </span>
+                  </div>
+                  {renderRouteStops(item.alternateRouteStops, true)}
+                </div>
+              )}
             </div>
           )}
 
@@ -2338,7 +2368,10 @@ const Experience = () => {
                 {chosen ? (
                   <>
                     <div className="exp-pkg-panel-head">
-                      <span className="exp-pkg-panel-icon" aria-hidden="true">
+                      <span
+                        className="exp-pkg-panel-icon"
+                        aria-hidden="true"
+                      >
                         {chosen.icon}
                       </span>
                       <div className="exp-pkg-panel-title">
@@ -2352,7 +2385,10 @@ const Experience = () => {
 
                     <ul className="exp-pkg-features">
                       {chosen.features.map((f, i) => (
-                        <li key={f} style={{ animationDelay: `${i * 0.08}s` }}>
+                        <li
+                          key={f}
+                          style={{ animationDelay: `${i * 0.08}s` }}
+                        >
                           <ShieldCheckIcon />
                           <span>{f}</span>
                         </li>
@@ -2361,7 +2397,10 @@ const Experience = () => {
                   </>
                 ) : (
                   <div className="exp-pkg-empty">
-                    <span className="exp-pkg-empty-icon" aria-hidden="true">
+                    <span
+                      className="exp-pkg-empty-icon"
+                      aria-hidden="true"
+                    >
                       📸
                     </span>
                     <strong>
@@ -2458,52 +2497,10 @@ const Experience = () => {
           </div>
         </div>
 
-        {/* BOAT CARDS */}
+        {/* BOAT CARDS (Equal height across all 3 cards) */}
         <div className="exp-cards-grid">
-          {isMobile
-            ? boatData
-                .filter((_, index) => index === currentIndex)
-                .map((item) => renderBoatCard(item))
-            : boatData.map((item) => renderBoatCard(item))}
+          {boatData.map((item) => renderBoatCard(item))}
         </div>
-
-        {/* MOBILE SLIDER CONTROLS (Centered, Highlighted Horizontal Pill) */}
-        {isMobile && boatData.length > 1 && (
-          <div className="exp-mobile-controls">
-            <div className="exp-mobile-controls-pill">
-              <button
-                type="button"
-                className="exp-mobile-nav-btn"
-                onClick={handlePrev}
-                aria-label="Previous boat package"
-              >
-                ←
-              </button>
-
-              <div className="exp-dots">
-                {boatData.map((item, index) => (
-                  <button
-                    type="button"
-                    key={item.id}
-                    className={index === currentIndex ? "active" : ""}
-                    onClick={() => setCurrentIndex(index)}
-                    aria-label={`Go to ${item.title}`}
-                    aria-current={index === currentIndex ? "true" : undefined}
-                  />
-                ))}
-              </div>
-
-              <button
-                type="button"
-                className="exp-mobile-nav-btn"
-                onClick={handleNext}
-                aria-label="Next boat package"
-              >
-                →
-              </button>
-            </div>
-          </div>
-        )}
       </div>
 
       {bookingTour && (

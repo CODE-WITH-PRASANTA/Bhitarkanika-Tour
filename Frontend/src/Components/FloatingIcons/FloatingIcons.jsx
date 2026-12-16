@@ -20,28 +20,56 @@ const WHATSAPP_HREF = `https://wa.me/${CONTACT.wa}?text=${WHATSAPP_MESSAGE}`;
 /* Show the scroll-to-top button after this many px */
 const SHOW_AFTER = 300;
 
+/* Material handset path (24x24) used inside both icons */
+const HANDSET_PATH =
+  "M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z";
+
 /* ---------------------------------
-   Icons
+   Icons (original app-icon style)
 --------------------------------- */
+
+/* iOS style phone: white glossy handset */
 const PhoneIcon = () => (
   <svg
-    className="FloatingIcons__svg"
+    className="FloatingIcons__svg FloatingIcons__svg--call"
     viewBox="0 0 24 24"
-    fill="currentColor"
     aria-hidden="true"
   >
-    <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
+    <defs>
+      <linearGradient id="fiHandset" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#ffffff" />
+        <stop offset="1" stopColor="#d6f9e0" />
+      </linearGradient>
+    </defs>
+    <path d={HANDSET_PATH} fill="url(#fiHandset)" />
   </svg>
 );
 
+/* WhatsApp with "+" (WhatsApp Business style) */
 const WhatsAppIcon = () => (
   <svg
     className="FloatingIcons__svg FloatingIcons__svg--wa"
-    viewBox="0 0 32 32"
-    fill="currentColor"
+    viewBox="0 0 64 64"
     aria-hidden="true"
   >
-    <path d="M16.002 3C8.832 3 3 8.832 3 16.002c0 2.293.6 4.53 1.738 6.498L3 29l6.678-1.752A12.94 12.94 0 0 0 16.002 29C23.17 29 29 23.17 29 16.002 29 8.832 23.17 3 16.002 3zm0 23.79a10.74 10.74 0 0 1-5.482-1.5l-.393-.234-3.963 1.04 1.058-3.863-.256-.408a10.74 10.74 0 0 1-1.652-5.823c0-5.948 4.84-10.788 10.788-10.788 2.882 0 5.59 1.123 7.628 3.162a10.72 10.72 0 0 1 3.16 7.626c0 5.948-4.84 10.788-10.788 10.788zm5.918-8.084c-.324-.162-1.918-.946-2.215-1.054-.297-.108-.513-.162-.73.162-.216.324-.837 1.054-1.026 1.27-.189.216-.378.243-.702.081-.324-.162-1.368-.504-2.606-1.608-.963-.86-1.614-1.922-1.803-2.246-.189-.324-.02-.499.142-.66.146-.146.324-.378.486-.567.162-.189.216-.324.324-.54.108-.216.054-.405-.027-.567-.081-.162-.73-1.756-1-2.404-.263-.632-.53-.546-.73-.556l-.622-.011c-.216 0-.567.081-.864.405-.297.324-1.134 1.108-1.134 2.702 0 1.594 1.161 3.134 1.323 3.35.162.216 2.285 3.49 5.535 4.893.773.334 1.377.533 1.848.682.777.247 1.484.212 2.043.129.623-.093 1.918-.784 2.188-1.541.27-.757.27-1.406.189-1.541-.081-.135-.297-.216-.621-.378z" />
+    {/* Chat bubble outline with tail */}
+    <path
+      d="M30 12 A22 22 0 1 1 18.5 52.8 L9 56 L12.4 47.2 A22 22 0 0 1 30 12 Z"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="5"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    />
+    {/* Handset */}
+    <g transform="translate(19.2 23.2) scale(0.9)">
+      <path d={HANDSET_PATH} fill="#fff" />
+    </g>
+    {/* Plus: green outline creates the gap, white plus on top */}
+    <g strokeLinecap="round">
+      <path d="M50 8.5v11M44.5 14h11" stroke="#2fd566" strokeWidth="9" />
+      <path d="M50 9.5v9M45.5 14h9" stroke="#fff" strokeWidth="4.2" />
+    </g>
   </svg>
 );
 

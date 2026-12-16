@@ -9,7 +9,7 @@ import {
   Compass,
 } from "lucide-react";
 
-import logo from "../../assets/mlogo.png";
+import logo from "../../assets/logo.webp";
 import "./Navbar.css";
 
 const services = [

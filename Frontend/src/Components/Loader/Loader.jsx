@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import './Loader.css'
-import logo from '../../assets/mlogo.png' // adjust if your logo is elsewhere
+import logo from '../../assets/logo.webp' // adjust if your logo is elsewhere
 
 const DURATION = 3000 // 3 seconds
 
@@ -54,7 +54,7 @@ const Loader = () => {
         </div>
 
         <h2 className="Loader-title">
-          Bhitarkanika <span>Boat Service</span>
+          Bhitarkanika <span>Boat Booking</span>
         </h2>
         <p className="Loader-subtitle">Sailing you into the heart of the mangroves</p>
 

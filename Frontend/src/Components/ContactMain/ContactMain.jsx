@@ -4,7 +4,7 @@ import './ContactMain.css'
 const LOCATION = {
   name: 'Khola Boating Point, Rajnagar',
   address: 'Khola Boating Point, Rajnagar, Kendrapara, Odisha, 754248',
-  email: 'bhitarkanikaboatservice@gmail.com',
+  email: 'info@bhitarkanikaboatbooking.com',
   phone: '+91 832 898 2394',
   query: 'Khola Boating Point, Rajnagar, Kendrapara, Odisha 754248',
 }

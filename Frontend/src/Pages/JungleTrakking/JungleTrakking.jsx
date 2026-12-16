@@ -760,8 +760,8 @@ const JungleTrakking = () => {
               </span>
               <div>
                 <strong>Official Trekking Inquiries</strong>
-                <a href="mailto:safari@bhitarakanikaboatservice.com">
-                  safari@bhitarakanikaboatservice.com
+                <a href="mailto:info@bhitarkanikaboatbooking.com">
+                  info@bhitarkanikaboatbooking.com
                 </a>
               </div>
             </div>

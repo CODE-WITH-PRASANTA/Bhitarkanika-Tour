@@ -566,8 +566,8 @@ const MigratoryBirds = () => {
               </span>
               <div>
                 <strong>Naturalist Desk Inquiries</strong>
-                <a href="mailto:birding@bhitarkanikawildlife.com">
-                  birding@bhitarkanikawildlife.com
+                <a href="mailto:info@bhitarkanikaboatbooking.com">
+                 info@bhitarkanikaboatbooking.com
                 </a>
               </div>
             </div>

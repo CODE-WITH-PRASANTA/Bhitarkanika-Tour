@@ -19,14 +19,14 @@ import {
 
 import { Link, useLocation } from "react-router-dom";
 
-import logo from "../../assets/mlogo.png";
+import logo from "../../assets/logo.webp";
 import "./Footer.css";
 
 // ============================================
 // BUSINESS DETAILS
 // ============================================
 
-const BRAND_NAME = "Bhitarkanika Boat Service";
+const BRAND_NAME = "Bhitarkanika Boat Booking";
 
 const BRAND_TAGLINE =
   "Authorised mangrove boat safaris · Kendrapara, Odisha";
@@ -34,7 +34,7 @@ const BRAND_TAGLINE =
 const ADDRESS =
   "Khola Boating Point, Rajnagar, Kendrapara, Odisha, 754248";
 
-const EMAIL = "bhitarkanikaboatservice@gmail.com";
+const EMAIL = "info@bhitarkanikaboatbooking.com";
 
 const PHONE_DISPLAY = "+91 832 898 2394";
 const PHONE_TEL = "+918328982394";

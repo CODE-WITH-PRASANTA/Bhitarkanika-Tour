@@ -17,31 +17,34 @@ import seaBeach from '../../assets/pentha.jpeg'
 const temples = [
   {
     id: 'jagannath',
-    name: 'Lord Jagannath Temple',
+    name: 'Righagarh Jagannath Temple',
     image: temple1,
     deity: deity1,
-    distance: '1 km',
-    note: 'Built by the Kanika King Royal Family',
-    short: 'A sacred shrine of Lord Jagannath, close to Khola jetty.',
-    more: 'Devotees visit to seek the blessings of Lord Jagannath, the Lord of the Universe. The temple was built by the Kanika Royal Family and is a peaceful stop before or after your Bhitarkanika boat safari.',
+    distance: '1 km from Khola jetty',
+    note: 'Sri Baladevjew Temple • Kanika Royal Family',
+    short:
+      'A 100–200-year-old royal heritage shrine in Righagarh, Ishwarpur panchayat, Rajnagar block, Kendrapara.',
+    more: 'Work began during the reign of King Biswanath Bhanja, and King Balabhadra Bhanja of Kanika completed it and installed the deities himself. King Rajendra Narayan Bhanjadeo carried out a major restoration that gave the temple its present look, and the Kanika royal family’s temple trust has looked after it since.',
   },
   {
     id: 'shiva',
     name: 'Lord Shiva Temple',
     image: temple2,
     deity: deity2,
-    distance: '1.5 km',
+    distance: '1.5 km from Khola jetty',
     note: 'Built by the Kanika King Royal Family',
     short: 'A calm and holy place dedicated to Lord Shiva.',
-    more: 'Surrounded by greenery, this temple is ideal for prayer and quiet reflection. It was built by the Kanika Royal Family. Mondays and Maha Shivaratri are especially auspicious for Shiva devotees.',
+    more: 'Surrounded by greenery, this temple is ideal for prayer and quiet reflection. Built by the Kanika Royal Family, it is especially peaceful for devotees visiting Bhitarkanika.',
   },
   {
     id: 'thanapati',
     name: 'Goddess Maa Thanapati',
     image: temple3,
     deity: deity3,
+    distance: 'Bhitarkanika Heritage',
+    note: 'Sacred Village Shrine',
     short: 'A colourful temple of Maa Thanapati, full of devotion.',
-    more: 'Devotees come here to offer prayers and seek the blessings of the Goddess for protection, peace and prosperity. Its bright, decorated entrance and green surroundings make it a lovely place to visit.',
+    more: 'Devotees come here to offer prayers and seek the blessings of the Goddess for protection, peace and prosperity. Its vibrant entrance and lush surroundings make it a memorable stop.',
   },
 ]
 
@@ -87,7 +90,7 @@ const HomeTemple = () => {
 
       <div className="HomeTemple-container">
         <header className="HomeTemple-header">
-          <span className="HomeTemple-badge">🍃 EXPLORE BHITARKANIKA</span>
+          <span className="HomeTemple-badge">🍃 EXPLORE VILLAGE HERITAGE</span>
           <h2 className="HomeTemple-title">
             Nearest Temple <span className="HomeTemple-highlight">for Visit</span>
           </h2>
@@ -135,7 +138,7 @@ const HomeTemple = () => {
                         <p className="HomeTemple-distance">
                           <PinIcon />
                           <span>
-                            Distance from Khola jetty - <strong>{temple.distance}</strong>
+                            <strong>{temple.distance}</strong>
                           </span>
                         </p>
                       )}
@@ -178,15 +181,24 @@ const HomeTemple = () => {
           />
 
           <div className="HomeTemple-beachContent">
-            <span className="HomeTemple-beachBadge">🌊 Nearest Sea Beach</span>
+            <div className="HomeTemple-beachMeta">
+              <span className="HomeTemple-beachBadge">🌊 Nearest Sea Beach</span>
+              <span className="HomeTemple-seasonPill">Best time: Oct to March</span>
+            </div>
+
             <h3 className="HomeTemple-beachTitle">
-              Pentha <span className="HomeTemple-highlight">Sea Beach</span>
+              Pentha Sea Beach: <span className="HomeTemple-highlight">A Quiet Coastal Escape in Kendrapara</span>
             </h3>
+
             <p className="HomeTemple-distance HomeTemple-distance--beach">
               <PinIcon />
               <span>
-                Distance from Rajnagar (Take Right side road) - <strong>10 km</strong>
+                About <strong>10 km</strong> from Rajnagar &bull; Roughly <strong>20–22 km</strong> from Bhitarkanika National Park
               </span>
+            </p>
+
+            <p className="HomeTemple-text">
+              Tucked away on Odisha&apos;s Kendrapara coastline, Pentha Sea Beach is a peaceful stretch of sand where the Bay of Bengal meets a small fishing village—fitting easily into a trip to the park.
             </p>
 
             <div
@@ -195,10 +207,11 @@ const HomeTemple = () => {
             >
               <div className="HomeTemple-moreInner">
                 <p className="HomeTemple-text">
-                  Relax by the Bay of Bengal with fresh sea breeze, soft sand and green
-                  trees along the shore. It is a lovely spot for family outings,
-                  photography and watching the waves.
+                  Unlike the busier beaches of Puri or Konark, Pentha is calm and uncrowded. Visitors come for the open sea, the sea breeze, and the sunrise and sunset views, and can watch local fishermen bring in their catch for a slow, unhurried day by the water.
                 </p>
+                <div className="HomeTemple-tipBox">
+                  <strong>Travel tip:</strong> Combine Pentha Beach with a boat safari in Bhitarkanika. Spend the morning among the mangroves, crocodiles and birds, then end the day by the sea.
+                </div>
               </div>
             </div>
 

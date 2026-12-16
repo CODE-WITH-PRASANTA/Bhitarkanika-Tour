@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from "react";
 import {
   Leaf,
@@ -31,7 +30,7 @@ const BRAND_NAME = "Bhitarkanika Boat Service";
 const PHONE_DISPLAY = "+91 832 898 2394";
 const PHONE_TEL = "+918328982394";
 const WHATSAPP_NUMBER = "918328982394";
-const EMAIL = "safari@bhitarkanikaboats.com";
+const EMAIL = "info@bhitarkanikaboatbooking.com";
 
 const ADDRESS =
   "Khola Entry Ghat, Rajnagar, Kendrapara, Odisha 754225";

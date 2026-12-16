@@ -750,8 +750,8 @@ const Museum = () => {
               </span>
               <div>
                 <strong>Official Tour Inquiries</strong>
-                <a href="mailto:safari@bhitarakanikaboatservice.com">
-                  safari@bhitarakanikaboatservice.com
+                <a href="mailto:info@bhitarkanikaboatbooking.com">
+                  info@bhitarkanikaboatbooking.com
                 </a>
               </div>
             </div>

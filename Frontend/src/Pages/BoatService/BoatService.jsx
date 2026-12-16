@@ -934,8 +934,8 @@ const BoatService = () => {
 
               <div>
                 <strong>Official Inquiries</strong>
-                <a href="mailto:safari@bhitarkanikaboats.com">
-                  safari@bhitarkanikaboats.com
+                <a href="mailto:info@bhitarkanikaboatbooking.com">
+                  info@bhitarkanikaboatbooking.com
                 </a>
               </div>
             </div>
